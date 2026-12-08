@@ -31,7 +31,6 @@ order: 73
 - 技术 SEO 与 GEO 优先于换域名：先解决参数污染、绝对路径 Canonical、实体结构化数据，以及面向 LLM 的 `llms.txt` 与单篇 `.md` 端点。
 - 域名迁移必须全路径 301 + 搜索引擎显式交接：新旧域名并行过渡，保留旧域名至少一年，避免历史外链变成死链。
 - 图床迁入 Cloudflare R2 时一并做好三件事：边缘防刷与强缓存、超大图转 WebP、资源命名语义化。
-- 把容易回退的 SEO 约束写进构建校验脚本，交给 CI 长期把关。
 
 ## 一、先理顺技术 SEO：别让好内容被 URL 细节拖后腿
 
@@ -109,18 +108,5 @@ https://example.com/articles/2026/some-post?source=aggregator.com
 早期写作时图方便，图床里很容易攒下一堆 `011.png`、`2026051.webp` 这样的纯编号文件。时间一长不仅难以维护，也浪费了图片 URL 本身能传递给搜索引擎和 AI 的语义信息。
 
 把历史编号图片按文章主题和内容统一重命名为英文 kebab-case（例如 `vue-style-isolation-cover.png`、`observability-grafana-dashboard.png`），配合清晰的 `alt` 描述，后续维护和图片检索都会顺畅很多。
-
-## 四、把约束交给 CI，而不是靠记忆
-
-SEO 和内容规范最容易出现的问题是“改完当时很干净，过两个月不知不觉又回退了”。
-
-比较省心的做法是在构建流程里加一个轻量的校验脚本（例如 `scripts/verify-seo.ts`），每次部署前自动检查：
-
-- 必备产物（`robots.txt`、`sitemap.xml`、`llms.txt`、`llms-full.txt`、`feed.xml`）是否齐全且非空。
-- `sitemap.xml` 中的每个 URL 是否都不含查询参数、且与构建产物里的 `<link rel="canonical">` 完全一致。
-- 每篇文章和教程是否都生成了对应的 `.md` 镜像及 `<link rel="alternate" type="text/markdown">`。
-- 结构化索引文件里是否混入了已废弃的旧域名或不一致的品牌写法。
-
-把这些检查放进 CI 后，日常只需要专心写文章，剩下的交给构建流程兜底即可。
 
 （完）
