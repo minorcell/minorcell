@@ -9,6 +9,7 @@
     "prebuild": "node scripts/build-feed.ts && node scripts/build-llms.ts",
     "build": "next build",
     "postbuild": "pagefind --site out",
+    "verify:seo": "node scripts/verify-seo.ts",
     "start": "serve out",
     "lint": "oxlint",
     "format": "oxfmt",

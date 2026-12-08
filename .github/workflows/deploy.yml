@@ -46,6 +46,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build with Next.js
         run: pnpm run build
+      - name: Verify SEO and GEO artifacts
+        run: pnpm run verify:seo
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -82,3 +84,12 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
           SITE_URL: https://minorcell.dev
         run: node scripts/submit-indexnow.ts
+      - name: Notify Baidu
+        env:
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
+          SITE_URL: https://minorcell.dev
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+          BAIDU_PUSH_MODE: changed
+          BAIDU_DAILY_LIMIT: '10'
+        run: node scripts/submit-baidu.ts

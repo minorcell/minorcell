@@ -41,3 +41,10 @@ jobs:
           build_dir: dist
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Push rotating sitemap batch to Baidu
+        env:
+          SITE_URL: https://minorcell.dev
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+          BAIDU_PUSH_MODE: rotate
+          BAIDU_DAILY_LIMIT: '10'
+        run: node scripts/submit-baidu.ts
