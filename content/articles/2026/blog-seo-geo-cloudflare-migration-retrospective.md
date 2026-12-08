@@ -1,9 +1,9 @@
 ---
 type: article
-title: '从 SEO 治理到全栈 Cloudflare 迁移：一次个人博客的彻底升级复盘'
+title: '个人技术博客的 SEO、GEO 与 Cloudflare 迁移实践'
 date: 2026-12-09
 updated: 2026-12-09
-description: '记录我把个人博客从 minorcell.top 升级到 minorcell.dev 的完整工程决策：技术 SEO 与 GEO 基建、主站及 4 个子域名无损 301 迁移、多搜索引擎收口，以及把 152 张图片从 TOS 迁入 Cloudflare R2、转 WebP 瘦身 83.6% 并全量语义化命名。'
+description: '总结一次个人博客从 SEO / GEO 治理到全栈 Cloudflare 迁移的可复用做法：规范链接与参数污染防护、面向 AI 检索的 Markdown 端点、域名无损 301 交接，以及 Cloudflare R2 图床的防刷、WebP 压缩与语义化命名。'
 tags: [SEO, GEO, Cloudflare, R2, 博客建设, 工程实践]
 keywords:
   [
@@ -13,125 +13,114 @@ keywords:
     Cloudflare R2,
     301重定向,
     Google Search Console,
-    Bing Webmaster Tools,
     WebP压缩,
     防盗链WAF,
-    minorcell.dev,
+    个人博客架构,
   ]
 order: 73
 ---
 
-![个人博客的彻底升级：从碎片化旧架构经由 Cloudflare 边缘治理层迁移至 minorcell.dev 与 R2 语义化图床](https://assets.minorcell.dev/blog-seo-geo-cloudflare-migration-cover.webp)
+![个人博客架构升级示意图：从分散旧架构经由 Cloudflare 边缘治理层迁移至 minorcell.dev 与 R2 语义化图床](https://assets.minorcell.dev/blog-seo-geo-cloudflare-migration-cover.webp)
 
-起因是一份针对我博客的外部视角 SEO / GEO 审查报告。看完之后挺扎心的——站里写了 70 多篇原创长文，但从搜索引擎和 AI 检索的视角看，主站长期处于“**内容价值高，但流量与引用权严重外流**”的状态。
+个人技术博客写到几十篇以后，往往会遇到一类很常见的问题：文章本身质量不差，但在搜索引擎和 AI 检索里存在感很低——收录分散、外链带参污染、旧域名和图床各自为政。
 
-与其零敲碎打打补丁，我干脆一口气做了一次彻底的架构收口：**从代码层的技术 SEO / GEO 基建，到域名从 `minorcell.top` 升级到 `minorcell.dev`（含 4 个项目子域名的全路径 301 迁移），再到多搜索引擎同步，最后把整个图床从火山引擎 TOS 迁到 Cloudflare R2，顺手做了防刷、WebP 瘦身和全量语义化重命名。**
+最近我把自己的博客从 `minorcell.top` 完整迁移到了 `minorcell.dev`，同时把 DNS、重定向、缓存和图床统一收口到了 Cloudflare。这篇记录尽量去掉流水账，把过程中**真正可复用的工程决策、原因和取舍**整理出来，供同样在维护静态技术博客的朋友参考。
 
-这篇文章不写流水账，重点复盘**每一步做了什么决策、为什么这么选、踩了哪些真实的坑**。
+## 核心做法一览
 
-## TL;DR 核心结论
+- 技术 SEO 与 GEO 优先于换域名：先解决参数污染、绝对路径 Canonical、实体结构化数据，以及面向 LLM 的 `llms.txt` 与单篇 `.md` 端点。
+- 域名迁移必须全路径 301 + 搜索引擎显式交接：新旧域名并行过渡，保留旧域名至少一年，避免历史外链变成死链。
+- 图床迁入 Cloudflare R2 时一并做好三件事：边缘防刷与强缓存、超大图转 WebP、资源命名语义化。
+- 把容易回退的 SEO 约束写进构建校验脚本，交给 CI 长期把关。
 
-- 技术 SEO 与 GEO 先止血：全站强制无参绝对路径 Canonical、首屏前剥离 `?source=` 追踪参数、补齐 `WebSite` / `Person` / `ProfilePage` / `BlogPosting` JSON-LD，并在构建期自动生成 `llms.txt`、`llms-full.txt` 和 77 个 `.md` 纯文本端点。
-- 域名无损升级为 `minorcell.dev`：把 `minorcell.top` DNS 迁入 Cloudflare，用 5 条免费 Redirect Rules 为主站及 `memo`、`spider`、`art`、`aquaregia` 全部配置全路径 301 重定向，在 Google Search Console 完成“地址更改”，并打通 Bing、IndexNow 与百度推送。
-- 图床统一迁入 Cloudflare R2（`assets.minorcell.dev`）：152 张图片（原 87.75 MB）全量迁移，靠 WAF 防盗链 + 1 年边缘强缓存 + 速率限制免费防刷；将 44 张超过 500 KB 的非 WebP 大图压成 WebP（59.97 MB → 9.82 MB，瘦身 83.6%），并把 96 张数字编号图片全部重命名为英文语义化 kebab-case。
-- 所有治理规则沉淀为 CI 守卫：新增 `scripts/verify-seo.ts` 在每次部署前校验 Canonical、品牌标题、`.md` 镜像和旧域名回流，避免以后改代码把 SEO 改回退。
+## 一、先理顺技术 SEO：别让好内容被 URL 细节拖后腿
 
-## 一、先止血：为什么先修代码层的 SEO 与 GEO？
-
-在动域名之前，我先把仓库里能用代码根治的问题全部清理干净。外部审查和 Google Search Console（GSC）实测暴露了四个典型问题：
+在考虑换域名之前，先排查站内本身的技术细节，收益通常比换壳大得多。
 
 ### 1. 聚合站带来的 URL 参数污染
 
-在 GSC 里实锤看到，`agentic-browser-ecosystem-survey` 这篇核心调研文章在 Google 里的“Google 选择的规范网址”竟然是：
+如果你的博客接入过博客目录或 RSS 聚合站，很容易在 Google Search Console（GSC）里看到类似这样的收录 URL：
 
 ```text
-https://minorcell.top/articles/2026/agentic-browser-ecosystem-survey?source=bokelianmeng.com
+https://example.com/articles/2026/some-post?source=aggregator.com
 ```
 
-原因其实很直接：博客大联盟页面里的外链本身带了 `?source=bokelianmeng.com`，Googlebot 顺着外链抓到带参版本的时间甚至比发现我 `sitemap.xml` 还早。对爬虫来说，带参 URL 和干净 URL 是两个网址，内容却完全一样，外链权重直接被分散。
+聚合站会在跳转链接上附加 `?source=` 或 `utm_*` 参数。当爬虫先通过聚合站发现带参链接，再发现站点地图里的干净链接时，搜索引擎可能把带参版本当成主索引，导致同一篇文章出现重复副本、分散外链权重。
 
-我用了三层防护把它彻底堵死：
+比较稳妥的处理方式是三层配合：
 
-- 构建期在 `src/lib/seo.ts` 中强制剥离任何 `?query` 和 `#hash`，所有页面的 `<link rel="canonical">` 与 `og:url` 统一输出绝对规范路径。
-- 在 `src/app/layout.tsx` 注入一段极轻量的首屏前脚本，页面加载时用 `history.replaceState` 自动清掉 `?source=`、`utm_*`、`ref`、`spm`、`fbclid`、`gclid` 等追踪参数——既防止读者复制带参链接二次传播，也让渲染 JS 的爬虫看到干净地址。
-- 在 Cloudflare 的 301 重定向规则里关闭 `preserve_query_string`，直接把旧域名的追踪参数拦死在边缘层。
+- 页面 `<head>` 强制输出不含任何 query 参数和 hash 的绝对路径 `<link rel="canonical">` 与 `og:url`。
+- 页面加载前用 `history.replaceState` 剥离常见外部追踪参数（`source`、`ref`、`from`、`spm`、`utm_*` 等），减少读者复制带参链接造成的二次传播，也让执行 JS 的爬虫看到干净地址。
+- 如果有域名级 301 重定向，在边缘层直接关闭 `preserve_query_string`，从源头截断旧链接里的参数。
 
-### 2. 品牌词、标题模板与实体图谱收口
+### 2. 标题模板与实体图谱的一致性
 
-之前首页标题写的是 `minorcell | 天天学习，好好向上。`，口号很好看，但对搜索引擎和 AI 来说没有任何领域关键词。这次把首页标题改成 `minorcell - AI 工程、软件开发与技术判断`，子页面固定为 `{标题} | minorcell`，全站品牌词统一为小写 `minorcell`。
+个人站点迭代久了，首页、文章页、旧归档页很容易留下多套不同的 `<title>` 格式和品牌写法。统一成固定模板（首页携带核心领域关键词，内页固定为 `{文章标题} | 品牌名`），对搜索摘要展示和品牌识别都更有帮助。
 
-同时补齐了 JSON-LD 实体图谱：在 `Person` 与 `Organization` 的 `sameAs` 中显式绑定 GitHub、Bilibili、稀土掘金、VS Code 扩展主页与 `memo.minorcell.dev`，在 `/about` 页补上 `ProfilePage` + `BreadcrumbList` Schema，让 Google 和 AI 搜索引擎能把散落在各平台的身份收拢到同一个实体上。
+如果作者在 GitHub、技术社区或插件市场有公开主页，可以在全站 JSON-LD 中通过 `WebSite`、`Person`、`ProfilePage` 和 `BlogPosting` 的 `sameAs` 把这些公开身份显式关联起来。这样搜索引擎和 AI 检索更容易确认“这些开源项目和这篇文章来自同一个人”，从而提升信源可信度。
 
-### 3. 给 LLM 和 Coding Agent 铺路：GEO 基建
+### 3. 面向 AI 检索的 GEO 基建
 
-现在越来越多开发者通过 ChatGPT Search、Perplexity、Claude 或 Coding Agent 直接检索技术博客。HTML 里塞满了导航栏、样式和交互脚本，对 LLM 来说噪音太高。
+如今不少技术问题是通过 ChatGPT Search、Perplexity、Claude 或 Coding Agent 检索完成的。相比解析夹杂着导航栏和脚本的 HTML，纯 Markdown 对模型更友好、噪音更低。
 
-我升级了构建脚本 `scripts/build-llms.ts`，每次 `pnpm run build` 自动产出三类机器可读入口：
+静态博客在构建阶段几乎可以零成本补齐三类入口：
 
-- `https://minorcell.dev/llms.txt`：全站索引目录，列出作者实体、文章与教程摘要及对应的 `.md` 地址。
-- `https://minorcell.dev/llms-full.txt`：全站正文的完整 Markdown 汇总，方便一次性灌入上下文。
-- 77 个单篇 `.md` 端点（例如 `/articles/2026/agentic-browser-ecosystem-survey.md`），并在每篇文章和教程的 `<head>` 中声明 `<link rel="alternate" type="text/markdown">`。
+- 根目录提供 `llms.txt`（全站目录与一句话摘要）和 `llms-full.txt`（全站正文汇总）。
+- 为每篇文章和教程同步生成一份 `.md` 静态镜像（如 `/articles/2026/xxx.md`），并在 HTML `<head>` 中声明 `<link rel="alternate" type="text/markdown" href="...">`。
+- 在 `robots.txt` 中明确允许主流搜索与 AI 检索爬虫（如 `Googlebot`、`Bingbot`、`OAI-SearchBot`、`PerplexityBot`、`Claude-SearchBot`）。
 
-同时在 `robots.txt` 中显式放行 `Googlebot`、`Bingbot`、`OAI-SearchBot`、`ChatGPT-User`、`GPTBot`、`PerplexityBot`、`Claude-SearchBot` 等主流搜索与 AI 检索爬虫。
+## 二、域名升级与无损迁移：怎么做才不丢权重？
 
-## 二、为什么把域名从 `.top` 升级到 `.dev`？怎么做到无损迁移？
+先澄清一个常见误解：Google 官方算法并不会因为 `.top` 后缀本身直接降权。换到 `.dev` 更多是出于长期品牌与信任感考量——`.top` 价格低廉、被垃圾站滥用较多，在技术社区传播时容易影响点击意愿；而 `.dev` 由 Google Registry 运营，强制 HSTS HTTPS，在开发者群体里的信任度更高。
 
-先说一个客观事实：**Google 官方算法本身不会因为 `.top` 后缀直接降权。** 这次决定换域名，出于三个更现实的考量：
+但如果已经积累了一定收录和外链，换域名最忌讳直接停用旧域名。稳妥的迁移顺序应该是：
 
-- 信任感与点击率（CTR）：`.top` / `.xyz` 价格极低，被大量采集站和灰产滥用，用户在搜索结果里看到 `.top` 潜意识警惕性更高，技术社区分享外链时 `.dev` 的专业辨识度明显更强。
-- 长期终身域名：`.dev` 由 Google Registry 运营，自带全站强制 HSTS HTTPS，在 Cloudflare Registrar 上纯成本价约 12 美元/年，没有首年便宜续费暴涨的套路。
-- 统一管理边界：之前域名在腾讯云、DNSPod 管解析、GitHub Pages 管托管、火山引擎管图床，资产太碎。趁这次升级直接把域名、DNS、边缘缓存、重定向和图床全部收口到 Cloudflare。
+1. 新域名先独立跑通：配好目标托管（如 GitHub Pages）的 DNS 记录，更新站点配置和 `CNAME`，确认新域名 HTTPS 证书签发完成且全站返回 200。
+2. 切 NS 前先全量盘点旧解析：确认旧域名下所有子域名和验证用 TXT 记录（例如 `google-site-verification`）都已提前复制到新 DNS 服务商，再修改注册商的 NS 服务器，避免子项目意外中断。
+3. 主站与子域名统一配置全路径 301：把旧域名托管到 Cloudflare 免费版后，利用 Redirect Rules 为主站和各个项目子域名配置全路径 301 永久重定向（`old.example/path` → `https://new.example/path`）。
+4. 在搜索引擎控制台完成显式交接：在 Google Search Console 验证新域名并提交新 Sitemap，待旧域名 HTTPS 301 生效后，在旧资源下提交“地址更改”；同时在 Bing Webmaster Tools 验证新域名并提交 Sitemap，并通过 IndexNow 做一次全量推送。
 
-### 无损迁移的关键：绝不能直接下掉旧域名
+旧域名建议至少保留续费一年并维持 301 在线，给搜索引擎和外部书签留足消化周期。
 
-我之前把更早的 `mcell.top` 直接下掉过，历史外链全成了死链。这次迁移 `minorcell.top` → `minorcell.dev`，严格按顺序做了四件事：
+## 三、图床迁入 Cloudflare R2：防刷、瘦身与语义化
 
-1. 先把新域名跑通：在 Cloudflare 给 `minorcell.dev` 配好 GitHub Pages 的 4 条 `A` + 4 条 `AAAA` + `www` 记录，切换仓库 `CNAME` 并推送，确认 GitHub Pages 证书签发成功且 `https://minorcell.dev` 全线返回 200。
-2. 完整盘点旧域名解析再切 NS：切换前先核对了一遍腾讯云 DNSPod 的全部 8 条记录，把 `google-site-verification` TXT 以及 `memo`、`spider`、`art`、`aquaregia` 4 个子域名全部提前建进 Cloudflare，再把 NS 切过去，做到全程零中断。
-3. 主站 + 4 个子域名全部 301 收口：把 4 个项目仓库的 GitHub Pages 自定义域名和 `homepage` 也统一迁到 `*.minorcell.dev`，并在 Cloudflare 的 `minorcell.top` 站点配置 5 条全路径 **301 永久重定向**。实测 `https://minorcell.top/articles/...?source=bokelianmeng.com` 在边缘层直接返回 `HTTP/2 301 → https://minorcell.dev/articles/...`。
-4. 多搜索引擎同步交接：在 GSC 验证 `minorcell.dev` 并提交 `sitemap.xml`（81 页），随后在 `minorcell.top` 执行“地址更改”并通过验证生效；同步完成 Bing Webmaster Tools 验证与 Sitemap 抓取、IndexNow 全量 81 个 URL 推送，以及百度搜索资源平台 HTML 标签验证。
+如果博客本身已经在用 Cloudflare 做 DNS 和边缘代理，把图片从第三方对象存储迁到 Cloudflare R2 是一个很自然的选择：免费额度包含每月 10 GB 存储、1000 万次读取，且**永久免出口流量费**。对一个百余张图、体积几十 MB 的个人博客来说，长期成本基本为零。
 
-### 顺手踩到的一个坑：百度 API 的额度与编码
+迁移时有三件事值得一起做完：
 
-百度对没有国内 ICP 备案的海外站点，直接把 Sitemap 额度锁成了 0 条，普通收录 API 也只有 **10 条/天**（手动提交与 API 共用额度），一次推 81 条会直接报 `over quota`。更隐蔽的一个坑是：百度 `data.zz.baidu.com` 这个老接口不会对 `site` 参数做 URL 解码，脚本里用了 `encodeURIComponent` 把 `https://minorcell.dev` 编成 `https%3A%2F%2Fminorcell.dev` 后直接报 `site init fail`。
+### 1. 用免费规则搭好三层防刷
 
-修掉参数编码后，我没有新开一个定时 Workflow 浪费 GitHub Actions runner，而是直接把百度每日轮询 10 条的推送步骤合并进了原有的 12 小时定时任务（`github-profile.yml`），按日期轮询滚动覆盖全站；同时在 `deploy.yml` 里加入了 `pnpm run verify:seo` 作为构建期回归守卫。
+对象存储大家最担心的是被恶意刷量。R2 本身免出口流量费，真正需要保护的是读取次数（Class B 操作）。配合 Cloudflare 免费计划的三条规则，基本可以把风险压到极低：
 
-## 三、图床迁入 Cloudflare R2：防刷、WebP 瘦身与语义化命名
-
-既然整个站点都已经站在 Cloudflare 后面了，我顺手把博客图床也从火山引擎 TOS 迁到了 **Cloudflare R2**，绑定了自定义域名 **`https://assets.minorcell.dev`**。
-
-### 1. 为什么选 R2，以及怎么免费防刷？
-
-扫描全仓库共有 **152 张**实际图片，总大小 **87.75 MB**——不到 Cloudflare R2 每月 **10 GB 免费存储额度的 1%**，而且 R2 最香的一点是**永久 0 出口流量费**。
-
-很多人用对象存储最担心被恶意刷流量刷出天价账单。在 Cloudflare R2 上，我直接用免费额度叠了三层防护：
-
-| 防护层 | 配置方式 | 实际效果 |
+| 防护层 | 配置方式 | 作用 |
 | :--- | :--- | :--- |
-| WAF 防盗链 | 拦截 `assets.minorcell.dev` 上所有非 `minorcell.dev` / `localhost` 的第三方 `Referer`（放行空 Referer 以兼容搜索引擎和 RSS） | 实测第三方 Referer 直接返回 `HTTP/2 403` |
-| 1 年边缘强缓存 | R2 对象写入 `public, max-age=31536000, immutable`，叠加 Cloudflare Cache Rule 强制边缘缓存 1 年 | 热点与高频请求直接命中 CDN 边缘，不消耗 R2 读取次数 |
-| 单 IP 速率限制 | 免费 Rate Limiting 规则限制单 IP 超过 120 次 / 10 秒自动拦截 | 防止脚本恶意高频扫描 |
+| WAF 防盗链 | 拦截图片域名下来自第三方站点的 `Referer`（放行本站、本地调试以及空 Referer） | 阻止外站盗链，同时不影响搜索引擎、RSS 和社交分享卡片抓图 |
+| 边缘长缓存 | 对象写入 `public, max-age=31536000, immutable`，并配 Cache Rule 强制边缘缓存 1 年 | 绝大多数请求由 CDN 边缘直接命中返回，不计入 R2 读取次数 |
+| 速率限制 | 免费 Rate Limiting 规则限制单 IP 短时间突发请求数（如 120 次 / 10 秒） | 拦住异常脚本高频扫描 |
 
-### 2. 44 张超过 500 KB 的大图转 WebP：直接砍掉 83.6%
+### 2. 大图统一转 WebP
 
-迁完图床顺手扫了一眼体积，发现全站 87.75 MB 里，光是超过 500 KB 的非 WebP 图片（43 张 PNG + 1 张 JPG）就占了 **59.97 MB**，单张最大达到 2.7 MB。
+个人博客里最拖慢首屏加载的往往是未经压缩的 PNG 截图。这次排查全站 152 张图片（总计 87.75 MB）时发现，其中 44 张超过 500 KB 的非 WebP 图片就占了 59.97 MB。
 
-我一直坚持图片要“清晰、体积小”的原则。用 `sharp`（`quality: 84, effort: 6`）把这 44 张大图批量转成 WebP 后，总大小直接从 **59.97 MB 降到了 9.82 MB（减少 83.6%）**，整桶总占用从 87.75 MB 降到约 **37.6 MB**，画质肉眼几乎无损，首屏加载快了一截。
+使用 `sharp`（`quality: 84, effort: 6`）将这 44 张大图统一转为 WebP 后，体积从 **59.97 MB 降到 9.82 MB（减少 83.6%）**，整站图床总占用降到约 37.6 MB，清晰度肉眼几乎没有损失。对于截图和配图，WebP 在画质与体积之间的平衡非常稳妥。
 
-### 3. 把 96 张编号图片全部语义化命名
+### 3. 给图片一个语义化的名字
 
-以前写文章图省事，图床里留了一堆 `011.png`、`077.webp`、`2026051.webp` 这种纯编号文件名。不仅自己过两个月根本不知道哪张图对应哪篇文章，对搜索引擎图片索引（Image SEO）和 AI 理解上下文也毫无帮助。
+早期写作时图方便，图床里很容易攒下一堆 `011.png`、`2026051.webp` 这样的纯编号文件。时间一长不仅难以维护，也浪费了图片 URL 本身能传递给搜索引擎和 AI 的语义信息。
 
-这次把全站 152 张图过了一遍：56 张已经是语义化命名，剩下 **96 张**编号图片全部结合所在文章主题与章节上下文，在 R2 桶内原地重命名为英文 kebab-case（例如 `011.png` → `vue-style-isolation-cover.png`、`2026051.webp` → `full-stack-not-todo-list-cover.webp`、`202645.png` → `observability-grafana-dashboard.png`），并同步替换了仓库里的全部引用。
+把历史编号图片按文章主题和内容统一重命名为英文 kebab-case（例如 `vue-style-isolation-cover.png`、`observability-grafana-dashboard.png`），配合清晰的 `alt` 描述，后续维护和图片检索都会顺畅很多。
 
-最后还把全站 Favicon、PWA 图标和社交分享卡片（`og-image.png`）统一换成了我的 GitHub 头像，并把以前那张复古米黄底的 OG 卡片按站点当前的浅灰 + 纯白卡片 + 森林绿视觉体系重做了一版。
+## 四、把约束交给 CI，而不是靠记忆
 
-## 四、这次折腾下来最值钱的几条经验
+SEO 和内容规范最容易出现的问题是“改完当时很干净，过两个月不知不觉又回退了”。
 
-- 先治本再迁域名：如果不先解决参数污染、Canonical 和实体图谱，换一个新域名只是把脏数据搬到新房子里。
-- 把规范写进 CI，而不是记在脑子里：`verify-seo.ts` 刚上线跑第一遍，就帮我揪出了旧文章里两处漏改的 `[minorcell.top]` 链接文本。靠人肉记规范一定会回退，靠构建守卫才能长期干净。
-- 免费权益用对组合就是降维打击：Cloudflare 的域名成本价 + 免费 Redirect Rules + Full Strict SSL + HTTP/3 + Web Analytics + R2（10 GB 免费 + 0 出口费）+ WAF/缓存/限流三件套，把一个个人技术博客的基建拉到了非常扎实的水准，而额外云服务支出依然是 **0 元**。
-- 保持旧域名续费至少 1 年：`minorcell.top` 已经完成向 `minorcell.dev` 的 301 与 GSC 地址更改，但搜索引擎和外部书签的消化需要时间，旧域名至少再续费保留一年，权重才算真正稳稳落袋。
+比较省心的做法是在构建流程里加一个轻量的校验脚本（例如 `scripts/verify-seo.ts`），每次部署前自动检查：
+
+- 必备产物（`robots.txt`、`sitemap.xml`、`llms.txt`、`llms-full.txt`、`feed.xml`）是否齐全且非空。
+- `sitemap.xml` 中的每个 URL 是否都不含查询参数、且与构建产物里的 `<link rel="canonical">` 完全一致。
+- 每篇文章和教程是否都生成了对应的 `.md` 镜像及 `<link rel="alternate" type="text/markdown">`。
+- 结构化索引文件里是否混入了已废弃的旧域名或不一致的品牌写法。
+
+把这些检查放进 CI 后，日常只需要专心写文章，剩下的交给构建流程兜底即可。
 
 （完）

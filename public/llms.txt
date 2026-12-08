@@ -25,7 +25,7 @@
 
 ## 文章
 
-- [从 SEO 治理到全栈 Cloudflare 迁移：一次个人博客的彻底升级复盘](https://minorcell.dev/articles/2026/blog-seo-geo-cloudflare-migration-retrospective.md) ([网页版](https://minorcell.dev/articles/2026/blog-seo-geo-cloudflare-migration-retrospective)): 记录我把个人博客从 minorcell.top 升级到 minorcell.dev 的完整工程决策：技术 SEO 与 GEO 基建、主站及 4 个子域名无损 301 迁移、多搜索引擎收口，以及把 152 张图片从 TOS 迁入 Cloudflare R2、转 WebP 瘦身 83.6% 并全量语义化命名。 · 2026-12-09
+- [个人技术博客的 SEO、GEO 与 Cloudflare 迁移实践](https://minorcell.dev/articles/2026/blog-seo-geo-cloudflare-migration-retrospective.md) ([网页版](https://minorcell.dev/articles/2026/blog-seo-geo-cloudflare-migration-retrospective)): 总结一次个人博客从 SEO / GEO 治理到全栈 Cloudflare 迁移的可复用做法：规范链接与参数污染防护、面向 AI 检索的 Markdown 端点、域名无损 301 交接，以及 Cloudflare R2 图床的防刷、WebP 压缩与语义化命名。 · 2026-12-09
 - [我目前最舒服的一套终端配置：Rex + Zsh + Starship](https://minorcell.dev/articles/2026/my-most-comfortable-terminal-setup.md) ([网页版](https://minorcell.dev/articles/2026/my-most-comfortable-terminal-setup)): 分享我当前在 macOS 上用得最顺手的一套终端配置清单与复刻教程：Rex 原生终端、原生 Zsh、Starship 官方 Nerd Font 预设与 Fira Code Nerd Font Mono。 · 2026-12-08
 - [AI 时代，我为什么开始追求 100% 的测试覆盖率？](https://minorcell.dev/articles/2026/tests-as-evaluation-function-for-ai-coding.md) ([网页版](https://minorcell.dev/articles/2026/tests-as-evaluation-function-for-ai-coding)): 在传统软件工程里，追逐 100% 覆盖率往往被认为是“形式主义”或“边际成本过高”。但在当下这个 AI 编码的新时代，这套逻辑被彻底颠覆了。分享一下我最近的实践和思考。 · 2026-11-07
 - [打开 Clash 之后，你的电脑里发生了什么](https://minorcell.dev/articles/2026/what-happens-when-you-enable-clash.md) ([网页版](https://minorcell.dev/articles/2026/what-happens-when-you-enable-clash)): Clash 一开，GitHub 秒开，npm 飞快——但你的电脑里到底发生了什么？本文从网卡、数据包、路由表、socket、DNS 五个地基概念出发，配合精密机械风格等距插图，讲透系统代理、TUN 模式、fake-ip、分流与隧道的完整链路。 · 2026-10-17
