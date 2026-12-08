@@ -519,10 +519,10 @@ export function PageBot() {
   }
 
   return (
-    <div data-page-bot data-pagefind-ignore>
+    <div data-page-bot data-pagefind-ignore className="hidden md:block">
       <FloatingActionButton
         ref={triggerRef}
-        icon={<Icon name="robot-2-line" className="h-[15px] w-[15px]" />}
+        icon={<Icon name="robot-2-line" className="h-[18px] w-[18px]" />}
         label="阅读助手"
         onClick={() => setOpen(true)}
         hidden={open}

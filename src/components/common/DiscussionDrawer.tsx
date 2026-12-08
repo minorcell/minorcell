@@ -108,16 +108,11 @@ export const DiscussionDrawer = forwardRef<DiscussionDrawerHandle, Props>(
         {!hideTrigger && (
           <FloatingActionButton
             ref={triggerRef}
-            icon={
-              <Icon
-                name="message-3-line"
-                className="h-[15px] w-[15px] opacity-70"
-              />
-            }
+            icon={<Icon name="message-3-line" className="h-[18px] w-[18px]" />}
             label="讨论"
             onClick={openDrawer}
             hidden={open}
-            className="bottom-[4.75rem] z-50 sm:bottom-[5.5rem]"
+            className="z-50 md:bottom-[5.5rem]"
           />
         )}
 
