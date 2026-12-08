@@ -137,7 +137,7 @@ export function formatUserId(user: UserInfo): string {
 
 最终，这个 3D Web 项目在我们的测试环境中实现了 **120 帧稳定流畅运行**，一些四五年前的笔记本都可以流畅运行。
 
-> 在此体验： [蛛小八](https://spider.minorcell.top)
+> 在此体验： [蛛小八](https://spider.minorcell.dev)
 
 正是这种“测试/性能基准 -> 数据反馈 -> AI 针对性重构”的闭环，让原本复杂的性能调优变得可量化、可自动迭代。
 

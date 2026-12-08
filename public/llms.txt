@@ -21,7 +21,7 @@
 - Bilibili：https://space.bilibili.com/1410369961
 - 掘金：https://juejin.cn/user/2280829967146779
 - 相关主页：https://marketplace.visualstudio.com/items?itemName=minorcell.minorcell-theme
-- 相关主页：https://memo.minorcell.top
+- 相关主页：https://memo.minorcell.dev
 
 ## 文章
 
