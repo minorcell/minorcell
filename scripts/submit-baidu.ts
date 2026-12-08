@@ -90,7 +90,8 @@ if (targetUrls.length === 0) {
   process.exit(0)
 }
 
-const endpoint = `http://data.zz.baidu.com/urls?site=${encodeURIComponent(siteUrl)}&token=${encodeURIComponent(token)}`
+// Baidu's legacy endpoint expects raw `site=https://...` without percent-encoding `://`.
+const endpoint = `http://data.zz.baidu.com/urls?site=${siteUrl}&token=${encodeURIComponent(token)}`
 
 const response = await fetch(endpoint, {
   method: 'POST',
