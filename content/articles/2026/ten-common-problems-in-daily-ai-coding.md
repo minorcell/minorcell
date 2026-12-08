@@ -8,7 +8,7 @@ keywords: [AI Coding, 常见问题, AI开发, 编程实践, vibe coding]
 order: 40
 ---
 
-![202606](https://assets.minorcell.dev/202606.jpg)
+![202606](https://assets.minorcell.dev/daily-ai-coding-problems-cover.jpg)
 
 这一年大量 vibe coding，经典翻车现场真的不少。有些是模型习惯问题，有些是 Agent 工具链缺陷，还有些属于“工程现实 vs 最佳实践”的冲突。下面这十个算是我最常遇到、也最容易让人 **当场没绷住** 的。
 
@@ -55,7 +55,7 @@ codex：“好的，我将按照你领导的要求修改。”
 
 ## 5. 子进程内存泄露：五十个 G，直接给我送走
 
-![202607](https://assets.minorcell.dev/202607.jpg)
+![202607](https://assets.minorcell.dev/daily-ai-coding-memory-leak.jpg)
 
 发生在 codex CLI。那次我让 codex 帮我改一个开源项目（Cap，我想去掉其中收费模块），然后——内存泄露了。
 

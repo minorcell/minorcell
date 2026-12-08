@@ -27,7 +27,7 @@ keywords:
   - 提示词工程
 ---
 
-![064.png](https://assets.minorcell.dev/064.webp)
+![064.png](https://assets.minorcell.dev/agent-is-llm-plus-tools-cover.webp)
 
 最近，AI Agent 这个词非常火。
 

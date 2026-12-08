@@ -18,7 +18,7 @@ tags:
 author: minorcell
 ---
 
-![085.webp](https://assets.minorcell.dev/085.webp)
+![085.webp](https://assets.minorcell.dev/docker-getting-started-cover.webp)
 
 ## **为什么我们需要 Docker？**
 

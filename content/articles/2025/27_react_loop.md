@@ -29,13 +29,13 @@ keywords:
   - AI Agent开发
 ---
 
-![086.webp](https://assets.minorcell.dev/086.webp)
+![086.webp](https://assets.minorcell.dev/react-loop-cover.webp)
 
 我一直在使用 ChatGPT 或通义千问这样的 AI 工具，它们很强大，但多数情况下都是“一问一答”。我提一个问题，它给一个答案。
 
 但我注意到，像 Manus 或 Claude Code CLI 这样的“Agent”（智能体）产品，它们似乎可以**自动执行**任务。你给它一个目标，它会自己去调用工具、分析结果、继续下一步，直到任务完成。
 
-![066](https://assets.minorcell.dev/066.png)
+![066](https://assets.minorcell.dev/react-loop-diagram.png)
 
 这到底是怎么做到的？它如何摆脱“一问一答”的限制，实现自动循环？这就是我这周探索的问题。
 
@@ -56,7 +56,7 @@ keywords:
 
 我查看了 Claude 编码助手（我在 Mac 上的路径是 `./claude/projects/*.jsonl`）的会话日志文件。这些 `.jsonl` 文件记录了我和 Agent 的完整对话。
 
-![067](https://assets.minorcell.dev/067.webp)
+![067](https://assets.minorcell.dev/react-loop-claude-log.webp)
 
 我发现，里面的消息（Message）并不仅仅是“我问”和“它答”，而是主要有四种类型：
 
@@ -103,7 +103,7 @@ class SimpleAgent {
 
 为了快速验证我的想法，我让 Claude Code 基于 Plasmo 快速开发了一个侧边栏形式的 Browser Agent，效果如下：
 
-![068](https://assets.minorcell.dev/068.webp)
+![068](https://assets.minorcell.dev/react-loop-demo.webp)
 
 > 这不是产品，只是 Demo。仅用于验证我自己所理解的 Loop。
 

@@ -8,7 +8,7 @@ keywords: [AI编程, Hardcode, 代码质量, AI Agent, 重构]
 order: 39
 ---
 
-![202605](https://assets.minorcell.dev/202605.webp)
+![202605](https://assets.minorcell.dev/ai-hardcode-trap-cover.webp)
 
 最近重度依赖 AI Agent（比如 Claude Code/Codex）做开发，本以为效率原地起飞 🚀。直到这两天为了加新功能，我不得不去通读了一遍它写的代码。
 

@@ -29,7 +29,7 @@ keywords:
   - React前端路由
 ---
 
-![075](https://assets.minorcell.dev/075.webp)
+![075](https://assets.minorcell.dev/react-use-search-params-cover.webp)
 
 在开发 React 应用时，我们经常遇到一种场景：用户在搜索框输入关键词，筛选出一个列表，然后希望把这个结果分享给同事。
 

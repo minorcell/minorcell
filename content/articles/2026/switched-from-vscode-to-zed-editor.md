@@ -18,7 +18,7 @@ keywords:
 order: 54
 ---
 
-![信息图：默认编辑器从 VS Code 换成 Zed。Zed 更快更轻，并通过 ACP 接入 Claude Code、Codex 和 Copilot，扩展权限也更受约束。](https://assets.minorcell.dev/202646.webp)
+![信息图：默认编辑器从 VS Code 换成 Zed。Zed 更快更轻，并通过 ACP 接入 Claude Code、Codex 和 Copilot，扩展权限也更受约束。](https://assets.minorcell.dev/switched-vscode-to-zed-cover.webp)
 
 本期唠嗑。
 

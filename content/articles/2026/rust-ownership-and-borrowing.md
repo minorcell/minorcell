@@ -8,7 +8,7 @@ keywords: [Rust, 所有权, 借用, 内存管理, 堆栈, 系统编程]
 order: 37
 ---
 
-![202603](https://assets.minorcell.dev/202603.webp)
+![202603](https://assets.minorcell.dev/rust-ownership-borrowing-cover.webp)
 
 > 本文写作时，极大的借鉴了[《The Rust Programming Language》](https://kaisery.github.io/trpl-zh-cn/ch04-01-what-is-ownership.html)（俗称“Rust 圣经”）中相关章节的内容和结构，在此表示感谢。
 

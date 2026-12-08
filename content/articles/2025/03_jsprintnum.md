@@ -20,7 +20,7 @@ tags:
 author: minorcell
 ---
 
-![010.png](https://assets.minorcell.dev/010.png)
+![010.png](https://assets.minorcell.dev/js-async-print-numbers-cover.png)
 
 > 本文将摒弃 Web API (`requestAnimationFrame`)，在 Node 环境中探讨六种实现方案，展示不同编程范式下的异步控制技巧。
 

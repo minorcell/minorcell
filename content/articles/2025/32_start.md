@@ -8,7 +8,7 @@ keywords: [Bun, Node.js, Agent, ReAct, Runtime]
 order: 3
 ---
 
-![076](https://assets.minorcell.dev/076.webp)
+![076](https://assets.minorcell.dev/why-bun-for-agent-cover.webp)
 
 ## 一切都从那条「收购 Bun」的新闻开始
 
@@ -32,7 +32,7 @@ order: 3
 
 这和我对「传统 JS 运行时」的印象已经完全不一样了。
 
-![078](https://assets.minorcell.dev/078.webp)
+![078](https://assets.minorcell.dev/why-bun-acquisition-news.webp)
 
 ## 先说说我的技术背景：为什么要写这个专题？
 
@@ -99,7 +99,7 @@ order: 3
 
 > 用 **Bun + TypeScript**，写一个「不到百行代码」的极简 ReAct Agent Demo。
 
-![079](https://assets.minorcell.dev/079.webp)
+![079](https://assets.minorcell.dev/why-bun-react-agent-demo.webp)
 
 这个 Agent 不追求多复杂的功能，专注这几件事：
 
@@ -132,7 +132,7 @@ order: 3
 
 周末刷 X，看到老许的[帖子](https://x.com/xushiwei/status/1997328503985852798)，如下：
 
-![080](https://assets.minorcell.dev/080.webp)
+![080](https://assets.minorcell.dev/why-bun-runtime-evolution.webp)
 
 这句话我很认同。
 前后端统一 TS 技术栈，对个人开发者来说太友好了：

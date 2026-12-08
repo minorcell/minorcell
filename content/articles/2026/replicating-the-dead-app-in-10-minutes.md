@@ -10,7 +10,7 @@ tags: [Expo, Supabase, MCP, AI Agent, vibe coding, React Native, Edge Functions]
 order: 36
 ---
 
-![202602](https://assets.minorcell.dev/202602.jpg)
+![202602](https://assets.minorcell.dev/replicating-dead-app-cover.jpg)
 
 > 视频链接：[10分钟复刻爆火「死了么」App：vibe coding 实战](https://www.bilibili.com/video/BV1yEr4BJE8B/)
 

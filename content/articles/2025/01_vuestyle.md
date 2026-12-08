@@ -19,7 +19,7 @@ tags:
 author: minorcell
 ---
 
-![011.png](https://assets.minorcell.dev/011.png)
+![011.png](https://assets.minorcell.dev/vue-style-isolation-cover.png)
 
 > 在大型 Vue 项目中，样式管理面临两大核心挑战：**避免全局污染**和**实现动态更新**。Vue 单文件组件通过多种创新方案解决了这些问题，本文将深入解析这些"黑魔法"的工作原理与最佳实践。
 

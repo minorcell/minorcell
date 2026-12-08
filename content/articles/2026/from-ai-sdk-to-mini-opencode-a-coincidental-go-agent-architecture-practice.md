@@ -16,7 +16,7 @@ order: 46
 >
 > Memo Code：https://github.com/minorcell/memo-code
 
-![终端里运行 mini-opencode：左侧是对话和 Composer，右侧显示本轮用了 37k token。](https://assets.minorcell.dev/202636.webp)
+![终端里运行 mini-opencode：左侧是对话和 Composer，右侧显示本轮用了 37k token。](https://assets.minorcell.dev/mini-opencode-tui-cover.webp)
 
 前阵子，我写过一篇 [从零构建 Mini Claude Code](https://minorcell.dev/tutorials/build-mini-claude-code) 的 Agent 开发入门教程。
 

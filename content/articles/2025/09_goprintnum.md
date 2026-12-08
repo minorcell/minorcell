@@ -18,7 +18,7 @@ tags:
 author: minorcell
 ---
 
-![008.jpg](https://assets.minorcell.dev/008.jpg)
+![008.jpg](https://assets.minorcell.dev/go-concurrency-print-numbers-cover.jpg)
 
 # 从 Sleep 到 Select：用一个例子掌握 Go 并发编程精髓
 

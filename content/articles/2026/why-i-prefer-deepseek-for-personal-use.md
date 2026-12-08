@@ -8,7 +8,7 @@ keywords: [DeepSeek, AI模型选择, 个人使用, AI Agent, 代码生成]
 order: 43
 ---
 
-![202634](https://assets.minorcell.dev/202634.webp)
+![202634](https://assets.minorcell.dev/why-prefer-deepseek-cover.webp)
 
 从去年八九月份开始，我几乎就不怎么再手写代码了。
 

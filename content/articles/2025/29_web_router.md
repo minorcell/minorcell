@@ -29,7 +29,7 @@ keywords:
   - SEO路由优化
 ---
 
-![084.webp](https://assets.minorcell.dev/084.webp)
+![084.webp](https://assets.minorcell.dev/web-router-hash-vs-history-cover.webp)
 
 ## 背景
 

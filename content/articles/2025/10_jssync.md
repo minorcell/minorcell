@@ -12,7 +12,7 @@ tags:
   - 异步机制
 ---
 
-![082.webp](https://assets.minorcell.dev/082.webp)
+![082.webp](https://assets.minorcell.dev/js-event-loop-cover.webp)
 
 > 本文从经典的 Promise 与 setTimeout 执行顺序问题入手，深入浅出地剖析了 JavaScript 的单线程模型、事件循环（Event Loop）机制。通过辨析宏任务与微任务的区别与优先级，帮助你彻底理解 JS 异步执行的底层原理，看懂页面卡顿的真相。
 
@@ -90,7 +90,7 @@ document.getElementById('myButton').addEventListener('click', function () {
 
 这个模型可以用一张经典的图来表示：
 
-![019.jpg](https://assets.minorcell.dev/019.jpg)
+![019.jpg](https://assets.minorcell.dev/js-event-loop-task-queue.jpg)
 
 ## **微任务（Microtask）和宏任务（Macrotask）**
 

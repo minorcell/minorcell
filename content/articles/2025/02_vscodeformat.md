@@ -19,7 +19,7 @@ tags:
 author: minorcell
 ---
 
-![016.webp](https://assets.minorcell.dev/016.webp)
+![016.webp](https://assets.minorcell.dev/vscode-auto-format-cover.webp)
 
 > 在团队协作中，**代码风格一致性**是提升开发效率的关键因素。通过 VSCode + ESLint + Prettier 的组合，开发者可以在保存文件时自动完成代码规范检查和格式化，将人工干预降至最低。本文将揭示这套自动化工作流的配置奥秘。
 

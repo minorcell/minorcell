@@ -17,7 +17,7 @@ tags:
 author: minorcell
 ---
 
-![021.webp](https://assets.minorcell.dev/021.webp)
+![021.webp](https://assets.minorcell.dev/claude-code-subagent-cover.webp)
 
 > 这篇文章是一个实践教程，读完后，你将学会如何在 Claude Code 环境中，创建和使用这些 AI 代理，从而显著提升代码生成、数据分析等复杂任务的效率和准确性。
 

@@ -19,7 +19,7 @@ tags:
 author: minorcell
 ---
 
-![013.webp](https://assets.minorcell.dev/013.webp)
+![013.webp](https://assets.minorcell.dev/http-status-codes-cover.webp)
 
 > 当你在浏览器输入网址按下回车，一场无声的对话正在发生。服务器用三位数字回应着每个请求——这些 HTTP 状态码是互联网世界的通用语言，无论你是开发者、运维工程师还是产品经理，理解它们都能让你在数字世界中如鱼得水。
 

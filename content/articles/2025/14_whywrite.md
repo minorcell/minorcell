@@ -18,7 +18,7 @@ tags:
 author: minorcell
 ---
 
-![027.avif](https://assets.minorcell.dev/027.avif)
+![027.avif](https://assets.minorcell.dev/why-technical-writing-cover.avif)
 
 我从去年（24 年）开始，开始在[稀土掘金社区](https://juejin.cn/)写作。至今，累计发布了近 60 篇文章，收获了五万多次阅读。
 

@@ -8,7 +8,7 @@ keywords: [注释, 代码质量, 重构, 可维护性, 工程实践]
 order: 57
 ---
 
-![对比图：左边用注释解释意图不清的代码，右边重写成能读懂的加权和，注释只说明为什么。](https://assets.minorcell.dev/2026049.webp)
+![对比图：左边用注释解释意图不清的代码，右边重写成能读懂的加权和，注释只说明为什么。](https://assets.minorcell.dev/dont-comment-bad-code-rewrite-it-cover.webp)
 
 别给烂代码写注释——重写它；
 
