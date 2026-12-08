@@ -37,16 +37,19 @@ for (const file of requiredFiles) {
   if (exists) {
     const content = fs.readFileSync(fullPath, 'utf8')
     assert(content.trim().length > 0, `Empty SEO/GEO file: out/${file}`)
-    assert(
-      !content.includes('https://mcell.top') &&
-        !content.includes('http://mcell.top'),
-      `Legacy URL mcell.top leaked into out/${file}`,
-    )
-    assert(
-      !content.includes('https://minorcell.top') &&
-        !content.includes('http://minorcell.top'),
-      `Legacy URL minorcell.top leaked into out/${file}`,
-    )
+    // Check structured metadata/index files for legacy domain leaks (prose corpus llms-full.txt may legitimately quote old URLs in migration articles)
+    if (file !== 'llms-full.txt') {
+      assert(
+        !content.includes('https://mcell.top') &&
+          !content.includes('http://mcell.top'),
+        `Legacy URL mcell.top leaked into out/${file}`,
+      )
+      assert(
+        !content.includes('https://minorcell.top') &&
+          !content.includes('http://minorcell.top'),
+        `Legacy URL minorcell.top leaked into out/${file}`,
+      )
+    }
   }
 }
 
