@@ -715,7 +715,8 @@
 }
 
 .discussion-dialog,
-.external-link-dialog {
+.external-link-dialog,
+.image-lightbox-dialog {
   padding: 0;
   border: 0;
   background: transparent;
@@ -723,7 +724,8 @@
 }
 
 .discussion-dialog:modal,
-.external-link-dialog:modal {
+.external-link-dialog:modal,
+.image-lightbox-dialog:modal {
   overscroll-behavior: contain;
 }
 
@@ -765,4 +767,23 @@
   overscroll-behavior: contain;
   background: rgb(0 0 0 / 30%);
   backdrop-filter: blur(4px);
+}
+
+.image-lightbox-dialog[open] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.image-lightbox-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(0 0 0 / 82%);
+  backdrop-filter: blur(6px);
 }
