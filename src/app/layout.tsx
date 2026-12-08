@@ -50,6 +50,11 @@ export const metadata: Metadata = {
   twitter: rootMetadata.twitter,
   robots: rootMetadata.robots,
   manifest: '/manifest.json',
+  verification: {
+    other: {
+      'baidu-site-verification': 'codeva-Q8rw4GYw6I',
+    },
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
