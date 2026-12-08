@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 
-const siteUrl = (process.env.SITE_URL ?? 'https://minorcell.top').replace(
+const siteUrl = (process.env.SITE_URL ?? 'https://minorcell.dev').replace(
   /\/$/,
   '',
 )

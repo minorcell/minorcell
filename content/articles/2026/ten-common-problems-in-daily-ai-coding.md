@@ -24,7 +24,7 @@ order: 40
 问题不是“看着也能跑”，问题是：**类型服务失效**。后续再 AI coding，模型经常忘记把这些“临时写法”改回规范写法，久而久之就变成隐患或者 bug。
 
 这个我单独写过：
-[https://minorcell.top/articles/2026/ai-always-like-hard-code](https://minorcell.top/articles/2026/ai-always-like-hard-code)
+[https://minorcell.dev/articles/2026/ai-always-like-hard-code](https://minorcell.dev/articles/2026/ai-always-like-hard-code)
 
 ## 2. 不更新文档：文档漂移，Agent 还会一本正经地错
 
