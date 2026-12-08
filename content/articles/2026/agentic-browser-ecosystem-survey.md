@@ -24,7 +24,7 @@ keywords:
 order: 61
 ---
 
-![示意图：Agent 连到一棵 HTML 结构树，而不是像素。图注写着模型看见的不是像素，是结构。](https://stack-mcell.tos-cn-shanghai.volces.com/agentic-browser-survey-cover.png)
+![示意图：Agent 连到一棵 HTML 结构树，而不是像素。图注写着模型看见的不是像素，是结构。](https://assets.minorcell.dev/agentic-browser-survey-cover.png)
 
 去年 10 月底的公司黑客松上，我们组做了一个能操作电脑的 Agent：让它自己打开浏览器、帮我导航网页（当时的演示我传到了 [B 站](https://www.bilibili.com/video/BV1oTszz7EuP/)）。Agent 本身的调用没问题，但它在操作浏览器时慢得让人着急：每一步都要先详细解析一遍页面结构，操作期间我还只能在旁边干看着，不能动这台电脑。这种速度和效率，还不如我自己上手点。
 
@@ -42,7 +42,7 @@ order: 61
 - **写框架的**：解决“怎么驱动浏览器干活”，代表是 Browser Use、Stagehand、Skyvern。
 - **卖服务器的**：解决“浏览器跑在哪”。成千上万个 AI 同时上网，每个都需要一个浏览器环境，于是有了 Steel、Hyperbrowser、Browserbase 这类托管/自托管浏览器云。
 
-![Agent 浏览器生态三层结构](https://stack-mcell.tos-cn-shanghai.volces.com/agentic-browser-layers.png)
+![Agent 浏览器生态三层结构](https://assets.minorcell.dev/agentic-browser-layers.png)
 
 这一层划分的好处很实际：**选型时分开决策**。框架和基础设施不是竞品——Browser Use 搭配 Steel、Stagehand 搭配 Browserbase，是常见组合。
 
@@ -64,7 +64,7 @@ order: 61
 
 **看照片（视觉路线）**：每做一步，截一张整页图，AI 看图决定点哪。这就是各种 “computer use” 的做法。好处是“人能看到就能点”——任何界面、任何网站，甚至桌面软件都能操作。代价是贵：每一眼都是一张照片的 token，成本比读菜单**高约一个数量级**（第三方评测 [Respan](https://www.respan.ai/market-map/compare/anthropic-computer-use-vs-openai-operator) 测得 Anthropic 的方案每个任务约 $0.3–1.5，是主流方案里最贵的）；而且看图猜坐标，点错是常事。
 
-![三条技术路线对比](https://stack-mcell.tos-cn-shanghai.volces.com/agentic-browser-routes.png)
+![三条技术路线对比](https://assets.minorcell.dev/agentic-browser-routes.png)
 
 还有第三条路刚冒头：**网站主动配合**。Google 和微软联合起草的 WebMCP 方案（W3C 草案）让网站自己声明“我支持这些操作”——比如订票网站直接告诉 AI“我的搜索接口长这样”，AI 就不再需要读菜单或看照片，直接从源头对接。官方宣称比视觉循环快 8-12 倍（早期基准，未经广泛复现），目前还在 Chrome 的公开试用阶段。
 

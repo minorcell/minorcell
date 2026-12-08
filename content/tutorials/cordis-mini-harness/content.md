@@ -19,7 +19,7 @@ tags: [Cordis, DeepSeek, Agent, TypeScript]
 
 最后拼出来的东西长这样：
 
-![mini harness 装配图](https://stack-mcell.tos-cn-shanghai.volces.com/cordis-mini-harness-assembly.png)
+![mini harness 装配图](https://assets.minorcell.dev/cordis-mini-harness-assembly.png)
 
 八枚插件，三个服务，两个事件。`mini-llm`、`mini-tools`、`mini-agent` 提供服务；三个工具插件（bash、fetch、search）通过 `inject` 依赖 `tools`；`mini-prompt` 和 `tracer` 通过 `ctx.on` 参与事件。没有“主程序”——只有插件和它们之间的关系。
 
@@ -144,7 +144,7 @@ mini 版照做：
 
 现在有了“能聊天”的 `llm`、三个真实工具、一条可插拔的提示词链，还差一个把它们连起来的循环。这就是 Agent 的核心：模型输出工具调用 → 代码执行 → 结果回填 → 模型继续决策，直到给出最终回答。
 
-![Agent 循环流程图](https://stack-mcell.tos-cn-shanghai.volces.com/cordis-mini-harness-loop.png)
+![Agent 循环流程图](https://assets.minorcell.dev/cordis-mini-harness-loop.png)
 
 ```ts step file=project/agent.ts highlight=4:12,34:70
 

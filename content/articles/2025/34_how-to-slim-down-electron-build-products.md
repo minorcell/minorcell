@@ -8,7 +8,7 @@ keywords: [Electron, 体积优化, SourceMap, 依赖治理, 打包优化]
 order: 34
 ---
 
-![089](https://stack-mcell.tos-cn-shanghai.volces.com/089.webp)
+![089](https://assets.minorcell.dev/089.webp)
 
 > 最近事情较多，上班忙、下班写论文...更文速度较慢，还望谅解。
 

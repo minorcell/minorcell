@@ -27,7 +27,7 @@ keywords:
   - React嵌套更新
 ---
 
-![081.webp](https://stack-mcell.tos-cn-shanghai.volces.com/081.webp)
+![081.webp](https://assets.minorcell.dev/081.webp)
 
 最近，我遇到了一个很有意思的 React 问题。
 

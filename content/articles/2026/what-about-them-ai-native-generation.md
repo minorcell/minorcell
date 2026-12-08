@@ -9,7 +9,7 @@ keywords: [AI 原生一代, 软件工程, 自动化悖论, Spec Kit, AI 教育, 
 order: 68
 ---
 
-![那他们呢？AI 原生一代与软件工程的三个路标](https://stack-mcell.tos-cn-shanghai.volces.com/them-ai-native-generation-cover-20260923.png)
+![那他们呢？AI 原生一代与软件工程的三个路标](https://assets.minorcell.dev/them-ai-native-generation-cover-20260923.png)
 
 刘胜与那篇[《我不得不把才华埋葬在昨天》](https://mp.weixin.qq.com/s/zk0KxuLzhmMJ4LPYW_OHMA)刷屏之后，很多人转给我，说结尾那几段问到心里去了：学生肯定用 AI 做 Lab，工程能力会垮，那他们怎么办？
 
@@ -39,7 +39,7 @@ order: 68
 
 航空业有个著名的“自动化悖论”。自动驾驶越好，飞行员平时越轻松，手动飞行的机会可能越少；可恰恰是在最极端的情况下——自动驾驶失效、仪表互相矛盾、警报响成一片——需要人接管。[法航 447 事故资料](https://en.wikipedia.org/wiki/Air_France_Flight_447)里，自动驾驶断开后的失速识别与机组协同都是关键问题。这不是一句“飞行员太久没手飞”就能解释的事故，却提醒我：**自动化程度越高的系统，异常发生时对人的判断和接管能力要求可能越高。**
 
-![自动化程度提高时，日常练习机会与异常接管难度的概念示意](https://stack-mcell.tos-cn-shanghai.volces.com/them-automation-paradox-20260923.png)
+![自动化程度提高时，日常练习机会与异常接管难度的概念示意](https://assets.minorcell.dev/them-automation-paradox-20260923.png)
 
 软件行业也可能遇到类似的问题。AI 把“平时”的成本打到地板上，但系统不会自动变得更安全，风险可能被压缩到更少的时刻、更隐蔽的角落。平时越顺，出事的那一刻，对手上那个人功底的要求就越狠。
 
@@ -55,7 +55,7 @@ order: 68
 
 **“验证”成了新的瓶颈。** 代码生成越来越快，review、测试、评估的压力也跟着增加。[OpenAI Evals](https://github.com/openai/evals)这样的项目，把给模型产出写“考卷”变成了可复用的工作流。还有个更微妙的连锁反应：代码太多，没人读得完了，于是“代码是资产”这个信念在动摇——生成一万行只要几分钟，但理解、验证、维护这一万行的成本一文没少。**代码在通胀，理解在通缩。** 真正保值的，是你脑子里那份对系统的理解。
 
-![从意图、规格到实现、验证与负责的 AI 工程闭环](https://stack-mcell.tos-cn-shanghai.volces.com/them-agent-workflow-20260923.png)
+![从意图、规格到实现、验证与负责的 AI 工程闭环](https://assets.minorcell.dev/them-agent-workflow-20260923.png)
 
 注意，这些没有一个是“结论”。它们全是进行中的实验，明年可能又翻篇。但这恰恰是最值得知道的：**我们不是在一条修好的路上走，我们是在一边走一边铺路。**
 

@@ -19,7 +19,7 @@ tags:
 author: minorcell
 ---
 
-![077](https://stack-mcell.tos-cn-shanghai.volces.com/077.webp)
+![077](https://assets.minorcell.dev/077.webp)
 
 > 哈希（Hash）是计算机科学中一个基础且至关重要的概念，它几乎贯穿了从数据结构到信息安全的每一个角落。然而，其抽象的定义常常使初学者望而却步。本文将借助一个日常生活的场景，为你揭示哈希算法的本质。
 

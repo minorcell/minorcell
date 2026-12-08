@@ -24,7 +24,7 @@ keywords:
   - ECharts 实例
 ---
 
-![083.webp](https://stack-mcell.tos-cn-shanghai.volces.com/083.webp)
+![083.webp](https://assets.minorcell.dev/083.webp)
 
 > 本文将作为你的 ECharts 入门指南，带你系统性地梳理 ECharts 的核心知识体系，并通过一个贴近实际业务的“高三期末考试成绩分析”案例，手把手教你如何将数据转化为富有洞察力的图表。
 
@@ -42,7 +42,7 @@ keywords:
 
 ECharts 官网提供了海量的[示例](https://echarts.apache.org/examples/zh/index.html)，几乎涵盖了你能想到的所有图表效果。甚至，它的[配置项文档](https://echarts.apache.org/zh/option.html)本身就是可交互的——你可以一边修改配置，一边实时预览效果。这极大地降低了学习门槛。
 
-![043.png](https://stack-mcell.tos-cn-shanghai.volces.com/043.png)
+![043.png](https://assets.minorcell.dev/043.png)
 
 ## ECharts 初体验：绘制你的第一个图表
 
@@ -109,7 +109,7 @@ ECharts 官网提供了海量的[示例](https://echarts.apache.org/examples/zh/
 ```
 
 :::
-![044.png](https://stack-mcell.tos-cn-shanghai.volces.com/044.png)
+![044.png](https://assets.minorcell.dev/044.png)
 
 这个简单的例子，已经揭示了 ECharts 的核心工作流程：**引入脚本 -\> 准备容器 -\> 初始化实例 -\> 设置配置项**。而所有 ECharts 图表的实现，都蕴含在那个巨大的 `option` 对象中。
 
@@ -171,7 +171,7 @@ ECharts 支持的[图表类型](https://www.google.com/search?q=https://echarts.
 - `graph`: 关系图
 - ...等等
 
-![049.png](https://stack-mcell.tos-cn-shanghai.volces.com/049.png)
+![049.png](https://assets.minorcell.dev/049.png)
 
 `series` 的强大之处在于，它不仅定义了图表的“形”，更承载了图表的“魂”——数据。
 
@@ -197,7 +197,7 @@ xAxis: {
 }
 ```
 
-![050.png](https://stack-mcell.tos-cn-shanghai.volces.com/050.png)
+![050.png](https://assets.minorcell.dev/050.png)
 
 坐标轴的 `type` 是一个关键属性，它决定了坐标轴如何解析数据：
 
@@ -325,7 +325,7 @@ var option = {
 
 **分析目标**：直观对比各个班级的平均总分，了解班级间的整体学习水平差异。
 
-![045.png](https://stack-mcell.tos-cn-shanghai.volces.com/045.png)
+![045.png](https://assets.minorcell.dev/045.png)
 
 ::: details 完整代码
 
@@ -452,7 +452,7 @@ var option = {
 
 **分析目标**：以高三(1)班为例，分析数学单科成绩的分布情况（如：优秀、良好、及格、不及格）。
 
-![046.png](https://stack-mcell.tos-cn-shanghai.volces.com/046.png)
+![046.png](https://assets.minorcell.dev/046.png)
 
 ::: details 完整代码
 
@@ -577,7 +577,7 @@ var option = {
 
 **分析目标**：探究学生的物理成绩和化学成绩之间是否存在关联性。比如，是不是物理好的学生，化学也普遍不错？
 
-![047.png](https://stack-mcell.tos-cn-shanghai.volces.com/047.png)
+![047.png](https://assets.minorcell.dev/047.png)
 
 ::: details 完整代码
 
@@ -686,7 +686,7 @@ var option = {
 
 **分析目标**：选取总分排名前三的学生，用雷达图对比他们的各科能力，分析他们的学科优势与短板。
 
-![048.png](https://stack-mcell.tos-cn-shanghai.volces.com/048.png)
+![048.png](https://assets.minorcell.dev/048.png)
 
 ::: details 完整代码
 

@@ -8,7 +8,7 @@ keywords: [Clash, 代理, 系统代理, TUN, fake-ip, 路由表, socket, DNS, �
 order: 69
 ---
 
-![示意图：电脑发出请求，小猫咪接管流量后加密转发到境外服务器，再代为访问 GitHub](https://stack-mcell.tos-cn-shanghai.volces.com/clash-cover.png)
+![示意图：电脑发出请求，小猫咪接管流量后加密转发到境外服务器，再代为访问 GitHub](https://assets.minorcell.dev/clash-cover.png)
 
 # 打开 Clash 之后，你的电脑里发生了什么
 
@@ -119,11 +119,11 @@ const res = await fetch("https://github.com")
 
 有两种实现。这就是系统代理和 TUN 模式的区别，也是 Clash 面板上一堆开关背后的故事。
 
-![示意图：系统代理靠程序自觉读代理设置，TUN 模式靠内核路由表强制接管所有程序流量](https://stack-mcell.tos-cn-shanghai.volces.com/clash-proxy-vs-tun.png)
+![示意图：系统代理靠程序自觉读代理设置，TUN 模式靠内核路由表强制接管所有程序流量](https://assets.minorcell.dev/clash-proxy-vs-tun.png)
 
 先看全链路，建立整体认知，再往下拆细节：
 
-![示意图：应用程序 → 操作系统内核 → Clash → 境外代理服务器 → GitHub 的完整请求链路，以及两种拦截方式](https://stack-mcell.tos-cn-shanghai.volces.com/clash-full-flow.png)
+![示意图：应用程序 → 操作系统内核 → Clash → 境外代理服务器 → GitHub 的完整请求链路，以及两种拦截方式](https://assets.minorcell.dev/clash-full-flow.png)
 
 后面每一节拆的就是这张图上的某一层。
 
@@ -200,7 +200,7 @@ Clash 的解法很直接：既然路由表在我手里，那我顺手把 DNS 查
 
 用假 IP 做信物换域名，这是我个人在整套方案里最欣赏的设计。
 
-![示意图：程序问 github.com 的 IP，Clash 返回假 IP 198.18.0.5，程序拿假 IP 发包被路由表截进 Clash，Clash 翻小本子反推出真实域名](https://stack-mcell.tos-cn-shanghai.volces.com/clash-fake-ip.png)
+![示意图：程序问 github.com 的 IP，Clash 返回假 IP 198.18.0.5，程序拿假 IP 发包被路由表截进 Clash，Clash 翻小本子反推出真实域名](https://assets.minorcell.dev/clash-fake-ip.png)
 
 ### fake-ip 的局限
 

@@ -26,7 +26,7 @@ keywords:
   - 前端架构
 ---
 
-![035.png](https://stack-mcell.tos-cn-shanghai.volces.com/035.png)
+![035.png](https://assets.minorcell.dev/035.png)
 
 > 很高兴我们能在上一篇[《JavaScript 运行机制》](https://minorcell.dev/articles/2025/10_jssync) 的基础上，继续深入这个话题。上次我们聊到，真正单线程的是执行我们 JavaScript 代码的**主线程**。但是，现代浏览器早已不是一个简单的脚本执行器，它是一个庞大而精密的平台，为了追求更流畅、更强大的用户体验，它在底层为我们做了许多工作，其中就包括提供了“多线程”的能力。今天，我们就来聊一聊浏览器背后的那些默默工作的“工人们”——JavaScript 的 Worker 们。
 
@@ -246,7 +246,7 @@ Worklet 将 Web 的可编程性带入了一个新的维度，它让我们有能�
 
 ## 总结
 
-![034.png](https://stack-mcell.tos-cn-shanghai.volces.com/034.png)
+![034.png](https://assets.minorcell.dev/034.png)
 
 回顾一下今天我们认识的这些“工人们”：
 

@@ -19,7 +19,7 @@ tags:
 author: minorcell
 ---
 
-![015.png](https://stack-mcell.tos-cn-shanghai.volces.com/015.png)
+![015.png](https://assets.minorcell.dev/015.png)
 
 > 曾经我在写第一个 Go demo 的时候，数据库账号密码直接写死在 `main.go` 里——看起来直接又高效。可当我把代码推上 GitHub，才意识到"直觉开发"是一种危险的自信。
 

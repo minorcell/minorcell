@@ -13,7 +13,7 @@ description: >
 - **位置与命名**：`content/articles/2026/<slug>.md`，描述性 kebab-case slug（如 `deepseek-harness-everything-is-a-plugin`），不要编号前缀。
 - **frontmatter** 必填字段：`type: article`、`title`、`date`、`updated`、`description`（一两句，含关键词）、`tags`、`keywords`（数组格式）、`order`（排序号，写前先 `grep -h "^order:" content/articles/2026/*.md | sort -t: -k2 -n | tail -3` 取最大值 +1）。
   - 列表排序规则（`src/lib/content-parser.ts` 的 `getAllArticles`）：`date` 降序为主键，**同 date 时 `order` 降序**，再同则 slug 字典序。新文章 date 用发布当天、order 取最大值 +1，即可保证排在同日文章最前。
-- **封面图**：文章开头第一行放 TOS 图床 PNG：`![](https://stack-mcell.tos-cn-shanghai.volces.com/<key>.png)`。制作法见第 3 节。
+- **封面图**：文章开头第一行放 TOS 图床 PNG：`![](https://assets.minorcell.dev/<key>.png)`。制作法见第 3 节。
 - **中文排版**：全文用中文弯引号（`“”`），**不允许直引号**，含 frontmatter 的 title/description。引用英文原文也用弯引号。写完用脚本检查配对。
 - **站内链接**：`/articles/2026/<slug>`（含年份目录）。引用自己旧文时优先内链。
 - **文风**：第一人称、口语化、观点鲜明（粗体强调）、短段落、小标题分层；文中有示意代码时明确标注"示意代码，以官方文档为准"。
@@ -27,7 +27,7 @@ description: >
 
 ## 3. 配图规则
 
-- **图床统一**：所有图片（封面、插图、截图）上传 TOS 桶 `stack-mcell`，引用裸 URL `https://stack-mcell.tos-cn-shanghai.volces.com/<key>`。上传用 `tosutil cp <file> tos://stack-mcell/<key> -contentType=image/png -acl=public-read`，**走 `~/.tosutilconfig` 里的默认凭证**；显式传 `-e/-i/-k`（环境变量里的 `TOS_AK/TOS_SK`）会报 `InvalidAccessKeyId`。上传后 `curl -sI` 校验 200 与 `Content-Type`。
+- **图床统一**：所有图片（封面、插图、截图）上传 TOS 桶 `stack-mcell`，引用裸 URL `https://assets.minorcell.dev/<key>`。上传用 `tosutil cp <file> tos://stack-mcell/<key> -contentType=image/png -acl=public-read`，**走 `~/.tosutilconfig` 里的默认凭证**；显式传 `-e/-i/-k`（环境变量里的 `TOS_AK/TOS_SK`）会报 `InvalidAccessKeyId`。上传后 `curl -sI` 校验 200 与 `Content-Type`。
 - **固化脚本**（在 `.claude/skills/write-article/scripts/` 下，所有转换过程优先用脚本，不要每次手写）：
   - `svg2png.py`：SVG → PNG。自动做 text 越界/重叠几何验证、按 viewBox 渲染截图、尺寸与四角背景色检查。用法：`python3 svg2png.py in.svg [-o out.png] [--scale 1|2] [--bg r,g,b]`（默认 2x；封面图用 `--scale 1` 输出 1536×1024）。
   - `svg2gif.py`：多帧静态 SVG → GIF 动图。逐帧截图、逐帧独立量化（防调色板串色）、末帧加长、逐帧像素差验证动画有效。用法：`python3 svg2gif.py frames/ -o out.gif [--pattern "frame-*.svg"] [--duration 800,800,2000]`。**帧 SVG 的生成仍由内容决定**：用 Python 脚本参数化生成各帧（状态用 dict 描述：节点颜色、边高亮、表格值），本脚本只负责转换与验证。

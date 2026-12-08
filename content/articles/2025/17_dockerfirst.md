@@ -18,7 +18,7 @@ tags:
 author: minorcell
 ---
 
-![085.webp](https://stack-mcell.tos-cn-shanghai.volces.com/085.webp)
+![085.webp](https://assets.minorcell.dev/085.webp)
 
 ## **为什么我们需要 Docker？**
 

@@ -9,13 +9,13 @@ keywords: [DeepSeek Harness, 一切皆插件, Cordis, 插件架构, Agent Harnes
 order: 60
 ---
 
-![示意图：DeepSeek Harness 没有内核，llm、sessions、tools、agents 和你的插件排在同一条可替换的链上。](https://stack-mcell.tos-cn-shanghai.volces.com/deepseek-harness-cover.png)
+![示意图：DeepSeek Harness 没有内核，llm、sessions、tools、agents 和你的插件排在同一条可替换的链上。](https://assets.minorcell.dev/deepseek-harness-cover.png)
 
 8 月 12 日深夜，DeepSeek 悄然上线了 V4 Pro 正式版：100 万 Token 上下文、最大 38.4 万输出，官方自测的 Agent 基准相比 4 月的预览版有了代际级别的提升——DeepSWE 从 12.8 跳到 62.7，Cybergym 到了 83.3。13 日官方公众号正式官宣，App、网页端和 API 同步上线。
 
 同一时间放出的，还有 **DeepSeek Harness** 的开发者预览版——一个开源的 agent 运行框架，命令行工具叫 `dsh`。
 
-![DeepSeek Harness 官网首页](https://stack-mcell.tos-cn-shanghai.volces.com/deepseek-harness-site-hero.png)
+![DeepSeek Harness 官网首页](https://assets.minorcell.dev/deepseek-harness-site-hero.png)
 
 我先体验了它的 Web 版，说实话，感觉挺有希望的。理由有两个：一是它深度绑定了自家的模型，Harness 配上 V4 Pro，再叠上上线初期（8 月 17 日调价前）每百万 Token 输入 3 元、输出 6 元的价格，这条路线的成本低得让人放心；二是信任。对 DeepSeek 这家公司的信任——说得更个人一点，对梁文锋的信任。
 
@@ -40,7 +40,7 @@ VS Code 的内核是写死的编辑器；Harness 没有内核。它底层基于�
 - VS Code 是**稳定内核 + 可插拔的外围**：内核离开插件照样活。
 - Harness 是**一堆插件的组合**：拆掉所有插件，什么都不剩。
 
-![VS Code 与 DeepSeek Harness 的架构对比](https://stack-mcell.tos-cn-shanghai.volces.com/deepseek-harness-architecture.png)
+![VS Code 与 DeepSeek Harness 的架构对比](https://assets.minorcell.dev/deepseek-harness-architecture.png)
 
 ## 支撑“一切皆插件”的四个机制
 
@@ -99,7 +99,7 @@ plugins:
 
 各插件之间的关系可以画成一张依赖图：官方插件各自把服务挂上上下文，你的插件只面向服务，不面向实现：
 
-![DeepSeek Harness 插件依赖关系图](https://stack-mcell.tos-cn-shanghai.volces.com/deepseek-harness-dependency.png)
+![DeepSeek Harness 插件依赖关系图](https://assets.minorcell.dev/deepseek-harness-dependency.png)
 
 你的插件和官方插件在同一个层面工作——官方插件能做的事，你都能做，包括替换掉官方插件本身。
 
@@ -146,7 +146,7 @@ plugins:
 
 整个通知过程是这样的：agent 循环在任务结束时发出事件，你的插件收到后借 `ctx.llm` 做一次总结，再把结果推给企业微信。每一个箭头都不是硬编码调用，而是服务与事件：
 
-![企业微信通知插件的时序图](https://stack-mcell.tos-cn-shanghai.volces.com/deepseek-harness-notify-sequence.png)
+![企业微信通知插件的时序图](https://assets.minorcell.dev/deepseek-harness-notify-sequence.png)
 
 二十行左右。前面讲的机制，这段代码全用上了：
 

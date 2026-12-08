@@ -29,7 +29,7 @@ keywords:
   - RAG优化
 ---
 
-![074](https://stack-mcell.tos-cn-shanghai.volces.com/074.webp)
+![074](https://assets.minorcell.dev/074.webp)
 
 GPT 5.1 发布已经有一段时间了，LLM（大语言模型）的能力边界再一次被拓宽。对于应用开发者而言，虽然模型越来越智能，但 API 的计费逻辑和底层限制依然没有变：**Token** 始终是那个核心计量单位。
 
@@ -103,7 +103,7 @@ console.log('Token Count:', tokens.length)
 enc.free()
 ```
 
-![71](https://stack-mcell.tos-cn-shanghai.volces.com/071.png)
+![71](https://assets.minorcell.dev/071.png)
 
 通过这种方式，你可以在发送请求前，精确地知道这段文本会消耗多少 Token。
 

@@ -19,13 +19,13 @@ keywords:
 order: 72
 ---
 
-![我目前最舒服的一套终端配置：Rex 终端搭配原生 Zsh、Starship 官方预设与 Fira Code Nerd Font](https://stack-mcell.tos-cn-shanghai.volces.com/my-most-comfortable-terminal-setup-cover.png)
+![我目前最舒服的一套终端配置：Rex 终端搭配原生 Zsh、Starship 官方预设与 Fira Code Nerd Font](https://assets.minorcell.dev/my-most-comfortable-terminal-setup-cover.png)
 
 直接分享我当前在 macOS 上的一套终端配置，**清单 + 复刻步骤**，照着跑一遍就能用。
 
 先看实际效果：
 
-![Rex 终端实际效果截图：alpine-milk 浅色主题搭配 Starship Nerd Font 预设与 FiraCode Nerd Font Mono 字体，显示目录、Git 分支状态与 Node.js 版本](https://stack-mcell.tos-cn-shanghai.volces.com/my-most-comfortable-terminal-setup-preview.png)
+![Rex 终端实际效果截图：alpine-milk 浅色主题搭配 Starship Nerd Font 预设与 FiraCode Nerd Font Mono 字体，显示目录、Git 分支状态与 Node.js 版本](https://assets.minorcell.dev/my-most-comfortable-terminal-setup-preview.png)
 
 ## 配置清单
 

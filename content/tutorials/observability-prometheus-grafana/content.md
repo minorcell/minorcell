@@ -51,7 +51,7 @@ PromQL 查询这些时间序列，回答你的问题
 Grafana 把查询结果渲染成可视化面板
 ```
 
-<!-- step-image src=https://stack-mcell.tos-cn-shanghai.volces.com/observability-prometheus-grafana-architecture.png alt=Prometheus 监控架构：Go 服务暴露 /metrics，Prometheus 定期拉取并存储时序数据，Grafana 通过 PromQL 查询展示 -->
+<!-- step-image src=https://assets.minorcell.dev/observability-prometheus-grafana-architecture.png alt=Prometheus 监控架构：Go 服务暴露 /metrics，Prometheus 定期拉取并存储时序数据，Grafana 通过 PromQL 查询展示 -->
 
 ### 整个监控栈的角色分工
 
@@ -124,7 +124,7 @@ http_requests_total{endpoint="/health",method="GET",status="200"} 3
 
 `指标名{标签集合} 值`——这就是整个 Prometheus 生态共用的文本格式，极其简单。
 
-<!-- step-image src=https://stack-mcell.tos-cn-shanghai.volces.com/202643.png alt=浏览器访问 localhost:8080/metrics 看到的 Prometheus 指标文本输出 -->
+<!-- step-image src=https://assets.minorcell.dev/202643.png alt=浏览器访问 localhost:8080/metrics 看到的 Prometheus 指标文本输出 -->
 
 ### Counter 的三条约束
 
@@ -301,7 +301,7 @@ docker compose up --build
 
 等容器全部启动（大约 30 秒），打开 `http://localhost:9090/targets`。你应该看到 `go-server` 的 State 是 **UP**，Last Scrape 在持续刷新。这个页面是 Prometheus 的「数据源健康视图」——它告诉你哪些目标正在被正常抓取。
 
-<!-- step-image src=https://stack-mcell.tos-cn-shanghai.volces.com/202644.png alt=终端 docker compose up 输出，四个服务全部启动，Prometheus targets 页面显示 go-server UP -->
+<!-- step-image src=https://assets.minorcell.dev/202644.png alt=终端 docker compose up 输出，四个服务全部启动，Prometheus targets 页面显示 go-server UP -->
 
 再等 1-2 分钟让 client 积累一些流量，然后在 Prometheus UI（`http://localhost:9090` → Graph）里输入：
 
@@ -359,7 +359,7 @@ http_requests_total{endpoint="/api/hello", method="GET", status="200"}
 
 打开 `http://localhost:3000`（admin / admin），进入 Dashboards 页面，你应该已经看到一个名为 **Go Server Metrics** 的 Dashboard。点进去，就是覆盖 QPS、错误率、P99 延迟、当前并发、订单速率的全套面板。
 
-<!-- step-image src=https://stack-mcell.tos-cn-shanghai.volces.com/202645.png alt=Grafana Dashboard 全貌，包含 QPS、错误率、P99 延迟、当前并发、订单统计等 Panel -->
+<!-- step-image src=https://assets.minorcell.dev/202645.png alt=Grafana Dashboard 全貌，包含 QPS、错误率、P99 延迟、当前并发、订单统计等 Panel -->
 
 这个 Dashboard 是通过左边的 `grafana/provisioning/datasources/datasource.yml` 配置自动加载的——Grafana 启动时读取 provisioning 目录下的文件，自动注册 Prometheus 数据源，再加载 `grafana/dashboards/` 下的 JSON 文件生成面板。
 

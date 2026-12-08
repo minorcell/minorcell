@@ -22,7 +22,7 @@ keywords:
   - AI 开发工具
 ---
 
-![056.png](https://stack-mcell.tos-cn-shanghai.volces.com/056.png)
+![056.png](https://assets.minorcell.dev/056.png)
 
 最近，如果你关注 AI 编程工具的生态，可能会注意到两个新名词频繁出现：**MCP** 和 **Agents.md**。
 
@@ -53,7 +53,7 @@ MCP（Model Context Protocol）是为大语言模型（LLM）提供标准化上�
 - **README.md** 是写给人看的：项目简介、快速上手、贡献指南、社区链接……它追求简洁、友好、有吸引力。
 - **AGENTS.md** 是写给 AI 编程代理（coding agent）看的：构建命令、测试流程、代码风格、依赖结构、CI 规则……它追求**精确、可执行、无歧义**。
 
-![057.png](https://stack-mcell.tos-cn-shanghai.volces.com/057.png)
+![057.png](https://assets.minorcell.dev/057.png)
 
 举个例子：人类看到“请先安装依赖”就懂了；但 AI 代理需要明确知道是 `npm install`、`yarn install` 还是 `pnpm install`。一个错字，整个自动化流程就可能崩掉。
 
