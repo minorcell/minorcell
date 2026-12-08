@@ -8,7 +8,7 @@ keywords: [AI批处理, 组件生成, UI开发, 前端工程]
 order: 38
 ---
 
-![202604](https://assets.minorcell.dev/202604.png)
+![202604](https://assets.minorcell.dev/202604.webp)
 
 > 一句话结论：**与其猜想要什么效果，不如一次性生成 20 个方案，直接挑。**
 

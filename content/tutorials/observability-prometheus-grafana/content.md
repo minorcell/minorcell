@@ -124,7 +124,7 @@ http_requests_total{endpoint="/health",method="GET",status="200"} 3
 
 `指标名{标签集合} 值`——这就是整个 Prometheus 生态共用的文本格式，极其简单。
 
-<!-- step-image src=https://assets.minorcell.dev/202643.png alt=浏览器访问 localhost:8080/metrics 看到的 Prometheus 指标文本输出 -->
+<!-- step-image src=https://assets.minorcell.dev/202643.webp alt=浏览器访问 localhost:8080/metrics 看到的 Prometheus 指标文本输出 -->
 
 ### Counter 的三条约束
 
@@ -301,7 +301,7 @@ docker compose up --build
 
 等容器全部启动（大约 30 秒），打开 `http://localhost:9090/targets`。你应该看到 `go-server` 的 State 是 **UP**，Last Scrape 在持续刷新。这个页面是 Prometheus 的「数据源健康视图」——它告诉你哪些目标正在被正常抓取。
 
-<!-- step-image src=https://assets.minorcell.dev/202644.png alt=终端 docker compose up 输出，四个服务全部启动，Prometheus targets 页面显示 go-server UP -->
+<!-- step-image src=https://assets.minorcell.dev/202644.webp alt=终端 docker compose up 输出，四个服务全部启动，Prometheus targets 页面显示 go-server UP -->
 
 再等 1-2 分钟让 client 积累一些流量，然后在 Prometheus UI（`http://localhost:9090` → Graph）里输入：
 

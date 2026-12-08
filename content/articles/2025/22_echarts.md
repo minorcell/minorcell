@@ -171,7 +171,7 @@ ECharts 支持的[图表类型](https://www.google.com/search?q=https://echarts.
 - `graph`: 关系图
 - ...等等
 
-![049.png](https://assets.minorcell.dev/049.png)
+![049.png](https://assets.minorcell.dev/049.webp)
 
 `series` 的强大之处在于，它不仅定义了图表的“形”，更承载了图表的“魂”——数据。
 

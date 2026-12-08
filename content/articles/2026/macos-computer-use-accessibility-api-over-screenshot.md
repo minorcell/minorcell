@@ -8,7 +8,7 @@ keywords: [macOS, Computer Use, Accessibility API, AI操控, AppleScript]
 order: 48
 ---
 
-![202601](https://assets.minorcell.dev/202601.jpg)
+![202601](https://assets.minorcell.dev/202601.webp)
 
 ## 从黑客松到真实需求
 

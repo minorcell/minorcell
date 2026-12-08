@@ -15,7 +15,7 @@ order: 60
 
 同一时间放出的，还有 **DeepSeek Harness** 的开发者预览版——一个开源的 agent 运行框架，命令行工具叫 `dsh`。
 
-![DeepSeek Harness 官网首页](https://assets.minorcell.dev/deepseek-harness-site-hero.png)
+![DeepSeek Harness 官网首页](https://assets.minorcell.dev/deepseek-harness-site-hero.webp)
 
 我先体验了它的 Web 版，说实话，感觉挺有希望的。理由有两个：一是它深度绑定了自家的模型，Harness 配上 V4 Pro，再叠上上线初期（8 月 17 日调价前）每百万 Token 输入 3 元、输出 6 元的价格，这条路线的成本低得让人放心；二是信任。对 DeepSeek 这家公司的信任——说得更个人一点，对梁文锋的信任。
 

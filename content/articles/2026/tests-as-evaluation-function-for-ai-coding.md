@@ -19,7 +19,7 @@ keywords:
 order: 71
 ---
 
-![AI 时代，我为什么追求 100% 的测试覆盖率？](https://assets.minorcell.dev/tests-as-evaluation-function-for-ai-coding-gemini.png)
+![AI 时代，我为什么追求 100% 的测试覆盖率？](https://assets.minorcell.dev/tests-as-evaluation-function-for-ai-coding-gemini.webp)
 
 最近参加了一场公司的黑客松比赛，同时也在推进自己的个人项目。在这两个项目中，我做了一个看似有些“偏执”的决定：**将测试覆盖率指标强制提升到 100%**。
 

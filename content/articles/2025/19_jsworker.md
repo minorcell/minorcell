@@ -246,7 +246,7 @@ Worklet 将 Web 的可编程性带入了一个新的维度，它让我们有能�
 
 ## 总结
 
-![034.png](https://assets.minorcell.dev/034.png)
+![034.png](https://assets.minorcell.dev/034.webp)
 
 回顾一下今天我们认识的这些“工人们”：
 

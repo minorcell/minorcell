@@ -56,7 +56,7 @@ keywords:
 
 我查看了 Claude 编码助手（我在 Mac 上的路径是 `./claude/projects/*.jsonl`）的会话日志文件。这些 `.jsonl` 文件记录了我和 Agent 的完整对话。
 
-![067](https://assets.minorcell.dev/067.png)
+![067](https://assets.minorcell.dev/067.webp)
 
 我发现，里面的消息（Message）并不仅仅是“我问”和“它答”，而是主要有四种类型：
 
@@ -103,7 +103,7 @@ class SimpleAgent {
 
 为了快速验证我的想法，我让 Claude Code 基于 Plasmo 快速开发了一个侧边栏形式的 Browser Agent，效果如下：
 
-![068](https://assets.minorcell.dev/068.png)
+![068](https://assets.minorcell.dev/068.webp)
 
 > 这不是产品，只是 Demo。仅用于验证我自己所理解的 Loop。
 

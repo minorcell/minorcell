@@ -8,7 +8,7 @@ keywords: [Memo Code, 安全设计, 子进程, 权限审批, Agent安全]
 order: 42
 ---
 
-![202622](https://assets.minorcell.dev/202622.png)
+![202622](https://assets.minorcell.dev/202622.webp)
 
 做 Agent 这类能「替用户干活」的工具，安全性是躲不掉的坎。
 

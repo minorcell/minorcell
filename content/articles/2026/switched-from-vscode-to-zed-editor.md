@@ -18,7 +18,7 @@ keywords:
 order: 54
 ---
 
-![信息图：默认编辑器从 VS Code 换成 Zed。Zed 更快更轻，并通过 ACP 接入 Claude Code、Codex 和 Copilot，扩展权限也更受约束。](https://assets.minorcell.dev/202646.png)
+![信息图：默认编辑器从 VS Code 换成 Zed。Zed 更快更轻，并通过 ACP 接入 Claude Code、Codex 和 Copilot，扩展权限也更受约束。](https://assets.minorcell.dev/202646.webp)
 
 本期唠嗑。
 
@@ -41,7 +41,7 @@ VS Code 对我来说一直是一个很舒服的平衡点：轻量、快捷、生
 
 所以在相当长的一段时间里，我其实都是 VS Code 粉。不是信仰粉，而是很实用主义地觉得：它确实好用。
 
-![VS Code 打开 Rust 文件，悬停 clone 时弹出 rust-analyzer 的类型和文档提示。](https://assets.minorcell.dev/vscode-rust.png)
+![VS Code 打开 Rust 文件，悬停 clone 时弹出 rust-analyzer 的类型和文档提示。](https://assets.minorcell.dev/vscode-rust.webp)
 
 ## AI IDE 用着用着，感觉有点不对了
 
@@ -133,7 +133,7 @@ VS Code 插件市场太大了，背后又是 Node 和 npm 生态。npm 作为全
 
 相信大家最近也刷到了：GitHub 员工安装了一个被投毒的插件，直接导致泄露了近 4000 个私有代码仓库。这种事听起来离谱，但在一个过于庞大的生态里，它就是可能发生。
 
-![Reddit r/webdev 帖子，标题是 GitHub confirms breach of 3,800 repos via malicious VSCode extension。](https://assets.minorcell.dev/github-3800-repos.png)
+![Reddit r/webdev 帖子，标题是 GitHub confirms breach of 3,800 repos via malicious VSCode extension。](https://assets.minorcell.dev/github-3800-repos.webp)
 
 所以我现在对插件市场越来越谨慎。
 

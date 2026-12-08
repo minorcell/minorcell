@@ -8,7 +8,7 @@ keywords: [MCP, 内容站点, AI集成, npx, CI/CD, 博客工具]
 order: 41
 ---
 
-![示意图：内容站点的 JSON 接到本地 npx MCP 服务，再把工具和知识提供给 Codex、Claude、Memo 和其他 Agent。](https://assets.minorcell.dev/202610.png)
+![示意图：内容站点的 JSON 接到本地 npx MCP 服务，再把工具和知识提供给 Codex、Claude、Memo 和其他 Agent。](https://assets.minorcell.dev/202610.webp)
 
 最近看 MUI 文档时，我注意到它已经有 MCP 了。然后我就顺手把本地的 Codex、Claude 这类 code agent 都接进了它的 MCP。
 

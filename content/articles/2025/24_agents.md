@@ -22,7 +22,7 @@ keywords:
   - AI 开发工具
 ---
 
-![056.png](https://assets.minorcell.dev/056.png)
+![056.png](https://assets.minorcell.dev/056.webp)
 
 最近，如果你关注 AI 编程工具的生态，可能会注意到两个新名词频繁出现：**MCP** 和 **Agents.md**。
 
