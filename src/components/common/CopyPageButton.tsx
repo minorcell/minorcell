@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui/icon'
-import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 interface CopyPageButtonProps {
@@ -83,11 +82,9 @@ export function CopyPageButton({ content, className }: CopyPageButtonProps) {
       <span className="sr-only" aria-live="polite">
         {statusAnnouncement}
       </span>
-      <Button
+      <button
         type="button"
-        variant="ghost"
-        size="icon"
-        className="h-11 w-11 text-muted-foreground hover:text-foreground"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="复制正文"
         title="复制正文"
         onClick={() => void onCopy()}
@@ -99,7 +96,7 @@ export function CopyPageButton({ content, className }: CopyPageButtonProps) {
             <Icon name="file-copy-line" className="h-4 w-4" />
           )}
         </span>
-      </Button>
+      </button>
     </div>
   )
 }

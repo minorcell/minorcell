@@ -3,14 +3,7 @@
 import dynamic from 'next/dynamic'
 import { Icon } from '@/components/ui/icon'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { useEffect, useRef, useState } from 'react'
 import { siteContent } from '@/lib/site-content'
 
 const PagefindSearch = dynamic(
@@ -32,6 +25,26 @@ const navLinks = [
 export function Navbar() {
   const pathname = usePathname()
   const [searchOpen, setSearchOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) {
+        setMenuOpen(false)
+      }
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [menuOpen])
 
   useEffect(() => {
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
@@ -113,64 +126,71 @@ export function Navbar() {
           </button>
         </nav>
 
-        <div className="md:hidden">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted active:text-foreground"
-                aria-label="打开导航菜单"
-              >
-                <Icon name="menu-line" className="h-5 w-5" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              sideOffset={8}
-              className="z-menu w-48 border-0 bg-popover shadow-overlay"
+        <div ref={menuRef} className="relative md:hidden">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-haspopup="menu"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted active:text-foreground"
+            aria-label="打开导航菜单"
+          >
+            <Icon name="menu-line" className="h-5 w-5" />
+          </button>
+
+          {menuOpen ? (
+            <div
+              role="menu"
+              className="z-menu absolute top-full right-0 mt-2 w-48 overflow-hidden rounded-md bg-popover p-1 text-popover-foreground shadow-overlay"
             >
               {navLinks.map((item) => (
-                <DropdownMenuItem key={item.href} asChild>
-                  <a
-                    href={item.href}
-                    aria-current={isActive(item.href) ? 'page' : undefined}
-                    className={`type-meta flex min-h-11 w-full items-center px-3 py-3 ${
-                      isActive(item.href)
-                        ? 'bg-accent font-medium text-accent-foreground'
-                        : 'text-foreground'
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                </DropdownMenuItem>
+                <a
+                  key={item.href}
+                  role="menuitem"
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`type-meta flex min-h-11 w-full items-center rounded-sm px-3 py-3 hover:bg-muted ${
+                    isActive(item.href)
+                      ? 'bg-accent font-medium text-accent-foreground'
+                      : 'text-foreground'
+                  }`}
+                >
+                  {item.label}
+                </a>
               ))}
 
-              <DropdownMenuSeparator className="bg-border" />
+              <div className="my-1 h-px bg-border" role="separator" />
 
-              <DropdownMenuItem
-                className="type-meta min-h-11 px-3 py-3"
-                onSelect={() => setSearchOpen(true)}
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false)
+                  setSearchOpen(true)
+                }}
+                className="type-meta flex min-h-11 w-full items-center gap-2 rounded-sm px-3 py-3 text-left text-foreground hover:bg-muted"
               >
                 <Icon name="search-line" className="h-4 w-4" />
                 <span>搜索</span>
                 <kbd className="type-caption ml-auto font-mono text-muted-foreground">
                   ⌘K
                 </kbd>
-              </DropdownMenuItem>
+              </button>
 
-              <DropdownMenuItem asChild>
-                {/* feed.xml is a static public file, not a Next.js page */}
-                {/* oxlint-disable-next-line next/no-html-link-for-pages */}
-                <a
-                  href="/feed.xml"
-                  className="type-meta flex min-h-11 w-full items-center gap-2 px-3 py-3 text-foreground"
-                >
-                  <Icon name="rss-line" className="h-4 w-4" />
-                  RSS
-                </a>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              {/* feed.xml is a static public file, not a Next.js page */}
+              {/* oxlint-disable-next-line next/no-html-link-for-pages */}
+              <a
+                role="menuitem"
+                href="/feed.xml"
+                onClick={() => setMenuOpen(false)}
+                className="type-meta flex min-h-11 w-full items-center gap-2 rounded-sm px-3 py-3 text-foreground hover:bg-muted"
+              >
+                <Icon name="rss-line" className="h-4 w-4" />
+                RSS
+              </a>
+            </div>
+          ) : null}
         </div>
       </div>
 
