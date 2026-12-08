@@ -8,7 +8,11 @@ const root = process.cwd()
 const articlesDir = path.join(root, 'content', 'articles')
 const tutorialsDir = path.join(root, 'content', 'tutorials')
 const siteConfigPath = path.join(root, 'content', 'site', 'site.json')
-const outputPath = path.join(root, 'public', 'llms.txt')
+const publicDir = path.join(root, 'public')
+const llmsOutputPath = path.join(publicDir, 'llms.txt')
+const llmsFullOutputPath = path.join(publicDir, 'llms-full.txt')
+const generatedArticlesDir = path.join(publicDir, 'articles')
+const generatedTutorialsDir = path.join(publicDir, 'tutorials')
 
 function walkMarkdownFiles(dir: string): string[] {
   if (!fs.existsSync(dir)) return []
@@ -46,6 +50,14 @@ function parseDate(value: unknown): string | null {
   return date.toISOString().slice(0, 10)
 }
 
+function toStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+  return value
+    .filter((item): item is string => typeof item === 'string')
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0)
+}
+
 function stripMarkdown(markdown: string) {
   return markdown
     .replace(/```[\s\S]*?```/g, ' ')
@@ -76,10 +88,16 @@ function encodePath(pathname: string) {
 }
 
 interface LlmsItem {
+  kind: 'article' | 'tutorial'
+  slug: string
   title: string
   description: string
   url: string
+  markdownUrl: string
   date: string | null
+  updated: string | null
+  keywords: string[]
+  body: string
 }
 
 function readArticles(items: LlmsItem[]) {
@@ -102,12 +120,31 @@ function readArticles(items: LlmsItem[]) {
       typeof metadata.description === 'string' && metadata.description.trim()
         ? metadata.description.trim()
         : stripMarkdown(parsed.content)
+    const encodedSlug = encodePath(slug)
+    const url = `${siteUrl}/articles/${encodedSlug}`
+    const keywords = Array.from(
+      new Set([
+        ...toStringArray(metadata.keywords),
+        ...toStringArray(metadata.tags),
+      ]),
+    )
 
     items.push({
+      kind: 'article',
+      slug,
       title,
       description: oneLine(description),
-      url: `${siteUrl}/articles/${encodePath(slug)}`,
+      url,
+      markdownUrl: `${url}.md`,
       date: parseDate(metadata.date),
+      updated: parseDate(
+        metadata.updated ??
+          metadata.updatedAt ??
+          metadata.modifiedAt ??
+          metadata.lastmod,
+      ),
+      keywords,
+      body: parsed.content.trim(),
     })
   }
 }
@@ -130,12 +167,31 @@ function readTutorials(items: LlmsItem[]) {
       typeof metadata.description === 'string' && metadata.description.trim()
         ? metadata.description.trim()
         : stripMarkdown(parsed.content)
+    const encodedSlug = encodePath(entry.name)
+    const url = `${siteUrl}/tutorials/${encodedSlug}`
+    const keywords = Array.from(
+      new Set([
+        ...toStringArray(metadata.keywords),
+        ...toStringArray(metadata.tags),
+      ]),
+    )
 
     items.push({
+      kind: 'tutorial',
+      slug: entry.name,
       title,
       description: oneLine(description),
-      url: `${siteUrl}/tutorials/${encodePath(entry.name)}`,
+      url,
+      markdownUrl: `${url}.md`,
       date: parseDate(metadata.date),
+      updated: parseDate(
+        metadata.updated ??
+          metadata.updatedAt ??
+          metadata.modifiedAt ??
+          metadata.lastmod,
+      ),
+      keywords,
+      body: parsed.content.trim(),
     })
   }
 }
@@ -143,8 +199,48 @@ function readTutorials(items: LlmsItem[]) {
 function formatList(items: LlmsItem[]) {
   return items.map((item) => {
     const meta = [item.description, item.date].filter(Boolean).join(' · ')
-    return `- [${item.title}](${item.url})${meta ? `: ${meta}` : ''}`
+    return `- [${item.title}](${item.markdownUrl}) ([网页版](${item.url}))${meta ? `: ${meta}` : ''}`
   })
+}
+
+function formatMarkdownDocument(item: LlmsItem) {
+  const metaLines = [
+    `- Canonical URL: ${item.url}`,
+    `- Markdown URL: ${item.markdownUrl}`,
+    item.date ? `- Published: ${item.date}` : '',
+    item.updated && item.updated !== item.date
+      ? `- Updated: ${item.updated}`
+      : '',
+    item.keywords.length > 0 ? `- Keywords: ${item.keywords.join(', ')}` : '',
+  ].filter(Boolean)
+
+  return [
+    `# ${item.title}`,
+    '',
+    item.description ? `> ${item.description}` : '',
+    item.description ? '' : '',
+    ...metaLines,
+    '',
+    '---',
+    '',
+    item.body,
+    '',
+  ]
+    .filter((line, index, arr) => !(line === '' && arr[index - 1] === ''))
+    .join('\n')
+}
+
+function writeMarkdownMirrors(items: LlmsItem[]) {
+  fs.rmSync(generatedArticlesDir, { recursive: true, force: true })
+  fs.rmSync(generatedTutorialsDir, { recursive: true, force: true })
+
+  for (const item of items) {
+    const baseDir =
+      item.kind === 'article' ? generatedArticlesDir : generatedTutorialsDir
+    const targetPath = path.join(baseDir, `${item.slug}.md`)
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true })
+    fs.writeFileSync(targetPath, formatMarkdownDocument(item))
+  }
 }
 
 const siteConfig = JSON.parse(fs.readFileSync(siteConfigPath, 'utf8'))
@@ -176,6 +272,17 @@ const summary =
 const profile = siteConfig.profile ?? {}
 const contact = siteConfig.contact ?? {}
 const roles = Array.isArray(profile.roles) ? profile.roles.join('、') : ''
+const extraSameAs: string[] = Array.isArray(siteConfig.sameAs)
+  ? siteConfig.sameAs.filter(
+      (url: unknown): url is string =>
+        typeof url === 'string' &&
+        url.trim().length > 0 &&
+        url !== contact.github &&
+        url !== contact.bilibili &&
+        url !== contact.juejin,
+    )
+  : []
+
 const authorLines = [
   '- 姓名：邓军辉',
   `- 公开昵称：${siteConfig.name ?? 'minorcell'}`,
@@ -185,14 +292,21 @@ const authorLines = [
   contact.github ? `- GitHub：${contact.github}` : '',
   contact.bilibili ? `- Bilibili：${contact.bilibili}` : '',
   contact.juejin ? `- 掘金：${contact.juejin}` : '',
+  ...extraSameAs.map((url) => `- 相关主页：${url}`),
 ].filter((line) => line.length > 0)
 
-const lines = [
+const llmsLines = [
   `# ${siteConfig.name ?? 'minorcell'}`,
   '',
   `> ${oneLine(summary, 240)}`,
   '',
-  '个人技术博客，记录 AI 工程、软件开发、技术选择与产品实践。内容以中文为主。',
+  '个人技术博客，记录 AI 工程、软件开发、技术选择与产品实践。内容以中文为主。每篇文章和教程均提供对应的 `.md` 纯 Markdown 端点，便于 LLM 与 Coding Agent 直接读取。',
+  '',
+  '## 机器可读入口',
+  '',
+  `- [全站完整 Markdown 汇总 (llms-full.txt)](${siteUrl}/llms-full.txt): 包含全部文章与教程的完整正文`,
+  `- [RSS Feed](${siteUrl}/feed.xml): 通过 RSS 订阅最新文章`,
+  `- [站点地图](${siteUrl}/sitemap.xml): 全部可索引页面`,
   '',
   '## 作者',
   '',
@@ -206,16 +320,29 @@ const lines = [
   '',
   ...formatList(tutorials),
   '',
-  '## 订阅',
-  '',
-  `- [RSS Feed](${siteUrl}/feed.xml): 通过 RSS 订阅最新文章`,
-  `- [站点地图](${siteUrl}/sitemap.xml): 全部可索引页面`,
-  '',
 ]
 
-fs.mkdirSync(path.dirname(outputPath), { recursive: true })
-fs.writeFileSync(outputPath, lines.join('\n'))
+const llmsFullHeader = [
+  `# ${siteConfig.name ?? 'minorcell'} — Full Corpus`,
+  '',
+  `> ${oneLine(summary, 240)}`,
+  '',
+  `- Site: ${siteUrl}`,
+  `- Index: ${siteUrl}/llms.txt`,
+  `- Articles: ${articles.length}`,
+  `- Tutorials: ${tutorials.length}`,
+].join('\n')
+
+const llmsFullContent = [
+  llmsFullHeader,
+  ...[...articles, ...tutorials].map((item) => formatMarkdownDocument(item)),
+].join('\n\n---\n\n')
+
+fs.mkdirSync(publicDir, { recursive: true })
+fs.writeFileSync(llmsOutputPath, llmsLines.join('\n'))
+fs.writeFileSync(llmsFullOutputPath, llmsFullContent)
+writeMarkdownMirrors([...articles, ...tutorials])
 
 console.log(
-  `Built llms.txt: ${articles.length} articles, ${tutorials.length} tutorials -> ${path.relative(root, outputPath)}`,
+  `Built llms artifacts: ${articles.length} articles, ${tutorials.length} tutorials -> public/llms.txt, public/llms-full.txt, and ${articles.length + tutorials.length} .md endpoints`,
 )

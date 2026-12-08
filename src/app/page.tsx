@@ -11,9 +11,8 @@ import { buildPageMetadata } from '@/lib/seo'
 import { siteContent } from '@/lib/site-content'
 
 const homeMetadata = buildPageMetadata({
-  title: 'minorcell | 天天学习，好好向上。',
-  description:
-    '👋，我是 minorcell，这是我的个人站点，这里写代码，也写判断。记录真实问题、技术选择，以及把想法做成产品的过程。',
+  title: siteContent.title,
+  description: siteContent.description,
   path: '/',
   keywords: [
     'AI Agent',
@@ -30,7 +29,7 @@ const homeMetadata = buildPageMetadata({
 export const metadata: Metadata = {
   ...homeMetadata,
   title: {
-    absolute: 'minorcell | 天天学习，好好向上。',
+    absolute: siteContent.title,
   },
 }
 
@@ -70,7 +69,9 @@ export default function HomePage() {
             ，我是
             <span> </span>
             <a
-              href={siteContent.contact.github ?? 'https://github.com/minorcell'}
+              href={
+                siteContent.contact.github ?? 'https://github.com/minorcell'
+              }
               target="_blank"
               rel="me noopener noreferrer"
               className="text-link-accent hover:underline"

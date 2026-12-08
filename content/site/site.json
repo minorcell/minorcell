@@ -1,6 +1,6 @@
 {
   "name": "minorcell",
-  "title": "minorcell",
+  "title": "minorcell - AI 工程、软件开发与技术判断",
   "url": "https://minorcell.top",
   "locale": "zh-CN",
   "subtitle": "天天学习，好好向上。",
@@ -46,5 +46,12 @@
     "email": "minorcell6789@gmail.com",
     "bilibili": "https://space.bilibili.com/1410369961",
     "juejin": "https://juejin.cn/user/2280829967146779"
-  }
+  },
+  "sameAs": [
+    "https://github.com/minorcell",
+    "https://space.bilibili.com/1410369961",
+    "https://juejin.cn/user/2280829967146779",
+    "https://marketplace.visualstudio.com/items?itemName=minorcell.minorcell-theme",
+    "https://memo.minorcell.top"
+  ]
 }

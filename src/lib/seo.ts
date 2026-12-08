@@ -41,8 +41,23 @@ export const defaultSeoKeywords = Array.from(
 const isHttpUrl = (value: string) => /^https?:\/\//i.test(value)
 
 const normalizePath = (path = '/') => {
-  if (isHttpUrl(path)) return path
-  return path.startsWith('/') ? path : `/${path}`
+  if (isHttpUrl(path)) {
+    try {
+      const parsed = new URL(path)
+      const cleanPathname =
+        parsed.pathname.length > 1
+          ? parsed.pathname.replace(/\/+$/, '')
+          : parsed.pathname
+      return `${parsed.origin}${cleanPathname}`
+    } catch {
+      return path.split(/[?#]/)[0]
+    }
+  }
+  const clean = path.split(/[?#]/)[0] || '/'
+  const withLeadingSlash = clean.startsWith('/') ? clean : `/${clean}`
+  return withLeadingSlash.length > 1
+    ? withLeadingSlash.replace(/\/+$/, '')
+    : withLeadingSlash
 }
 
 export const toAbsoluteUrl = (path = '/') => {
@@ -77,7 +92,8 @@ export function buildPageMetadata({
   image = defaultSocialImage,
   noIndex = false,
 }: BuildMetadataOptions): Metadata {
-  const canonical = normalizePath(path)
+  const canonicalPath = normalizePath(path)
+  const canonicalUrl = toAbsoluteUrl(canonicalPath)
   const ogImage = toAbsoluteUrl(image)
   const keywordList = dedupeKeywords(keywords)
   const hasDefaultImage = image === defaultSocialImage
@@ -87,14 +103,14 @@ export function buildPageMetadata({
     description,
     keywords: keywordList,
     alternates: {
-      canonical,
+      canonical: canonicalUrl,
       types: {
-        'application/rss+xml': '/feed.xml',
+        'application/rss+xml': toAbsoluteUrl('/feed.xml'),
       },
     },
     openGraph: {
       type: 'website',
-      url: canonical,
+      url: canonicalUrl,
       title,
       description,
       siteName: siteContent.name,
@@ -169,10 +185,25 @@ export function buildArticleMetadata({
     image,
     noIndex,
   })
-  const canonical = normalizePath(path)
+  const canonicalPath = normalizePath(path)
+  const canonicalUrl = toAbsoluteUrl(canonicalPath)
+  const hasMarkdownMirror =
+    !noIndex &&
+    (canonicalPath.startsWith('/articles/') ||
+      canonicalPath.startsWith('/tutorials/'))
 
   return {
     ...pageMetadata,
+    alternates: {
+      ...pageMetadata.alternates,
+      canonical: canonicalUrl,
+      types: {
+        ...pageMetadata.alternates?.types,
+        ...(hasMarkdownMirror
+          ? { 'text/markdown': toAbsoluteUrl(`${canonicalPath}.md`) }
+          : {}),
+      },
+    },
     category: section,
     authors: [
       {
@@ -183,9 +214,9 @@ export function buildArticleMetadata({
     openGraph: {
       ...pageMetadata.openGraph,
       type: 'article',
-      url: canonical,
-      publishedTime,
-      modifiedTime,
+      url: canonicalUrl,
+      ...(publishedTime ? { publishedTime } : {}),
+      ...(modifiedTime ? { modifiedTime } : {}),
       section,
       tags,
     },

@@ -48,7 +48,7 @@ export async function generateMetadata({
     path: `/tutorials/${slug}`,
     keywords: [tutorial.metadata.title, '技术教程', '交互教程'],
     publishedTime: tutorial.metadata.date,
-    modifiedTime: tutorial.metadata.date,
+    modifiedTime: tutorial.metadata.updated ?? tutorial.metadata.date,
     section: 'Tutorials',
     tags,
   })
@@ -67,15 +67,20 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
     { name: '教程', path: '/tutorials' },
     { name: tutorial.metadata.title, path: `/tutorials/${slug}` },
   ])
+  const tags = Array.isArray(tutorial.metadata.tags)
+    ? tutorial.metadata.tags
+    : []
   const tutorialJsonLd = createArticleJsonLd({
     type: 'TechArticle',
     title: tutorial.metadata.title,
     description: tutorial.metadata.description || tutorial.intro,
     path: `/tutorials/${slug}`,
     publishedTime: tutorial.metadata.date,
-    modifiedTime: tutorial.metadata.date,
+    modifiedTime: tutorial.metadata.updated ?? tutorial.metadata.date,
     section: 'Tutorials',
-    keywords: [tutorial.metadata.title, '技术教程', '交互教程'],
+    keywords: Array.from(
+      new Set([tutorial.metadata.title, '技术教程', '交互教程', ...tags]),
+    ),
   })
 
   return (

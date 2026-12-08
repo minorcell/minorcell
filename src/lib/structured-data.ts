@@ -34,11 +34,23 @@ const personId = `${websiteUrl}/#person`
 const organizationId = `${websiteUrl}/#organization`
 const logoUrl = toAbsoluteUrl('/android-chrome-512x512.png')
 
+const profileSameAs = Array.from(
+  new Set(
+    [
+      ...(siteContent.sameAs ?? []),
+      siteAuthor.github,
+      siteAuthor.bilibili,
+      siteAuthor.juejin,
+    ].filter((url): url is string => Boolean(url)),
+  ),
+)
+
 const organizationJsonLd = {
   '@type': 'Organization',
   '@id': organizationId,
   name: siteContent.name,
   url: websiteUrl,
+  sameAs: profileSameAs,
   logo: {
     '@type': 'ImageObject',
     url: logoUrl,
@@ -46,12 +58,6 @@ const organizationJsonLd = {
     height: 512,
   },
 }
-
-const profileSameAs = [
-  siteAuthor.github,
-  siteAuthor.bilibili,
-  siteAuthor.juejin,
-].filter((url): url is string => Boolean(url))
 
 export function createWebsiteJsonLd() {
   return {
@@ -62,6 +68,7 @@ export function createWebsiteJsonLd() {
     url: websiteUrl,
     inLanguage: siteContent.locale,
     description: siteContent.description,
+    author: { '@id': personId },
     publisher: organizationJsonLd,
   }
 }
@@ -117,6 +124,22 @@ export function createBreadcrumbJsonLd(items: BreadcrumbItem[]) {
   }
 }
 
+export function createProfilePageJsonLd() {
+  const aboutUrl = toAbsoluteUrl(siteAuthor.aboutPath)
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${aboutUrl}#profile`,
+    url: aboutUrl,
+    name: `关于 | ${siteContent.name}`,
+    description: siteAuthor.description,
+    inLanguage: siteContent.locale,
+    mainEntity: { '@id': personId },
+    isPartOf: { '@id': websiteId },
+  }
+}
+
 export function createArticleJsonLd({
   type,
   title,
@@ -129,21 +152,29 @@ export function createArticleJsonLd({
   keywords = [],
 }: ArticleJsonLdOptions) {
   const articleUrl = toAbsoluteUrl(path)
+  const resolvedPublished = publishedTime || undefined
+  const resolvedModified = modifiedTime || resolvedPublished
+  const resolvedKeywords = Array.from(
+    new Set(keywords.map((item) => item.trim()).filter(Boolean)),
+  )
 
   return {
     '@context': 'https://schema.org',
     '@type': type,
     '@id': `${articleUrl}#article`,
     url: articleUrl,
-    mainEntityOfPage: articleUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
     headline: title,
     description,
     inLanguage: siteContent.locale,
-    datePublished: publishedTime,
-    dateModified: modifiedTime ?? publishedTime,
+    ...(resolvedPublished ? { datePublished: resolvedPublished } : {}),
+    ...(resolvedModified ? { dateModified: resolvedModified } : {}),
     image: [toAbsoluteUrl(image)],
     articleSection: section,
-    keywords,
+    ...(resolvedKeywords.length > 0 ? { keywords: resolvedKeywords } : {}),
     author: {
       '@type': 'Person',
       '@id': personId,

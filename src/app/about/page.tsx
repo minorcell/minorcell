@@ -1,5 +1,10 @@
 import type { Metadata } from 'next'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { buildPageMetadata } from '@/lib/seo'
+import {
+  createBreadcrumbJsonLd,
+  createProfilePageJsonLd,
+} from '@/lib/structured-data'
 import { parseGitHubSnapshot } from '@/lib/github-profile'
 import type { GitHubSnapshot } from '@/lib/github-profile'
 import { AboutIdentity } from './identity'
@@ -35,8 +40,16 @@ export default async function AboutPage() {
       )
     }
   }
+  const breadcrumbJsonLd = createBreadcrumbJsonLd([
+    { name: '首页', path: '/' },
+    { name: '关于', path: '/about' },
+  ])
+  const profilePageJsonLd = createProfilePageJsonLd()
+
   return (
     <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 sm:px-8 sm:pb-24 lg:px-10">
+      <JsonLd id="about-breadcrumb" data={breadcrumbJsonLd} />
+      <JsonLd id="about-profile" data={profilePageJsonLd} />
       <AboutIdentity />
       <GitHubProfile
         key={localSnapshot?.fetchedAt ?? 'remote'}

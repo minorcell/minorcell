@@ -128,6 +128,10 @@ function parseTutorial(slug: string, fullPath: string): TutorialContent | null {
       ...fm,
       title: (fm.title as string) || slug,
       type: 'tutorial',
+      date: parseDate(fm.date),
+      updated: parseDate(
+        fm.updated ?? fm.updatedAt ?? fm.modifiedAt ?? fm.lastmod,
+      ),
       description: fm.description as string | undefined,
       tags: fm.tags as string[] | undefined,
       keywords: Array.isArray(fm.keywords) ? fm.keywords : [],

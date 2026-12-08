@@ -25,6 +25,7 @@ export interface SiteContent {
     bilibili?: string
     juejin?: string
   }
+  sameAs?: string[]
 }
 
 export const siteContent = siteJson as SiteContent

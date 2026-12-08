@@ -45,12 +45,7 @@ export const metadata: Metadata = {
   publisher: siteContent.name,
   category: 'technology',
   referrer: 'origin-when-cross-origin',
-  alternates: {
-    canonical: '/',
-    types: {
-      'application/rss+xml': '/feed.xml',
-    },
-  },
+  alternates: rootMetadata.alternates,
   openGraph: rootMetadata.openGraph,
   twitter: rootMetadata.twitter,
   robots: rootMetadata.robots,
@@ -91,6 +86,28 @@ export default function RootLayout({
                   var useDark = window.matchMedia('(prefers-color-scheme: dark)').matches
                   document.documentElement.classList.toggle('dark', useDark)
                   document.documentElement.style.colorScheme = useDark ? 'dark' : 'light'
+                } catch {}
+                try {
+                  var params = new URLSearchParams(window.location.search)
+                  var removed = false
+                  var trackingKeys = ['source', 'ref', 'from', 'spm', 'fbclid', 'gclid']
+                  for (var i = 0; i < trackingKeys.length; i++) {
+                    if (params.has(trackingKeys[i])) {
+                      params.delete(trackingKeys[i])
+                      removed = true
+                    }
+                  }
+                  Array.from(params.keys()).forEach(function(key) {
+                    if (key.indexOf('utm_') === 0) {
+                      params.delete(key)
+                      removed = true
+                    }
+                  })
+                  if (removed) {
+                    var nextQuery = params.toString()
+                    var cleanUrl = window.location.pathname + (nextQuery ? '?' + nextQuery : '') + window.location.hash
+                    window.history.replaceState(null, '', cleanUrl)
+                  }
                 } catch {}
               })()
             `,
