@@ -52,6 +52,7 @@
 
 ## 文章
 
+- [配好 metadata 和 robots.txt 就够了吗？一个工程师对 SEO 与 GEO 的重新认识](https://minorcell.dev/articles/2026/beyond-metadata-and-robots-seo-geo-mental-model.md) ([网页版](https://minorcell.dev/articles/2026/beyond-metadata-and-robots-seo-geo-mental-model)): 从纯产品研发切入官网、文档站与个人博客的 SEO/GEO 治理后，重新拆解一个常见误区：为什么配齐 metadata、robots.txt 和 sitemap 远远不够？系统梳理渲染可见性、URL 卫生、实体中枢、机器可读端点与架构克制五个核心判断。 · 2026-12-09
 - [个人技术博客的 SEO、GEO 与 Cloudflare 迁移实践](https://minorcell.dev/articles/2026/blog-seo-geo-cloudflare-migration-retrospective.md) ([网页版](https://minorcell.dev/articles/2026/blog-seo-geo-cloudflare-migration-retrospective)): 总结一次个人博客从 SEO / GEO 治理到全栈 Cloudflare 迁移的可复用做法：规范链接与参数污染防护、面向 AI 检索的 Markdown 端点、域名无损 301 交接，以及 Cloudflare R2 图床的防刷、WebP 压缩与语义化命名。 · 2026-12-09
 - [新域名上线 12 小时，为什么就被全网扫描器盯上了？](https://minorcell.dev/articles/2026/new-domain-12h-scanner-defense.md) ([网页版](https://minorcell.dev/articles/2026/new-domain-12h-scanner-defense)): 个人博客刚迁入 Cloudflare 并上线新域名 12 小时，后台就涌进大量海外扫描请求。基于真实 GraphQL 观测数据，拆解 Certificate Transparency 证书日志如何引来扫描器、它们都在探测什么，以及如何用 Cloudflare Free 零成本完成边缘防御。 · 2026-12-09
 - [我目前最舒服的一套终端配置：Rex + Zsh + Starship](https://minorcell.dev/articles/2026/my-most-comfortable-terminal-setup.md) ([网页版](https://minorcell.dev/articles/2026/my-most-comfortable-terminal-setup)): 分享我当前在 macOS 上用得最顺手的一套终端配置清单与复刻教程：Rex 原生终端、原生 Zsh、Starship 官方 Nerd Font 预设与 Fira Code Nerd Font Mono。 · 2026-12-08
