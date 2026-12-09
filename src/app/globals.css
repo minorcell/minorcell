@@ -603,11 +603,23 @@
 }
 
 /* Table — newspaper-style */
+.article-markdown .article-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.4rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .article-markdown :where(table) {
   width: 100%;
   margin: 1.4rem 0;
   border-collapse: collapse;
   font-size: 0.95em;
+}
+
+.article-markdown .article-table-wrap :where(table) {
+  margin: 0;
 }
 
 .article-markdown :where(th, td) {

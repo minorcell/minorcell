@@ -58,7 +58,7 @@ export async function ArticleView({
   return (
     <>
       <div className="flex justify-center">
-        <article className="w-full max-w-[780px]" data-pagefind-body>
+        <article className="min-w-0 w-full max-w-[780px]" data-pagefind-body>
           <header className="relative pt-8 sm:pt-14">
             <div className="sm:pr-14">
               <h1 className="type-article-title m-0">{metadata.title}</h1>

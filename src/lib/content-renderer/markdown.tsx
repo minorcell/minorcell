@@ -167,12 +167,23 @@ function SmartDiv({ children, ...props }: React.ComponentProps<'div'>) {
   return <div {...props}>{children}</div>
 }
 
+// Wrap tables in a horizontal scroll container so wide cells never overflow
+// into the right-hand table of contents or break mobile layouts.
+function Table({ children, ...props }: React.ComponentProps<'table'>) {
+  return (
+    <div className="article-table-wrap">
+      <table {...props}>{children}</table>
+    </div>
+  )
+}
+
 const components = {
   h1: HeadingOne,
   p: Paragraph,
   img: ContentImage,
   pre: CodeBlock,
   div: SmartDiv,
+  table: Table,
 }
 
 // ─── Public API ──────────────────────────────────────────────────────────────
