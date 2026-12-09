@@ -43,10 +43,10 @@ jobs:
       - name: Verify SEO and GEO artifacts
         run: pnpm run verify:seo
       - name: Deploy to Cloudflare Workers
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: d2b5b6801fb56633642e33380eb4bc10
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d2b5b6801fb56633642e33380eb4bc10
+        run: npx --yes wrangler@latest deploy
 
   notify-indexnow:
     runs-on: ubuntu-latest
