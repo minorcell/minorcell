@@ -19,7 +19,7 @@ keywords:
 order: 74
 ---
 
-![新域名上线 12 小时扫描链路与 Cloudflare Free 边缘防御示意图](/images/new-domain-12h-scanner-defense-cover.webp)
+![新域名上线 12 小时扫描链路与 Cloudflare Free 边缘防御示意图](https://assets.minorcell.dev/new-domain-12h-scanner-defense-cover.webp)
 
 上一篇刚记录完[个人技术博客的 SEO、GEO 与 Cloudflare 迁移实践](/articles/2026/blog-seo-geo-cloudflare-migration-retrospective)，把主站迁到了 `minorcell.dev`，旧域名 `minorcell.top` 接入 Cloudflare 配成了全路径 301 重定向，顺手把图床搬进了 R2。
 
