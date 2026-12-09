@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getAllArticles, getAllTutorials } from '@/lib/content-parser'
+import { getAllProjects } from '@/lib/projects'
+import { getAllSkills } from '@/lib/skills'
 import { siteContent } from '@/lib/site-content'
 
 const baseUrl = siteContent.url.replace(/\/$/, '')
@@ -25,6 +27,8 @@ const getLatestDate = (values: Array<string | Date | undefined>) => {
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllArticles()
   const tutorials = getAllTutorials()
+  const projects = getAllProjects()
+  const skills = getAllSkills()
 
   const latestBlogDate = getLatestDate(
     posts.flatMap((post) => [post.metadata.date, post.metadata.updated]),
@@ -35,13 +39,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       tutorial.metadata.updated,
     ]),
   )
+  const latestProjectDate = getLatestDate(
+    projects.flatMap((project) => [
+      project.metadata.date,
+      project.metadata.updated,
+    ]),
+  )
+
   const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/about`,
-      lastModified: latestBlogDate,
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
     {
       url: baseUrl,
       lastModified: latestBlogDate,
@@ -58,6 +63,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/tutorials`,
       lastModified: latestTopicDate,
       changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/projects`,
+      lastModified: latestProjectDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/skills`,
+      lastModified: latestBlogDate,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: latestBlogDate,
+      changeFrequency: 'daily',
       priority: 0.8,
     },
   ]
@@ -91,5 +114,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   }
 
-  return [...staticRoutes, ...articleRoutes, ...tutorialRoutes]
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${baseUrl}/projects/${project.slug}`,
+    lastModified:
+      toDate(project.metadata.updated) ??
+      toDate(project.metadata.date) ??
+      latestProjectDate,
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }))
+
+  const skillRoutes: MetadataRoute.Sitemap = skills.map((skill) => ({
+    url: `${baseUrl}/skills/${skill.slug}`,
+    lastModified: latestBlogDate,
+    changeFrequency: 'weekly',
+    priority: 0.75,
+  }))
+
+  return [
+    ...staticRoutes,
+    ...articleRoutes,
+    ...tutorialRoutes,
+    ...projectRoutes,
+    ...skillRoutes,
+  ]
 }

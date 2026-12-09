@@ -1,0 +1,68 @@
+{
+  "writing-proposals": {
+    "title": "技术提案与 RFC 写作",
+    "summary": "以真实用户场景为依据，起草、改写与评审技术提案、RFC、API/协议设计及实施计划，并规范 GitHub Issue 元信息与 PR 追踪。",
+    "category": "工程协作",
+    "requirements": ["无额外依赖"],
+    "examples": [
+      "使用 writing-proposals，把以下 API 改造想法整理成一份可评审的技术提案。",
+      "使用 writing-proposals，评审这份 RFC 的边界和减法空间，并补全 GitHub Issue 标签与字段。"
+    ],
+    "keywords": ["技术提案", "RFC", "架构设计", "GitHub Issue", "Agent Skill"],
+    "relatedArticles": [
+      "2026/harness-engineering-agent-engineering-explained",
+      "2026/from-coder-to-builder"
+    ]
+  },
+  "writing-product-design": {
+    "title": "产品设计文档与 PRD",
+    "summary": "围绕业务概念、用户路径、状态变化、数据归属、权限与异常恢复，起草或评审可执行、可验收的产品设计文档与功能规格。",
+    "category": "产品设计",
+    "requirements": ["无额外依赖"],
+    "examples": [
+      "使用 writing-product-design，根据这段需求背景起草一份产品设计文档，明确核心状态流转。",
+      "使用 writing-product-design，评审这份 PRD 的权限边界、异常恢复与验收条件。"
+    ],
+    "keywords": ["PRD", "产品设计", "功能规格", "需求评审", "Agent Skill"],
+    "relatedArticles": [
+      "2026/full-stack-is-not-todo-list",
+      "2026/from-coder-to-builder"
+    ]
+  },
+  "tencent-meeting-transcript": {
+    "title": "腾讯会议逐字稿导出",
+    "summary": "从腾讯会议录制分享链接导出完整逐字稿，优先通过本地缓存 Cookie 直调转写 API 分页拉取并校验完整性，必要时回退浏览器会话。",
+    "category": "效率工具",
+    "requirements": ["Python 3.9+（仅标准库）"],
+    "examples": [
+      "使用 tencent-meeting-transcript，导出这个腾讯会议录制分享链接的完整逐字稿。",
+      "使用 tencent-meeting-transcript，把会议文字稿归档到当前目录并检查是否存在截断。"
+    ],
+    "keywords": [
+      "腾讯会议",
+      "逐字稿导出",
+      "会议文字稿",
+      "Python",
+      "Agent Skill"
+    ],
+    "relatedArticles": ["2026/agentic-browser-ecosystem-survey"]
+  },
+  "github-daily-report": {
+    "title": "GitHub 组织日报整理",
+    "summary": "基于本地已登录的 gh CLI 拉取指定时间窗口内的 GitHub 组织仓库活动，核实 PR/Issue 实时状态并生成适合直接发群的纯文本日报。",
+    "category": "工程协作",
+    "requirements": ["GitHub CLI (gh)"],
+    "examples": [
+      "使用 github-daily-report，汇总今天我在 GitHub 组织仓库的 PR 和 Issue 进展并生成日报。",
+      "使用 github-daily-report，整理昨天 18:00 至今的组织仓库活动，按项目归并输出。"
+    ],
+    "keywords": [
+      "GitHub 日报",
+      "gh CLI",
+      "研发效能",
+      "工作汇总",
+      "Agent Skill"
+    ],
+    "relatedArticles": ["2026/github-actions-from-ci-to-collaboration"]
+  }
+}

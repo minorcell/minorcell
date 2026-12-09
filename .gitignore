@@ -51,6 +51,8 @@ feed.xml
 /public/llms-full.txt
 /public/articles/
 /public/tutorials/
+/public/projects/
+/public/skills/
 
 # local exports
 /temp

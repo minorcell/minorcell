@@ -7,12 +7,17 @@ import matter from 'gray-matter'
 const root = process.cwd()
 const articlesDir = path.join(root, 'content', 'articles')
 const tutorialsDir = path.join(root, 'content', 'tutorials')
+const projectsDir = path.join(root, 'content', 'projects')
+const skillsSyncedPath = path.join(root, 'content', 'skills', 'synced.json')
+const skillsCuratedPath = path.join(root, 'content', 'skills', 'curated.json')
 const siteConfigPath = path.join(root, 'content', 'site', 'site.json')
 const publicDir = path.join(root, 'public')
 const llmsOutputPath = path.join(publicDir, 'llms.txt')
 const llmsFullOutputPath = path.join(publicDir, 'llms-full.txt')
 const generatedArticlesDir = path.join(publicDir, 'articles')
 const generatedTutorialsDir = path.join(publicDir, 'tutorials')
+const generatedProjectsDir = path.join(publicDir, 'projects')
+const generatedSkillsDir = path.join(publicDir, 'skills')
 
 function walkMarkdownFiles(dir: string): string[] {
   if (!fs.existsSync(dir)) return []
@@ -88,7 +93,7 @@ function encodePath(pathname: string) {
 }
 
 interface LlmsItem {
-  kind: 'article' | 'tutorial'
+  kind: 'article' | 'tutorial' | 'project' | 'skill'
   slug: string
   title: string
   description: string
@@ -97,6 +102,7 @@ interface LlmsItem {
   date: string | null
   updated: string | null
   keywords: string[]
+  extraMeta?: string[]
   body: string
 }
 
@@ -212,6 +218,7 @@ function formatMarkdownDocument(item: LlmsItem) {
       ? `- Updated: ${item.updated}`
       : '',
     item.keywords.length > 0 ? `- Keywords: ${item.keywords.join(', ')}` : '',
+    ...(item.extraMeta ?? []),
   ].filter(Boolean)
 
   return [
@@ -230,13 +237,99 @@ function formatMarkdownDocument(item: LlmsItem) {
     .join('\n')
 }
 
+function readProjects(target: LlmsItem[]) {
+  if (!fs.existsSync(projectsDir)) return
+  for (const file of walkMarkdownFiles(projectsDir)) {
+    const raw = fs.readFileSync(file, 'utf8')
+    const { data, content } = matter(raw)
+    const slug = toPosix(path.relative(projectsDir, file)).replace(
+      /\.mdx?$/i,
+      '',
+    )
+    const encodedSlug = encodePath(slug)
+    const title = String(data.title ?? slug).trim()
+    const tagline = String(data.tagline ?? '').trim()
+    const description = oneLine(
+      data.description ?? tagline ?? stripMarkdown(content),
+    )
+    const repo = typeof data.repo === 'string' ? data.repo.trim() : ''
+    const homepage =
+      typeof data.homepage === 'string' ? data.homepage.trim() : ''
+    const language =
+      typeof data.language === 'string' ? data.language.trim() : ''
+    const extraMeta = [
+      repo ? `- Repository: ${repo}` : '',
+      homepage ? `- Homepage: ${homepage}` : '',
+      language ? `- Language: ${language}` : '',
+    ].filter(Boolean)
+
+    target.push({
+      kind: 'project',
+      slug,
+      title: tagline ? `${title} — ${tagline}` : title,
+      description,
+      url: `${siteUrl}/projects/${encodedSlug}`,
+      markdownUrl: `${siteUrl}/projects/${encodedSlug}.md`,
+      date: parseDate(data.date),
+      updated: parseDate(data.updated ?? data.date),
+      keywords: toStringArray(data.keywords),
+      extraMeta,
+      body: content.trim(),
+    })
+  }
+}
+
+function readSkills(target: LlmsItem[]) {
+  if (!fs.existsSync(skillsSyncedPath)) return
+  const synced = JSON.parse(fs.readFileSync(skillsSyncedPath, 'utf8'))
+  const curated = fs.existsSync(skillsCuratedPath)
+    ? JSON.parse(fs.readFileSync(skillsCuratedPath, 'utf8'))
+    : {}
+
+  for (const skill of synced.skills ?? []) {
+    const slug = String(skill.slug ?? '').trim()
+    if (!slug) continue
+    const extra = curated[slug] ?? {}
+    const encodedSlug = encodePath(slug)
+    const title = extra.title ? `${skill.name} (${extra.title})` : skill.name
+    const description = oneLine(extra.summary ?? skill.description ?? '')
+    const extraMeta = [
+      `- Install: \`${skill.installCommand}\``,
+      `- Source: ${skill.sourceUrl}`,
+      `- License: ${skill.license ?? 'MIT'}`,
+    ]
+
+    target.push({
+      kind: 'skill',
+      slug,
+      title,
+      description,
+      url: `${siteUrl}/skills/${encodedSlug}`,
+      markdownUrl: `${siteUrl}/skills/${encodedSlug}.md`,
+      date: parseDate(synced.syncedAt),
+      updated: parseDate(synced.syncedAt),
+      keywords: toStringArray(extra.keywords ?? ['Agent Skill', skill.name]),
+      extraMeta,
+      body: String(skill.body ?? '').trim(),
+    })
+  }
+}
+
 function writeMarkdownMirrors(items: LlmsItem[]) {
   fs.rmSync(generatedArticlesDir, { recursive: true, force: true })
   fs.rmSync(generatedTutorialsDir, { recursive: true, force: true })
+  fs.rmSync(generatedProjectsDir, { recursive: true, force: true })
+  fs.rmSync(generatedSkillsDir, { recursive: true, force: true })
 
   for (const item of items) {
     const baseDir =
-      item.kind === 'article' ? generatedArticlesDir : generatedTutorialsDir
+      item.kind === 'article'
+        ? generatedArticlesDir
+        : item.kind === 'tutorial'
+          ? generatedTutorialsDir
+          : item.kind === 'project'
+            ? generatedProjectsDir
+            : generatedSkillsDir
     const targetPath = path.join(baseDir, `${item.slug}.md`)
     fs.mkdirSync(path.dirname(targetPath), { recursive: true })
     fs.writeFileSync(targetPath, formatMarkdownDocument(item))
@@ -251,8 +344,12 @@ if (!siteUrl) {
 
 const articles: LlmsItem[] = []
 const tutorials: LlmsItem[] = []
+const projects: LlmsItem[] = []
+const skills: LlmsItem[] = []
 readArticles(articles)
 readTutorials(tutorials)
+readProjects(projects)
+readSkills(skills)
 
 const byDateDesc = (a: LlmsItem, b: LlmsItem) => {
   if (a.date && b.date) return b.date.localeCompare(a.date)
@@ -300,17 +397,29 @@ const llmsLines = [
   '',
   `> ${oneLine(summary, 240)}`,
   '',
-  '个人技术博客，记录 AI 工程、软件开发、技术选择与产品实践。内容以中文为主。每篇文章和教程均提供对应的 `.md` 纯 Markdown 端点，便于 LLM 与 Coding Agent 直接读取。',
+  '个人技术站点，记录 AI 工程、软件开发、开源项目、Agent Skills 与产品实践。内容以中文为主。每篇文章、教程、项目与 Skill 均提供对应的 `.md` 纯 Markdown 端点，便于 LLM 与 Coding Agent 直接读取。',
   '',
   '## 机器可读入口',
   '',
-  `- [全站完整 Markdown 汇总 (llms-full.txt)](${siteUrl}/llms-full.txt): 包含全部文章与教程的完整正文`,
+  `- [全站完整 Markdown 汇总 (llms-full.txt)](${siteUrl}/llms-full.txt): 包含全部文章、教程、项目与 Skills 的完整正文`,
+  `- [开源项目索引](${siteUrl}/projects): minorcell 代表开源作品与工程上下文`,
+  `- [Agent Skills 合集](${siteUrl}/skills): 兼容 npx skills add minorcell/skills 的个人技能`,
   `- [RSS Feed](${siteUrl}/feed.xml): 通过 RSS 订阅最新文章`,
   `- [站点地图](${siteUrl}/sitemap.xml): 全部可索引页面`,
   '',
   '## 作者',
   '',
   ...authorLines,
+  '',
+  '## 开源项目',
+  '',
+  ...formatList(projects),
+  '',
+  '## Agent Skills',
+  '',
+  '安装全部 Skills：`npx skills add minorcell/skills`',
+  '',
+  ...formatList(skills),
   '',
   '## 文章',
   '',
@@ -329,20 +438,24 @@ const llmsFullHeader = [
   '',
   `- Site: ${siteUrl}`,
   `- Index: ${siteUrl}/llms.txt`,
+  `- Projects: ${projects.length}`,
+  `- Skills: ${skills.length}`,
   `- Articles: ${articles.length}`,
   `- Tutorials: ${tutorials.length}`,
 ].join('\n')
 
+const allItems = [...projects, ...skills, ...articles, ...tutorials]
+
 const llmsFullContent = [
   llmsFullHeader,
-  ...[...articles, ...tutorials].map((item) => formatMarkdownDocument(item)),
+  ...allItems.map((item) => formatMarkdownDocument(item)),
 ].join('\n\n---\n\n')
 
 fs.mkdirSync(publicDir, { recursive: true })
 fs.writeFileSync(llmsOutputPath, llmsLines.join('\n'))
 fs.writeFileSync(llmsFullOutputPath, llmsFullContent)
-writeMarkdownMirrors([...articles, ...tutorials])
+writeMarkdownMirrors(allItems)
 
 console.log(
-  `Built llms artifacts: ${articles.length} articles, ${tutorials.length} tutorials -> public/llms.txt, public/llms-full.txt, and ${articles.length + tutorials.length} .md endpoints`,
+  `Built llms artifacts: ${projects.length} projects, ${skills.length} skills, ${articles.length} articles, ${tutorials.length} tutorials -> public/llms.txt, public/llms-full.txt, and ${allItems.length} .md endpoints`,
 )

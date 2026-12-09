@@ -192,6 +192,73 @@ export function createArticleJsonLd({
   }
 }
 
+interface SoftwareSourceCodeJsonLdOptions {
+  name: string
+  description: string
+  path: string
+  codeRepository: string
+  programmingLanguage?: string
+  applicationCategory?: string
+  license?: string
+  keywords?: string[]
+  sameAs?: string[]
+  datePublished?: string
+  dateModified?: string
+}
+
+export function createSoftwareSourceCodeJsonLd({
+  name,
+  description,
+  path,
+  codeRepository,
+  programmingLanguage,
+  applicationCategory = 'DeveloperApplication',
+  license,
+  keywords = [],
+  sameAs = [],
+  datePublished,
+  dateModified,
+}: SoftwareSourceCodeJsonLdOptions) {
+  const pageUrl = toAbsoluteUrl(path)
+  const resolvedKeywords = Array.from(
+    new Set(keywords.map((item) => item.trim()).filter(Boolean)),
+  )
+  const resolvedSameAs = Array.from(
+    new Set(sameAs.map((item) => item.trim()).filter(Boolean)),
+  )
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    '@id': `${pageUrl}#software`,
+    name,
+    description,
+    url: pageUrl,
+    codeRepository,
+    inLanguage: siteContent.locale,
+    applicationCategory,
+    ...(programmingLanguage ? { programmingLanguage } : {}),
+    ...(license ? { license } : {}),
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    ...(resolvedKeywords.length > 0 ? { keywords: resolvedKeywords } : {}),
+    ...(resolvedSameAs.length > 0 ? { sameAs: resolvedSameAs } : {}),
+    author: {
+      '@type': 'Person',
+      '@id': personId,
+      name: siteAuthor.legalName,
+      alternateName: siteAuthor.name,
+      url: toAbsoluteUrl(siteAuthor.aboutPath),
+    },
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: siteContent.name,
+      url: websiteUrl,
+    },
+  }
+}
+
 export function createCollectionPageJsonLd({
   title,
   description,

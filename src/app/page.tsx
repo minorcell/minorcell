@@ -7,7 +7,9 @@ import {
   getStubTargetSlug,
   isStubArticle,
 } from '@/lib/content-parser'
+import { getFeaturedProjects } from '@/lib/projects'
 import { buildPageMetadata } from '@/lib/seo'
+import { getAllSkills } from '@/lib/skills'
 import { siteContent } from '@/lib/site-content'
 
 const homeMetadata = buildPageMetadata({
@@ -58,6 +60,8 @@ export default function HomePage() {
     .slice(0, 7)
 
   const [featuredPost, ...recentPosts] = posts
+  const featuredProjects = getFeaturedProjects(4)
+  const featuredSkills = getAllSkills().slice(0, 4)
 
   return (
     <div className="mx-auto w-full max-w-[1280px] px-5 pb-20 sm:px-8 sm:pb-28 lg:px-10">
@@ -182,9 +186,95 @@ export default function HomePage() {
         ) : null}
       </section>
 
+      {featuredProjects.length > 0 ? (
+        <section aria-labelledby="projects-heading" className="mt-20 sm:mt-24">
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h2 id="projects-heading" className="type-section-title m-0">
+              开源项目
+            </h2>
+            <SiteLink
+              href="/projects"
+              className="type-meta inline-flex min-h-11 items-center gap-1.5 font-medium text-link-accent"
+            >
+              全部项目
+              <Icon name="arrow-right-line" className="h-4 w-4" />
+            </SiteLink>
+          </div>
+
+          <ol className="grid list-none gap-3 p-0 md:grid-cols-2">
+            {featuredProjects.map((project) => (
+              <li key={project.slug}>
+                <SiteLink
+                  href={`/projects/${project.slug}`}
+                  className="block h-full rounded-lg bg-card px-5 py-5 hover:bg-surface-hover sm:px-6 sm:py-6"
+                >
+                  <div className="type-caption flex items-center gap-2 text-muted-foreground">
+                    <span className="font-medium text-link-accent">
+                      {project.metadata.language}
+                    </span>
+                    {project.metadata.status === 'archived' ? (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>已归档</span>
+                      </>
+                    ) : null}
+                  </div>
+                  <h3 className="type-headline m-0 mt-2">
+                    {project.metadata.title}
+                  </h3>
+                  <p className="type-meta mb-0 mt-2 line-clamp-2 text-muted-foreground">
+                    {project.metadata.tagline}
+                  </p>
+                </SiteLink>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
+      {featuredSkills.length > 0 ? (
+        <section aria-labelledby="skills-heading" className="mt-20 sm:mt-24">
+          <div className="mb-6 flex items-center justify-between gap-4">
+            <h2 id="skills-heading" className="type-section-title m-0">
+              Agent Skills
+            </h2>
+            <SiteLink
+              href="/skills"
+              className="type-meta inline-flex min-h-11 items-center gap-1.5 font-medium text-link-accent"
+            >
+              全部 Skills
+              <Icon name="arrow-right-line" className="h-4 w-4" />
+            </SiteLink>
+          </div>
+
+          <ol className="grid list-none gap-3 p-0 md:grid-cols-2">
+            {featuredSkills.map((skill) => (
+              <li key={skill.slug}>
+                <SiteLink
+                  href={`/skills/${skill.slug}`}
+                  className="block h-full rounded-lg bg-card px-5 py-5 hover:bg-surface-hover sm:px-6 sm:py-6"
+                >
+                  <div className="type-caption flex items-center gap-2 text-muted-foreground">
+                    <span className="font-medium text-link-accent">
+                      {skill.category}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono">{skill.name}</span>
+                  </div>
+                  <h3 className="type-headline m-0 mt-2">{skill.title}</h3>
+                  <p className="type-meta mb-0 mt-2 line-clamp-2 text-muted-foreground">
+                    {skill.summary}
+                  </p>
+                </SiteLink>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
       <nav
         aria-label="栏目导航"
-        className="mt-20 grid gap-3 sm:mt-24 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-20 grid gap-3 sm:mt-24 sm:grid-cols-2 lg:grid-cols-5"
       >
         {siteContent.sections.map((section) => (
           <div key={section.path} className="h-full">

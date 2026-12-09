@@ -120,7 +120,9 @@ export default function GitHubProfile({
   development?: boolean
   localSnapshot?: GitHubSnapshot | null
 }) {
-  const [remoteSnapshot, setSnapshot] = useState<GitHubSnapshot | null>(null)
+  const [remoteSnapshot, setSnapshot] = useState<GitHubSnapshot | null>(
+    localSnapshot,
+  )
   const snapshot = development ? localSnapshot : remoteSnapshot
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -140,10 +142,10 @@ export default function GitHubProfile({
         if (!controller.signal.aborted) setSnapshot(next)
       })
       .catch(() => {
-        if (!controller.signal.aborted) setFailed(true)
+        if (!controller.signal.aborted && !localSnapshot) setFailed(true)
       })
     return () => controller.abort()
-  }, [attempt, development])
+  }, [attempt, development, localSnapshot])
 
   if (!snapshot) {
     if (!development && !failed) return null

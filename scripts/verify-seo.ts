@@ -113,7 +113,9 @@ if (fs.existsSync(sitemapPath)) {
 
       if (
         pathname.startsWith('/articles/') ||
-        pathname.startsWith('/tutorials/')
+        pathname.startsWith('/tutorials/') ||
+        pathname.startsWith('/projects/') ||
+        pathname.startsWith('/skills/')
       ) {
         const mdRel = `${pathname.slice(1)}.md`
         assert(

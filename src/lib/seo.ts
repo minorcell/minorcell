@@ -98,6 +98,13 @@ export function buildPageMetadata({
   const keywordList = dedupeKeywords(keywords)
   const hasDefaultImage = image === defaultSocialImage
 
+  const hasMarkdownMirror =
+    !noIndex &&
+    (canonicalPath.startsWith('/articles/') ||
+      canonicalPath.startsWith('/tutorials/') ||
+      canonicalPath.startsWith('/projects/') ||
+      canonicalPath.startsWith('/skills/'))
+
   return {
     title,
     description,
@@ -106,6 +113,9 @@ export function buildPageMetadata({
       canonical: canonicalUrl,
       types: {
         'application/rss+xml': toAbsoluteUrl('/feed.xml'),
+        ...(hasMarkdownMirror
+          ? { 'text/markdown': toAbsoluteUrl(`${canonicalPath}.md`) }
+          : {}),
       },
     },
     openGraph: {

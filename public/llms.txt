@@ -2,11 +2,13 @@
 
 > 👋，我是 minorcell，这是我的个人站点，这里写代码，也写判断。记录真实问题、技术选择，以及把想法做成产品的过程。
 
-个人技术博客，记录 AI 工程、软件开发、技术选择与产品实践。内容以中文为主。每篇文章和教程均提供对应的 `.md` 纯 Markdown 端点，便于 LLM 与 Coding Agent 直接读取。
+个人技术站点，记录 AI 工程、软件开发、开源项目、Agent Skills 与产品实践。内容以中文为主。每篇文章、教程、项目与 Skill 均提供对应的 `.md` 纯 Markdown 端点，便于 LLM 与 Coding Agent 直接读取。
 
 ## 机器可读入口
 
-- [全站完整 Markdown 汇总 (llms-full.txt)](https://minorcell.dev/llms-full.txt): 包含全部文章与教程的完整正文
+- [全站完整 Markdown 汇总 (llms-full.txt)](https://minorcell.dev/llms-full.txt): 包含全部文章、教程、项目与 Skills 的完整正文
+- [开源项目索引](https://minorcell.dev/projects): minorcell 代表开源作品与工程上下文
+- [Agent Skills 合集](https://minorcell.dev/skills): 兼容 npx skills add minorcell/skills 的个人技能
 - [RSS Feed](https://minorcell.dev/feed.xml): 通过 RSS 订阅最新文章
 - [站点地图](https://minorcell.dev/sitemap.xml): 全部可索引页面
 
@@ -20,8 +22,33 @@
 - GitHub：https://github.com/minorcell
 - Bilibili：https://space.bilibili.com/1410369961
 - 掘金：https://juejin.cn/user/2280829967146779
+- 相关主页：https://github.com/minorcell/skills
 - 相关主页：https://marketplace.visualstudio.com/items?itemName=minorcell.minorcell-theme
 - 相关主页：https://memo.minorcell.dev
+- 相关主页：https://spider.minorcell.dev
+- 相关主页：https://aquaregia.minorcell.dev
+
+## 开源项目
+
+- [aquaregia — 轻量级 Rust LLM Agent 开发库](https://minorcell.dev/projects/aquaregia.md) ([网页版](https://minorcell.dev/projects/aquaregia)): 使用 Rust 编写的轻量级 LLM Agent 基础库，聚焦类型安全的工具定义、流式消息抽象与可控的循环执行模型。 · 2026-04-01
+- [dilidili — 支持扫码登录与清晰度选择的 B 站视频下载器](https://minorcell.dev/projects/dilidili.md) ([网页版](https://minorcell.dev/projects/dilidili)): 面向日常离线观看与素材归档的 B 站视频下载桌面工具，支持扫码登录、清晰度选择与 Homebrew 分发。 · 2026-10-20
+- [hub-io — 为公开 GitHub 仓库生成稳定的贡献者 SVG 卡片](https://minorcell.dev/projects/hub-io.md) ([网页版](https://minorcell.dev/projects/hub-io)): 无头服务与动态 SVG 生成工具，为公开 GitHub 仓库输出稳定、可嵌入 README 的贡献者头像墙链接。 · 2025-11-01
+- [memo-code — 运行在终端里的轻量级 Coding Agent](https://minorcell.dev/projects/memo-code.md) ([网页版](https://minorcell.dev/projects/memo-code)): 一个以 CLI 为先的轻量级终端 Coding Agent 实践项目，完整经历了系统提示词组装、子进程治理、命令安全审批与终端输入交互的工程探索。 · 2026-02-12
+- [mini-claude-code — 从零手写一个最小可用的终端 Coding Agent](https://minorcell.dev/projects/mini-claude-code.md) ([网页版](https://minorcell.dev/projects/mini-claude-code)): 从 40 行 ReAct 循环起步，逐步拆解工具调用、上下文压缩、权限边界与子代理协作，帮助理解现代 Coding Agent 的底层机制。 · 2026-03-02
+- [minorcell-theme-vscode — 跟随系统明暗切换的极简 VS Code 主题](https://minorcell.dev/projects/minorcell-theme-vscode.md) ([网页版](https://minorcell.dev/projects/minorcell-theme-vscode)): 已发布至 Visual Studio Marketplace 的极简可定制 VS Code 配色主题，自动跟随操作系统浅色与深色外观切换。 · 2026-01-10
+- [moss — 常驻 macOS 灵动岛区域的原生 AI 助手](https://minorcell.dev/projects/moss.md) ([网页版](https://minorcell.dev/projects/moss)): 使用 Swift 开发的 macOS 原生应用，常驻顶部刘海/灵动岛位置，提供低打扰、即唤即用的桌面级 AI 能力。 · 2026-11-15
+- [perfedge — 面向 Web 性能优化的学习与体验式开源知识库](https://minorcell.dev/projects/perfedge.md) ([网页版](https://minorcell.dev/projects/perfedge)): 结合真实可感知的交互示例与指标拆解，帮助前端开发者系统理解加载性能、渲染链路与 Core Web Vitals 优化方法。 · 2025-09-01
+- [slate — 给旧电视的干净桌面：时间、壁纸与一行应用](https://minorcell.dev/projects/slate.md) ([网页版](https://minorcell.dev/projects/slate)): 用 Kotlin 编写的轻量级 Android TV 桌面启动器。没有广告、没有会员推荐流、没有冗余入口，打开电视就能用。 · 2026-11-01
+- [spider — 住在蛛岛上的 3D 蜘蛛宠物，用自然语言与它互动](https://minorcell.dev/projects/spider.md) ([网页版](https://minorcell.dev/projects/spider)): 基于 Web 3D 渲染与自然语言交互的实验性电子宠物，在浏览器里构建一座可对话、可反馈动作的 3D 蛛岛。 · 2026-10-15
+
+## Agent Skills
+
+安装全部 Skills：`npx skills add minorcell/skills`
+
+- [github-daily-report (GitHub 组织日报整理)](https://minorcell.dev/skills/github-daily-report.md) ([网页版](https://minorcell.dev/skills/github-daily-report)): 基于本地已登录的 gh CLI 拉取指定时间窗口内的 GitHub 组织仓库活动，核实 PR/Issue 实时状态并生成适合直接发群的纯文本日报。 · 2026-12-09
+- [tencent-meeting-transcript (腾讯会议逐字稿导出)](https://minorcell.dev/skills/tencent-meeting-transcript.md) ([网页版](https://minorcell.dev/skills/tencent-meeting-transcript)): 从腾讯会议录制分享链接导出完整逐字稿，优先通过本地缓存 Cookie 直调转写 API 分页拉取并校验完整性，必要时回退浏览器会话。 · 2026-12-09
+- [writing-product-design (产品设计文档与 PRD)](https://minorcell.dev/skills/writing-product-design.md) ([网页版](https://minorcell.dev/skills/writing-product-design)): 围绕业务概念、用户路径、状态变化、数据归属、权限与异常恢复，起草或评审可执行、可验收的产品设计文档与功能规格。 · 2026-12-09
+- [writing-proposals (技术提案与 RFC 写作)](https://minorcell.dev/skills/writing-proposals.md) ([网页版](https://minorcell.dev/skills/writing-proposals)): 以真实用户场景为依据，起草、改写与评审技术提案、RFC、API/协议设计及实施计划，并规范 GitHub Issue 元信息与 PR 追踪。 · 2026-12-09
 
 ## 文章
 

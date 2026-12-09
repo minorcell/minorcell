@@ -7,7 +7,9 @@
   "description": "👋，我是 minorcell，这是我的个人站点，这里写代码，也写判断。记录真实问题、技术选择，以及把想法做成产品的过程。",
   "keywords": [
     "AI Agent",
+    "Agent Skills",
     "AI 工程",
+    "开源项目",
     "软件开发",
     "工程实践",
     "技术判断",
@@ -29,7 +31,17 @@
     {
       "label": "教程",
       "path": "/tutorials",
-      "description": "按主题深入阅读"
+      "description": "按主题深入阅读与交互练习"
+    },
+    {
+      "label": "项目",
+      "path": "/projects",
+      "description": "开源项目、工程取舍与在线作品"
+    },
+    {
+      "label": "Skills",
+      "path": "/skills",
+      "description": "面向 Coding Agent 的可安装技能合集"
     },
     {
       "label": "关于",
@@ -49,9 +61,12 @@
   },
   "sameAs": [
     "https://github.com/minorcell",
+    "https://github.com/minorcell/skills",
     "https://space.bilibili.com/1410369961",
     "https://juejin.cn/user/2280829967146779",
     "https://marketplace.visualstudio.com/items?itemName=minorcell.minorcell-theme",
-    "https://memo.minorcell.dev"
+    "https://memo.minorcell.dev",
+    "https://spider.minorcell.dev",
+    "https://aquaregia.minorcell.dev"
   ]
 }
