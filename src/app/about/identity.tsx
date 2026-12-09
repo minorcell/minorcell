@@ -9,6 +9,11 @@ const profileLinks = [
     icon: 'github-line',
   },
   {
+    href: siteContent.contact.devto,
+    label: 'Dev.to',
+    icon: 'terminal-box-line',
+  },
+  {
     href: siteContent.contact.bilibili,
     label: '哔哩哔哩',
     icon: 'bilibili-line',

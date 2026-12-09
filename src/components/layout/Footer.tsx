@@ -9,7 +9,7 @@ export function Footer() {
       <div className="type-caption mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 py-7 text-muted-foreground sm:px-8 lg:px-10">
         <span>&copy; {currentYear} minorcell </span>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {/* feed.xml is a static public file, not a Next.js page — Link does not apply */}
           {/* oxlint-disable-next-line next/no-html-link-for-pages */}
           <a
@@ -28,6 +28,17 @@ export function Footer() {
             >
               <Icon name="github-line" className="h-3.5 w-3.5" />
               GitHub
+            </a>
+          ) : null}
+          {siteContent.contact.devto ? (
+            <a
+              href={siteContent.contact.devto}
+              target="_blank"
+              rel="me noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 hover:text-foreground"
+            >
+              <Icon name="terminal-box-line" className="h-3.5 w-3.5" />
+              Dev.to
             </a>
           ) : null}
           {siteContent.contact.bilibili ? (
