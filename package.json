@@ -7,6 +7,7 @@
     "icons": "node scripts/generate-icons.ts",
     "github:sync": "node scripts/sync-github-profile.ts",
     "skills:sync": "node scripts/sync-skills.ts",
+    "publish:devto": "node scripts/publish-devto.ts",
     "prebuild": "node scripts/build-feed.ts && node scripts/build-llms.ts",
     "build": "next build",
     "postbuild": "pagefind --site out",
