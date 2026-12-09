@@ -1,14 +1,7 @@
 import type { MermaidConfig } from 'mermaid'
-import { LXGW_Marker_Gothic } from 'next/font/google'
 
-const mermaidHandFont = LXGW_Marker_Gothic({
-  weight: '400',
-  display: 'swap',
-  preload: false,
-  adjustFontFallback: false,
-})
-
-const MERMAID_FONT_FAMILY = `${mermaidHandFont.style.fontFamily}, "PingFang SC", "Microsoft YaHei", sans-serif`
+const MERMAID_FONT_FAMILY =
+  '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif'
 
 export function createMermaidTheme(isDark: boolean): MermaidConfig {
   return {

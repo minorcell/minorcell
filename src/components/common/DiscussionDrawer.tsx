@@ -112,7 +112,7 @@ export const DiscussionDrawer = forwardRef<DiscussionDrawerHandle, Props>(
             label="讨论"
             onClick={openDrawer}
             hidden={open}
-            className="z-50 md:bottom-[5.5rem]"
+            className="z-50"
           />
         )}
 
