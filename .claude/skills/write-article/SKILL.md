@@ -2,7 +2,7 @@
 name: write-article
 description: >
   minorcell 博客仓库写文章/改文章的工作流约定：文章结构与排版规范、引用原文规范、配图制作（手绘 SVG、
-  报道截图，配固化脚本）、图片上传 TOS 图床、事实验证与渲染验证清单。当用户要求"写一篇博客/文章"、
+  报道截图，配固化脚本）、图片上传 Cloudflare R2 图床、事实验证与渲染验证清单。当用户要求"写一篇博客/文章"、
   修改 content/articles/ 下的文章、给文章配图/做封面图时使用。
 ---
 
@@ -13,7 +13,7 @@ description: >
 - **位置与命名**：`content/articles/2026/<slug>.md`，描述性 kebab-case slug（如 `deepseek-harness-everything-is-a-plugin`），不要编号前缀。
 - **frontmatter** 必填字段：`type: article`、`title`、`date`、`updated`、`description`（一两句，含关键词）、`tags`、`keywords`（数组格式）、`order`（排序号，写前先 `grep -h "^order:" content/articles/2026/*.md | sort -t: -k2 -n | tail -3` 取最大值 +1）。
   - 列表排序规则（`src/lib/content-parser.ts` 的 `getAllArticles`）：`date` 降序为主键，**同 date 时 `order` 降序**，再同则 slug 字典序。新文章 date 用发布当天、order 取最大值 +1，即可保证排在同日文章最前。
-- **封面图**：文章开头第一行放 TOS 图床 PNG：`![](https://assets.minorcell.dev/<key>.png)`。制作法见第 3 节。
+- **封面图**：文章开头第一行放 Cloudflare R2 图床图片（优先 WebP）：`![语义化描述](https://assets.minorcell.dev/<key>.webp)`。制作法见第 3 节。
 - **中文排版**：全文用中文弯引号（`“”`），**不允许直引号**，含 frontmatter 的 title/description。引用英文原文也用弯引号。写完用脚本检查配对。
 - **站内链接**：`/articles/2026/<slug>`（含年份目录）。引用自己旧文时优先内链。
 - **文风**：第一人称、口语化、观点鲜明（粗体强调）、短段落、小标题分层；文中有示意代码时明确标注"示意代码，以官方文档为准"。
@@ -27,7 +27,15 @@ description: >
 
 ## 3. 配图规则
 
-- **图床统一**：所有图片（封面、插图、截图）上传 TOS 桶 `stack-mcell`，引用裸 URL `https://assets.minorcell.dev/<key>`。上传用 `tosutil cp <file> tos://stack-mcell/<key> -contentType=image/png -acl=public-read`，**走 `~/.tosutilconfig` 里的默认凭证**；显式传 `-e/-i/-k`（环境变量里的 `TOS_AK/TOS_SK`）会报 `InvalidAccessKeyId`。上传后 `curl -sI` 校验 200 与 `Content-Type`。
+- **图床统一**：所有图片（封面、插图、截图）上传 Cloudflare R2 桶 `minorcell-img`，引用裸 URL `https://assets.minorcell.dev/<key>`（语义化英文 kebab-case 命名，优先用 `sharp` 转为 WebP，`quality: 84, effort: 6`）。不要把文章图片提交到仓库 `public/` 目录。上传使用本机已登录的 `wrangler` CLI：
+  ```bash
+  wrangler r2 object put minorcell-img/<key>.webp \
+    --file <local-file> \
+    --content-type image/webp \
+    --cache-control "public, max-age=31536000, immutable" \
+    --remote
+  ```
+  （PNG/GIF 对应调整 `--content-type` 为 `image/png` 或 `image/gif`）。上传后 `curl -sI https://assets.minorcell.dev/<key>` 校验 `200`、`Content-Type` 与 `Cache-Control`。
 - **固化脚本**（在 `.claude/skills/write-article/scripts/` 下，所有转换过程优先用脚本，不要每次手写）：
   - `svg2png.py`：SVG → PNG。自动做 text 越界/重叠几何验证、按 viewBox 渲染截图、尺寸与四角背景色检查。用法：`python3 svg2png.py in.svg [-o out.png] [--scale 1|2] [--bg r,g,b]`（默认 2x；封面图用 `--scale 1` 输出 1536×1024）。
   - `svg2gif.py`：多帧静态 SVG → GIF 动图。逐帧截图、逐帧独立量化（防调色板串色）、末帧加长、逐帧像素差验证动画有效。用法：`python3 svg2gif.py frames/ -o out.gif [--pattern "frame-*.svg"] [--duration 800,800,2000]`。**帧 SVG 的生成仍由内容决定**：用 Python 脚本参数化生成各帧（状态用 dict 描述：节点颜色、边高亮、表格值），本脚本只负责转换与验证。
@@ -42,11 +50,11 @@ description: >
     - 风格元素：圆角矩形（rx 9-16）、虚线（`stroke-dasharray`）、绿色接线点、手绘波浪线；关键对象用绿色描边突出。
     - 字体：`"PingFang SC", "Hiragino Sans GB", sans-serif`；字号 12-15px 为主。
     - SVG 根部放 `<rect width="100%" height="100%" fill="#f5f5f7"/>` 背景（转 PNG 后与站点底色融合；PNG 无法响应暗色主题，固定亮色即可，与封面图一致）。
-  - 渲染与上传：`svg2png.py` 渲染 PNG → 上传 TOS（key 用 `.png`）→ 文章引用 PNG 地址 → 删除本地 SVG/PNG。SVG 源文件不上传图床（例外：确有矢量需求的场景再单独决定）。
+  - 渲染与上传：`svg2png.py`（或 `sharp`）渲染为 PNG/WebP → `wrangler r2 object put` 上传到 R2 桶 `minorcell-img` → 文章引用 `https://assets.minorcell.dev/<key>` → 删除本地 SVG/图片。SVG 源文件不上传图床（例外：确有矢量需求的场景再单独决定）。
 - **GIF 动图**（算法演示/过程动画）：不做 SMIL/JS 动画，用「参数化脚本生成每帧 SVG → `svg2gif.py` 合成」流程。帧时长 1.5-3s（末帧定格久一些）。
   - **选型判断**（2026-08 与用户确认）：内容本质是「状态随时间变化」→ 用动图（算法迭代、状态机转换、协议握手、数据管道、DP 填表等）；信息是并置的（结构关系、概念对比、层级）→ 仍用静态图，动起来反而干扰阅读。
 - **官网/报道截图**：用 `news-shot.py`。**先 --probe 定位正文容器，再 --clip 裁剪正文区域**，去掉导航条、广告位、推荐位、登录墙等无关因素；找不到正文容器时（如政务新闻页标题用 span），用关键词 text 节点定位（包含报道关键词的元素 bbox）。裁剪坐标是 CSS 像素，脚本内部 2x 输出。截图后脚本自带非白像素验证，异常就换区块或放弃。
-- **封面图**：SVG 设计（1536×1024，3:2）→ `svg2png.py --scale 1` 渲染 PNG → 上传 TOS → 替换文章占位。PNG 与 SVG 本地文件上传后删除。
+- **封面图**：SVG 设计（1536×1024，3:2）→ `svg2png.py --scale 1`（或 `sharp`）渲染并转为 WebP → `wrangler r2 object put` 上传 R2 `minorcell-img` → 替换文章占位。本地临时图片与 SVG 上传后删除。
   - 封面 PNG 渲染后视觉验证：会话环境无法直接预览图片（Read/截图返回 Unsupported Image）时，用 PIL 程序化检查替代——尺寸正确、背景色 `(245,245,247)`、标题区有深色像素、卡片区白色占比、绿色元素（代码高亮/描边/箭头）像素计数 > 0。别跳过视觉验证。
 
 ## 4. 事实验证
@@ -72,7 +80,7 @@ description: >
   - h1 会被自动降级为 h2（页面级标题已占 h1）。
 - **验证步骤**：`gray-matter` 解析 frontmatter → 页面 img 全部 `naturalWidth > 0`（ZoomImage 懒加载在 dev 预览可能不触发，eval 时强制 `loading='eager'` 重设 src 再验证）→ console 无错误 → 外链全部 200 → 中文引号配对检查 → 首页列表确认新文章排序正确。
 - **dev 内容缓存坑**：修改 content/ 下的 md 后，dev server 有时不重新编译（页面还是旧内容、新插图不出现）。带 cache-busting 参数访问 `?fresh=<timestamp>` 可强制重编译。
-- **完成提醒**：文章无需 push 即可在 dev 预览（图片都在 TOS）；提醒用户 git 提交与发布时机。
+- **完成提醒**：文章无需 push 即可在 dev 预览（图片都在 Cloudflare R2）；提醒用户 git 提交与发布时机。
 
 ## 持续迭代
 

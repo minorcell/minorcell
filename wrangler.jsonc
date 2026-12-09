@@ -1,0 +1,16 @@
+{
+  "name": "minorcell-blog",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "minorcell.dev",
+      "custom_domain": true
+    }
+  ]
+}
