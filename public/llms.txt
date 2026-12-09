@@ -23,6 +23,7 @@
 - Bilibili：https://space.bilibili.com/1410369961
 - 掘金：https://juejin.cn/user/2280829967146779
 - 相关主页：https://github.com/minorcell/skills
+- 相关主页：https://dev.to/minorcell
 - 相关主页：https://marketplace.visualstudio.com/items?itemName=minorcell.minorcell-theme
 - 相关主页：https://memo.minorcell.dev
 - 相关主页：https://spider.minorcell.dev
