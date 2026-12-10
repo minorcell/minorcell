@@ -10,7 +10,7 @@ export function Footer() {
         <span>&copy; {currentYear} minorcell </span>
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          {/* feed.xml is a static public file, not a Next.js page — Link does not apply */}
+          {/* feed.xml and llms.txt are static public files, not Next.js pages */}
           {/* oxlint-disable-next-line next/no-html-link-for-pages */}
           <a
             href="/feed.xml"
@@ -18,6 +18,14 @@ export function Footer() {
           >
             <Icon name="rss-line" className="h-3.5 w-3.5" />
             RSS
+          </a>
+          {/* oxlint-disable-next-line next/no-html-link-for-pages */}
+          <a
+            href="/llms.txt"
+            className="inline-flex min-h-11 items-center gap-1.5 hover:text-foreground"
+          >
+            <Icon name="article-line" className="h-3.5 w-3.5" />
+            llms.txt
           </a>
           {siteContent.contact.github ? (
             <a

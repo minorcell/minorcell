@@ -21,6 +21,11 @@ order: 74
 
 ![新域名上线 12 小时扫描链路与 Cloudflare Free 边缘防御示意图](https://assets.minorcell.dev/new-domain-12h-scanner-defense-cover.webp)
 
+> **TL;DR / 速查**：新域名上线几小时内被全网扫描，是因为公信 CA 签发 SSL 证书时会实时广播到公开的 **Certificate Transparency（CT）日志**。用 **Cloudflare Free 免费套餐**即可零成本拦截 99% 扫描噪音：
+> 1. **敏感路径 WAF 规则（Block 403）**：拦截 `/.env`、`/.git`、`/.vscode`、`/wp-*`、`/actuator/`、`.php`、`.sql`、`.bak` 等探测（用 `lower()` + `contains` / `ends_with`，避开 `/.well-known/`）。
+> 2. **图床 / R2 静态资源兜底**：叠加扩展名白名单（仅放行 `.webp/.png/.jpg/.svg/.woff2` 等）+ Rate Limiting（单 IP 10 秒 120 次上限），避免 404 穿透回源。
+> 3. **对齐安全基线**：旧重定向域名同样开启 `Always Use HTTPS` 并将最低 TLS 升级到 `1.2`。
+
 上一篇刚记录完[个人技术博客的 SEO、GEO 与 Cloudflare 迁移实践](/articles/2026/blog-seo-geo-cloudflare-migration-retrospective)，把主站迁到了 `minorcell.dev`，旧域名 `minorcell.top` 接入 Cloudflare 配成了全路径 301 重定向，顺手把图床搬进了 R2。
 
 本来以为一个刚切完解析的小博客，至少能安安静静躺上几天。结果上线刚满 12 小时，打开 Cloudflare 后台一看——好家伙，荷兰、美国、新加坡、德国的请求刷刷往里灌，`minorcell.dev` 的安全面板甚至直接飙出了近三千条威胁拦截记录。
