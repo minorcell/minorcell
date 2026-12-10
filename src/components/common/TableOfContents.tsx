@@ -94,10 +94,10 @@ export function TableOfContents({ headings }: Props) {
         <div className="type-caption mb-2 shrink-0 px-3 font-medium text-muted-foreground">
           目录
         </div>
-        <div id="article-toc">
+        <div id="article-toc" className="flex min-h-0 flex-1 flex-col">
           <ol
             ref={listRef}
-            className="m-0 min-h-0 list-none space-y-0.5 overflow-y-auto overscroll-none p-0 pr-1 [scrollbar-gutter:stable]"
+            className="m-0 min-h-0 flex-1 list-none space-y-0.5 overflow-y-auto overscroll-none p-0 pr-1 [scrollbar-gutter:stable]"
           >
             {headings.map((h) => {
               const isActive = activeId === h.id
