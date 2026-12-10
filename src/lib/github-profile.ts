@@ -1,3 +1,6 @@
+export const GITHUB_SNAPSHOT_URL =
+  'https://raw.githubusercontent.com/minorcell/minorcell/output/github.json'
+
 export interface GitHubUpstream {
   fullName: string
   description: string | null

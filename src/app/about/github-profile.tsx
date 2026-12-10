@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Icon } from '@/components/ui/icon'
 import {
   formatGitHubDate,
+  GITHUB_SNAPSHOT_URL,
   languageColors,
   parseGitHubSnapshot,
   summarizeGitHub,
@@ -13,8 +14,7 @@ import styles from './profile.module.css'
 import PublicActivity from './public-activity'
 
 const number = new Intl.NumberFormat('zh-CN')
-export const snapshotUrl =
-  'https://raw.githubusercontent.com/minorcell/minorcell/output/github.json'
+const snapshotUrl = GITHUB_SNAPSHOT_URL
 
 function RepositoryBadges({ repo }: { repo: GitHubRepository }) {
   return (

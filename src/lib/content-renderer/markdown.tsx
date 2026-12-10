@@ -13,6 +13,12 @@ import { ContentImage } from '@/components/common/ContentImage'
 import { CodeBlock } from '@/components/common/CodeBlock'
 import { MermaidChart } from '@/components/common/MermaidChart'
 import { CODE_THEME } from '@/lib/content-renderer/highlight'
+import imageDimensionsJson from '../../../content/site/image-dimensions.json'
+
+const imageDimensions = imageDimensionsJson as Record<
+  string,
+  { width: number; height: number }
+>
 
 export interface TocHeading {
   id: string
@@ -71,6 +77,29 @@ function rehypeDropDuplicateTitle(title?: string) {
     )
 
     if (index !== -1) tree.children.splice(index, 1)
+  }
+}
+
+/**
+ * Attach intrinsic width/height from the build-time dimension map so the
+ * browser reserves exact aspect-ratio space before remote images load (CLS = 0).
+ */
+function rehypeImageDimensions() {
+  return (tree: Root) => {
+    visitElements(tree, (el) => {
+      if (el.tagName !== 'img') return
+      const src = el.properties?.src
+      if (typeof src !== 'string') return
+      const dims = imageDimensions[src]
+      if (!dims) return
+      if (!el.properties?.width && !el.properties?.height) {
+        el.properties = {
+          ...el.properties,
+          width: dims.width,
+          height: dims.height,
+        }
+      }
+    })
   }
 }
 
@@ -205,6 +234,7 @@ export async function renderMarkdown(
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     .use(rehypeDropDuplicateTitle, title)
+    .use(rehypeImageDimensions)
     .use(rehypePrioritizeFirstImage)
     .use(rehypeMermaid)
     .use(rehypeShiki, { theme: CODE_THEME })

@@ -9,10 +9,13 @@ import {
   createBreadcrumbJsonLd,
   createProfilePageJsonLd,
 } from '@/lib/structured-data'
-import { parseGitHubSnapshot } from '@/lib/github-profile'
+import {
+  GITHUB_SNAPSHOT_URL,
+  parseGitHubSnapshot,
+} from '@/lib/github-profile'
 import type { GitHubSnapshot } from '@/lib/github-profile'
 import { AboutIdentity } from './identity'
-import GitHubProfile, { snapshotUrl } from './github-profile'
+import GitHubProfile from './github-profile'
 
 export const metadata: Metadata = buildPageMetadata({
   title: '关于',
@@ -56,7 +59,7 @@ async function loadInitialSnapshot(
   }
 
   try {
-    const response = await fetch(snapshotUrl, {
+    const response = await fetch(GITHUB_SNAPSHOT_URL, {
       signal: AbortSignal.timeout(10_000),
     })
     if (!response.ok) return null

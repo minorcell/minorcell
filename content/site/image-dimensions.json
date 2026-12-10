@@ -1,0 +1,602 @@
+{
+  "https://assets.minorcell.dev/agent-is-llm-plus-tools-cover.webp": {
+    "width": 1664,
+    "height": 928
+  },
+  "https://assets.minorcell.dev/agentic-browser-layers.png": {
+    "width": 1520,
+    "height": 660
+  },
+  "https://assets.minorcell.dev/agentic-browser-routes.png": {
+    "width": 1520,
+    "height": 660
+  },
+  "https://assets.minorcell.dev/agentic-browser-survey-cover.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/agents-md-cover.webp": {
+    "width": 1664,
+    "height": 928
+  },
+  "https://assets.minorcell.dev/agents-md-vs-readme.png": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/ai-batch-component-generation-cover.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/ai-hackathons-cover.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/ai-hardcode-trap-cover.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/beyond-metadata-and-robots-seo-geo-cover.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "https://assets.minorcell.dev/blog-mcp-architecture-cover.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/blog-mcp-codex-terminal.png": {
+    "width": 2940,
+    "height": 1738
+  },
+  "https://assets.minorcell.dev/blog-mcp-config-modal.png": {
+    "width": 2940,
+    "height": 1660
+  },
+  "https://assets.minorcell.dev/blog-seo-geo-cloudflare-migration-cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/bun-image-thumbnails-cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/cartoon-infographic-prompt-guide-cover.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/clash-cover.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/clash-fake-ip.png": {
+    "width": 2400,
+    "height": 1200
+  },
+  "https://assets.minorcell.dev/clash-full-flow.png": {
+    "width": 2400,
+    "height": 1000
+  },
+  "https://assets.minorcell.dev/clash-proxy-vs-tun.png": {
+    "width": 2400,
+    "height": 1400
+  },
+  "https://assets.minorcell.dev/claude-code-subagent-cover.webp": {
+    "width": 2880,
+    "height": 1620
+  },
+  "https://assets.minorcell.dev/claude-code-zero-comments-harness-cover.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/cordis-mini-harness-assembly.png": {
+    "width": 1520,
+    "height": 720
+  },
+  "https://assets.minorcell.dev/cordis-mini-harness-loop.png": {
+    "width": 1520,
+    "height": 640
+  },
+  "https://assets.minorcell.dev/critical-thinking-ai-era-cover.webp": {
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.minorcell.dev/cursor-slow.png": {
+    "width": 2512,
+    "height": 1638
+  },
+  "https://assets.minorcell.dev/daily-ai-coding-memory-leak.jpg": {
+    "width": 1440,
+    "height": 1080
+  },
+  "https://assets.minorcell.dev/daily-ai-coding-problems-cover.jpg": {
+    "width": 1024,
+    "height": 572
+  },
+  "https://assets.minorcell.dev/deepseek-harness-architecture.png": {
+    "width": 1520,
+    "height": 570
+  },
+  "https://assets.minorcell.dev/deepseek-harness-cover.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/deepseek-harness-dependency.png": {
+    "width": 1520,
+    "height": 600
+  },
+  "https://assets.minorcell.dev/deepseek-harness-notify-sequence.png": {
+    "width": 1520,
+    "height": 744
+  },
+  "https://assets.minorcell.dev/deepseek-harness-site-hero.webp": {
+    "width": 2880,
+    "height": 1800
+  },
+  "https://assets.minorcell.dev/docker-getting-started-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/dont-comment-bad-code-rewrite-it-cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/echarts-axes.png": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/echarts-bar-chart-demo.png": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/echarts-basic-example.png": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/echarts-guide-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/echarts-overview.png": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/echarts-pie-rose-chart-demo.png": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/echarts-radar-chart-demo.png": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/echarts-scatter-chart-demo.png": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/echarts-series-types.webp": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/electron-build-slimming-cover.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/forbes-hackathon-hiring.webp": {
+    "width": 2160,
+    "height": 1400
+  },
+  "https://assets.minorcell.dev/from-coder-to-builder-cover.svg": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/full-stack-not-todo-list-cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/github-3800-repos.webp": {
+    "width": 2282,
+    "height": 1664
+  },
+  "https://assets.minorcell.dev/github-actions-antd-release.png": {
+    "width": 1800,
+    "height": 1040
+  },
+  "https://assets.minorcell.dev/github-actions-checks.png": {
+    "width": 2560,
+    "height": 800
+  },
+  "https://assets.minorcell.dev/github-actions-deno-ci.png": {
+    "width": 2560,
+    "height": 1640
+  },
+  "https://assets.minorcell.dev/github-actions-robobun.png": {
+    "width": 2560,
+    "height": 960
+  },
+  "https://assets.minorcell.dev/github-actions-seven-lives-cover.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/github-actions-snake.png": {
+    "width": 1840,
+    "height": 720
+  },
+  "https://assets.minorcell.dev/github-actions-triage.gif": {
+    "width": 1840,
+    "height": 1040
+  },
+  "https://assets.minorcell.dev/github-actions-upptime.png": {
+    "width": 2000,
+    "height": 1240
+  },
+  "https://assets.minorcell.dev/go-concurrency-print-numbers-cover.jpg": {
+    "width": 2560,
+    "height": 1647
+  },
+  "https://assets.minorcell.dev/graduates-2026-chart.png": {
+    "width": 900,
+    "height": 360
+  },
+  "https://assets.minorcell.dev/gsap-easing.webp": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/gsap-getting-started-cover.png": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/gsap-timeline.webp": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/guansong-hackathon.png": {
+    "width": 1494,
+    "height": 1000
+  },
+  "https://assets.minorcell.dev/hackathon-vs-traditional-hiring.png": {
+    "width": 2880,
+    "height": 1320
+  },
+  "https://assets.minorcell.dev/harness-engineering-cover.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/hash-algorithm-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/html-universal-expression-layer-cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/http-status-codes-cover.webp": {
+    "width": 1200,
+    "height": 628
+  },
+  "https://assets.minorcell.dev/js-async-print-numbers-cover.png": {
+    "width": 1200,
+    "height": 675
+  },
+  "https://assets.minorcell.dev/js-event-loop-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/js-event-loop-task-queue.jpg": {
+    "width": 800,
+    "height": 401
+  },
+  "https://assets.minorcell.dev/js-web-worker-cover.png": {
+    "width": 1583,
+    "height": 914
+  },
+  "https://assets.minorcell.dev/js-web-worker-summary.webp": {
+    "width": 1764,
+    "height": 1584
+  },
+  "https://assets.minorcell.dev/knip-ai-coding-cleanup-cover-20260918-v2.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/learn-agent-without-langchain-cover.webp": {
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.minorcell.dev/llm-brain-weights-1.png": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/llm-brain-weights-2.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/llm-misconceptions-cover.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/llm-ollama-weights.png": {
+    "width": 2940,
+    "height": 1738
+  },
+  "https://assets.minorcell.dev/llm-simple-question.png": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/llm-tokens-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/llm-tokens-nodejs-demo.png": {
+    "width": 922,
+    "height": 589
+  },
+  "https://assets.minorcell.dev/lua-programming-dijkstra-animation.gif": {
+    "width": 1600,
+    "height": 840
+  },
+  "https://assets.minorcell.dev/lua-programming-dijkstra-graph.png": {
+    "width": 1600,
+    "height": 820
+  },
+  "https://assets.minorcell.dev/lua-programming-embed-architecture.png": {
+    "width": 1600,
+    "height": 860
+  },
+  "https://assets.minorcell.dev/lua-programming-falsy-values.png": {
+    "width": 1600,
+    "height": 740
+  },
+  "https://assets.minorcell.dev/lua-programming-getting-started-cover.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/lua-programming-metatable-lookup.png": {
+    "width": 1600,
+    "height": 660
+  },
+  "https://assets.minorcell.dev/lua-programming-table-mix.png": {
+    "width": 1600,
+    "height": 800
+  },
+  "https://assets.minorcell.dev/memo-code-security-design-cover.webp": {
+    "width": 2730,
+    "height": 1535
+  },
+  "https://assets.minorcell.dev/memo-code-terminal-multiline-input.png": {
+    "width": 954,
+    "height": 450
+  },
+  "https://assets.minorcell.dev/memo-prompt-architecture-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/mini-opencode-tui-cover.webp": {
+    "width": 2940,
+    "height": 1726
+  },
+  "https://assets.minorcell.dev/my-most-comfortable-terminal-setup-cover.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/my-most-comfortable-terminal-setup-preview.png": {
+    "width": 2336,
+    "height": 1504
+  },
+  "https://assets.minorcell.dev/my-zed-exts.png": {
+    "width": 2830,
+    "height": 1844
+  },
+  "https://assets.minorcell.dev/new-domain-12h-scanner-defense-cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/pcdn-box-in-router-cover.webp": {
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.minorcell.dev/programming-evolution-ai-translation.webp": {
+    "width": 800,
+    "height": 448
+  },
+  "https://assets.minorcell.dev/programming-evolution-compiler.png": {
+    "width": 500,
+    "height": 250
+  },
+  "https://assets.minorcell.dev/programming-evolution-cover.webp": {
+    "width": 750,
+    "height": 410
+  },
+  "https://assets.minorcell.dev/programming-evolution-intent-driven.jpg": {
+    "width": 640,
+    "height": 360
+  },
+  "https://assets.minorcell.dev/programming-evolution-machine-code.png": {
+    "width": 741,
+    "height": 385
+  },
+  "https://assets.minorcell.dev/project-config-management-cover.png": {
+    "width": 1414,
+    "height": 588
+  },
+  "https://assets.minorcell.dev/prompt-engineering-cover.jpg": {
+    "width": 1200,
+    "height": 675
+  },
+  "https://assets.minorcell.dev/qiniu-xengineer-program.webp": {
+    "width": 2560,
+    "height": 1560
+  },
+  "https://assets.minorcell.dev/react-high-frequency-updates-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/react-loop-claude-log.webp": {
+    "width": 2940,
+    "height": 1738
+  },
+  "https://assets.minorcell.dev/react-loop-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/react-loop-demo.webp": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/react-loop-diagram.png": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/react-use-search-params-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/replicating-dead-app-cover.jpg": {
+    "width": 1024,
+    "height": 572
+  },
+  "https://assets.minorcell.dev/rust-ownership-borrowing-cover.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/shunde-hackathon-report.webp": {
+    "width": 1500,
+    "height": 1622
+  },
+  "https://assets.minorcell.dev/switched-vscode-to-zed-cover.webp": {
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.minorcell.dev/tencent-hackathon-ai-agent.png": {
+    "width": 1624,
+    "height": 1400
+  },
+  "https://assets.minorcell.dev/tests-as-evaluation-function-for-ai-coding-gemini.webp": {
+    "width": 1024,
+    "height": 572
+  },
+  "https://assets.minorcell.dev/the-potential-of-svg-cover.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/the-potential-of-svg-example-1.svg": {
+    "width": 800,
+    "height": 450
+  },
+  "https://assets.minorcell.dev/the-potential-of-svg-example-2.svg": {
+    "width": 900,
+    "height": 480
+  },
+  "https://assets.minorcell.dev/the-potential-of-svg-example-3.svg": {
+    "width": 960,
+    "height": 560
+  },
+  "https://assets.minorcell.dev/them-agent-workflow-20260923.png": {
+    "width": 2800,
+    "height": 1400
+  },
+  "https://assets.minorcell.dev/them-ai-native-generation-cover-20260923.png": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/them-automation-paradox-20260923.png": {
+    "width": 2800,
+    "height": 1560
+  },
+  "https://assets.minorcell.dev/url-shortener-system-design-cover.webp": {
+    "width": 1672,
+    "height": 941
+  },
+  "https://assets.minorcell.dev/vscode-architecture-timeline-cover.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "https://assets.minorcell.dev/vscode-auto-format-cover.webp": {
+    "width": 1200,
+    "height": 600
+  },
+  "https://assets.minorcell.dev/vscode-rust.webp": {
+    "width": 2830,
+    "height": 1844
+  },
+  "https://assets.minorcell.dev/vue-style-isolation-cover.png": {
+    "width": 3208,
+    "height": 1921
+  },
+  "https://assets.minorcell.dev/web-router-hash-vs-history-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/websocket-cover.png": {
+    "width": 1024,
+    "height": 494
+  },
+  "https://assets.minorcell.dev/websocket-demo-1.webp": {
+    "width": 2940,
+    "height": 1752
+  },
+  "https://assets.minorcell.dev/websocket-demo-2.png": {
+    "width": 2940,
+    "height": 1738
+  },
+  "https://assets.minorcell.dev/websocket-handshake.png": {
+    "width": 1920,
+    "height": 1140
+  },
+  "https://assets.minorcell.dev/why-bun-acquisition-news.webp": {
+    "width": 2940,
+    "height": 1670
+  },
+  "https://assets.minorcell.dev/why-bun-for-agent-cover.webp": {
+    "width": 2752,
+    "height": 1536
+  },
+  "https://assets.minorcell.dev/why-bun-react-agent-demo.webp": {
+    "width": 1770,
+    "height": 1090
+  },
+  "https://assets.minorcell.dev/why-bun-runtime-evolution.webp": {
+    "width": 591,
+    "height": 266
+  },
+  "https://assets.minorcell.dev/why-prefer-deepseek-cover.webp": {
+    "width": 1376,
+    "height": 768
+  },
+  "https://assets.minorcell.dev/why-technical-writing-cover.avif": {
+    "width": 626,
+    "height": 313
+  },
+  "https://assets.minorcell.dev/winter-metasequoia-essay-cover.webp": {
+    "width": 4608,
+    "height": 3456
+  },
+  "https://assets.minorcell.dev/year-2025-in-motion-cover.webp": {
+    "width": 4032,
+    "height": 3024
+  },
+  "https://assets.minorcell.dev/zed-fast.png": {
+    "width": 2514,
+    "height": 1638
+  },
+  "https://assets.minorcell.dev/zed-switch-project.png": {
+    "width": 1598,
+    "height": 998
+  },
+  "https://assets.minorcell.dev/zero-cost-blog-about-page.png": {
+    "width": 2940,
+    "height": 1846
+  },
+  "https://assets.minorcell.dev/zero-cost-blog-giscus-comments.png": {
+    "width": 2940,
+    "height": 1846
+  },
+  "https://assets.minorcell.dev/zero-cost-blog-mcp-modal.webp": {
+    "width": 2940,
+    "height": 1846
+  },
+  "https://assets.minorcell.dev/zero-cost-blog-search-results.webp": {
+    "width": 2940,
+    "height": 1846
+  },
+  "https://assets.minorcell.dev/zero-cost-blog-vitepress-home.webp": {
+    "width": 2940,
+    "height": 1846
+  }
+}
