@@ -27,6 +27,7 @@ const requiredFiles = [
   'sitemap.xml',
   'llms.txt',
   'llms-full.txt',
+  'skills.md',
   'feed.xml',
 ]
 

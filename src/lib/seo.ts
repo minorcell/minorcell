@@ -100,7 +100,8 @@ export function buildPageMetadata({
 
   const hasMarkdownMirror =
     !noIndex &&
-    (canonicalPath.startsWith('/articles/') ||
+    (canonicalPath === '/skills' ||
+      canonicalPath.startsWith('/articles/') ||
       canonicalPath.startsWith('/tutorials/') ||
       canonicalPath.startsWith('/projects/') ||
       canonicalPath.startsWith('/skills/'))

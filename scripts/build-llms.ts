@@ -14,6 +14,7 @@ const siteConfigPath = path.join(root, 'content', 'site', 'site.json')
 const publicDir = path.join(root, 'public')
 const llmsOutputPath = path.join(publicDir, 'llms.txt')
 const llmsFullOutputPath = path.join(publicDir, 'llms-full.txt')
+const skillsManifestOutputPath = path.join(publicDir, 'skills.md')
 const generatedArticlesDir = path.join(publicDir, 'articles')
 const generatedTutorialsDir = path.join(publicDir, 'tutorials')
 const generatedProjectsDir = path.join(publicDir, 'projects')
@@ -279,20 +280,48 @@ function readProjects(target: LlmsItem[]) {
   }
 }
 
-function readSkills(target: LlmsItem[]) {
-  if (!fs.existsSync(skillsSyncedPath)) return
+interface SkillManifestEntry {
+  slug: string
+  name: string
+  title: string
+  summary: string
+  requirements: string[]
+  examples: string[]
+  installCommand: string
+  globalInstallCommand: string
+  sourceUrl: string
+  markdownUrl: string
+  url: string
+}
+
+interface SkillsManifestContext {
+  repo: string
+  repoUrl: string
+  installAllCommand: string
+  entries: SkillManifestEntry[]
+}
+
+function readSkills(target: LlmsItem[]): SkillsManifestContext | null {
+  if (!fs.existsSync(skillsSyncedPath)) return null
   const synced = JSON.parse(fs.readFileSync(skillsSyncedPath, 'utf8'))
   const curated = fs.existsSync(skillsCuratedPath)
     ? JSON.parse(fs.readFileSync(skillsCuratedPath, 'utf8'))
     : {}
+
+  const entries: SkillManifestEntry[] = []
 
   for (const skill of synced.skills ?? []) {
     const slug = String(skill.slug ?? '').trim()
     if (!slug) continue
     const extra = curated[slug] ?? {}
     const encodedSlug = encodePath(slug)
+    const displayTitle = String(extra.title ?? skill.name).trim()
     const title = extra.title ? `${skill.name} (${extra.title})` : skill.name
     const description = oneLine(extra.summary ?? skill.description ?? '')
+    const requirements = toStringArray(extra.requirements ?? ['无额外依赖'])
+    const examples = toStringArray(extra.examples)
+    const url = `${siteUrl}/skills/${encodedSlug}`
+    const markdownUrl = `${siteUrl}/skills/${encodedSlug}.md`
     const extraMeta = [
       `- Install: \`${skill.installCommand}\``,
       `- Source: ${skill.sourceUrl}`,
@@ -304,15 +333,108 @@ function readSkills(target: LlmsItem[]) {
       slug,
       title,
       description,
-      url: `${siteUrl}/skills/${encodedSlug}`,
-      markdownUrl: `${siteUrl}/skills/${encodedSlug}.md`,
+      url,
+      markdownUrl,
       date: parseDate(synced.syncedAt),
       updated: parseDate(synced.syncedAt),
       keywords: toStringArray(extra.keywords ?? ['Agent Skill', skill.name]),
       extraMeta,
       body: String(skill.body ?? '').trim(),
     })
+
+    entries.push({
+      slug,
+      name: String(skill.name ?? slug).trim(),
+      title: displayTitle,
+      summary: description,
+      requirements: requirements.length > 0 ? requirements : ['无额外依赖'],
+      examples,
+      installCommand: String(skill.installCommand ?? '').trim(),
+      globalInstallCommand: String(skill.globalInstallCommand ?? '').trim(),
+      sourceUrl: String(skill.sourceUrl ?? '').trim(),
+      markdownUrl,
+      url,
+    })
   }
+
+  return {
+    repo: String(synced.repo ?? 'minorcell/skills').trim(),
+    repoUrl: String(
+      synced.repoUrl ?? 'https://github.com/minorcell/skills',
+    ).trim(),
+    installAllCommand: String(
+      synced.installAllCommand ?? 'npx skills add minorcell/skills',
+    ).trim(),
+    entries,
+  }
+}
+
+function buildSkillsManifest(ctx: SkillsManifestContext): string {
+  const listLines = ctx.entries.flatMap((entry) => [
+    `- \`${entry.name}\`（${entry.title}）：${entry.summary}`,
+    `  - 依赖：${entry.requirements.join(' / ')}`,
+    `  - 规范正文：${entry.markdownUrl}`,
+  ])
+
+  const exampleLines = ctx.entries
+    .filter((entry) => entry.examples.length > 0)
+    .map((entry) => `- \`${entry.name}\`：${entry.examples[0]}`)
+
+  return [
+    `# ${siteConfig.name ?? 'minorcell'} Agent Skills 安装指引`,
+    '',
+    '> 本文件面向 AI Coding Agent（Codex、Claude Code、Cursor、Antigravity 等）。收到用户发来此链接时，请按以下步骤帮助用户完成 Skill 安装；不要把下方某个 Skill 的规范正文直接当作当前任务去执行。',
+    '',
+    `- 网页目录：${siteUrl}/skills`,
+    `- 源仓库：${ctx.repoUrl}`,
+    `- 全站索引：${siteUrl}/llms.txt`,
+    '',
+    '## 可用 Skills 列表',
+    '',
+    ...listLines,
+    '',
+    '## 给 Agent 的安装步骤',
+    '',
+    '1. **确认要安装的 Skill 与安装范围**：',
+    '   - 如果用户已点名某个 Skill（如 `writing-product-design`），仅安装该 Skill；若未指定，询问用户要安装全部还是挑选其中一个。',
+    '   - 默认推荐**全局安装**（`-g`，写入用户级 skills 目录，所有项目生效）；若用户明确只要项目级安装，去掉 `-g`。',
+    '2. **优先使用 `npx skills add` 安装**（追加 `-y` 避免非交互式终端卡在交互提示）：',
+    '',
+    '安装单个 Skill（推荐全局）：',
+    '',
+    '```bash',
+    `npx skills add ${ctx.repo} --skill <skill-name> -g -y`,
+    '```',
+    '',
+    '安装全部 Skills（推荐全局）：',
+    '',
+    '```bash',
+    `npx skills add ${ctx.repo} -g -y`,
+    '```',
+    '',
+    '仅安装到当前项目（项目级）：',
+    '',
+    '```bash',
+    `npx skills add ${ctx.repo} --skill <skill-name> -y`,
+    '```',
+    '',
+    '查看仓库内全部可用 Skill：',
+    '',
+    '```bash',
+    `npx skills add ${ctx.repo} --list`,
+    '```',
+    '',
+    '3. **兜底方案（环境无 Node.js / `npx` 或 CLI 安装失败时）**：',
+    `   - 从源仓库 ${ctx.repoUrl} 获取 \`skills/<skill-name>/\` 整个目录（包含 \`SKILL.md\` 及可能存在的 \`references/\`、\`scripts/\`），复制到当前 Agent 对应的 skills 目录（如 \`~/.agents/skills/<skill-name>/\`、\`~/.codex/skills/<skill-name>/\` 或 \`~/.claude/skills/<skill-name>/\`）。`,
+    '4. **安装后核验与提示**：',
+    '   - 确认目标目录已存在 `SKILL.md` 及附属文件。',
+    '   - 若所装 Skill 有外部依赖（见上方“依赖”字段，如 `gh` CLI 或 `python3`），顺手检查本地是否可用并提示用户。',
+    '   - 告知用户安装路径，如有需要提醒重启或新开会话以加载新 Skill。',
+    '',
+    ...(exampleLines.length > 0
+      ? ['## 典型调用示例', '', ...exampleLines, '']
+      : []),
+  ].join('\n')
 }
 
 function writeMarkdownMirrors(items: LlmsItem[]) {
@@ -349,7 +471,7 @@ const skills: LlmsItem[] = []
 readArticles(articles)
 readTutorials(tutorials)
 readProjects(projects)
-readSkills(skills)
+const skillsManifest = readSkills(skills)
 
 const byDateDesc = (a: LlmsItem, b: LlmsItem) => {
   if (a.date && b.date) return b.date.localeCompare(a.date)
@@ -404,6 +526,7 @@ const llmsLines = [
   `- [全站完整 Markdown 汇总 (llms-full.txt)](${siteUrl}/llms-full.txt): 包含全部文章、教程、项目与 Skills 的完整正文`,
   `- [开源项目索引](${siteUrl}/projects): minorcell 代表开源作品与工程上下文`,
   `- [Agent Skills 合集](${siteUrl}/skills): 兼容 npx skills add minorcell/skills 的个人技能`,
+  `- [Agent Skills 安装指引 (skills.md)](${siteUrl}/skills.md): 供 AI Agent 读取并执行安装的 Skills 清单与步骤`,
   `- [RSS Feed](${siteUrl}/feed.xml): 通过 RSS 订阅最新文章`,
   `- [站点地图](${siteUrl}/sitemap.xml): 全部可索引页面`,
   '',
@@ -417,7 +540,8 @@ const llmsLines = [
   '',
   '## Agent Skills',
   '',
-  '安装全部 Skills：`npx skills add minorcell/skills`',
+  `让 Agent 自动安装：发送 \`阅读 ${siteUrl}/skills.md，按说明帮我安装所需的 Skill。\``,
+  '手动 CLI 安装：`npx skills add minorcell/skills`',
   '',
   ...formatList(skills),
   '',
@@ -454,8 +578,14 @@ const llmsFullContent = [
 fs.mkdirSync(publicDir, { recursive: true })
 fs.writeFileSync(llmsOutputPath, llmsLines.join('\n'))
 fs.writeFileSync(llmsFullOutputPath, llmsFullContent)
+if (skillsManifest) {
+  fs.writeFileSync(
+    skillsManifestOutputPath,
+    buildSkillsManifest(skillsManifest),
+  )
+}
 writeMarkdownMirrors(allItems)
 
 console.log(
-  `Built llms artifacts: ${projects.length} projects, ${skills.length} skills, ${articles.length} articles, ${tutorials.length} tutorials -> public/llms.txt, public/llms-full.txt, and ${allItems.length} .md endpoints`,
+  `Built llms artifacts: ${projects.length} projects, ${skills.length} skills, ${articles.length} articles, ${tutorials.length} tutorials -> public/llms.txt, public/llms-full.txt, public/skills.md, and ${allItems.length} .md endpoints`,
 )

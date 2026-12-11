@@ -1,4 +1,4 @@
-name: Generate Contribution Snake and GitHub Profile
+name: Scheduled Sync (Skills, GitHub Profile & Baidu)
 on:
   schedule:
     - cron: '0 */12 * * *'
@@ -6,11 +6,13 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: github-output
+  group: scheduled-sync
   cancel-in-progress: false
 jobs:
-  build:
+  sync:
     runs-on: ubuntu-latest
+    outputs:
+      skills_changed: ${{ steps.sync_skills.outputs.changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -18,6 +20,22 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Sync skills snapshot to main
+        id: sync_skills
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/sync-skills.ts
+          if [ -n "$(git status --porcelain content/skills/synced.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/skills/synced.json
+            git commit -m "chore(skills): sync minorcell/skills snapshot"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Generate GitHub profile JSON
         env:
           GH_TOKEN: ${{ secrets.SNAKE_GITHUB_TOKEN }}
@@ -48,3 +66,9 @@ jobs:
           BAIDU_PUSH_MODE: rotate
           BAIDU_DAILY_LIMIT: '10'
         run: node scripts/submit-baidu.ts
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.skills_changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

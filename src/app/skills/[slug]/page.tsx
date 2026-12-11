@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { CopyCommand } from '@/components/common/CopyCommand'
 import { CopyPageButton } from '@/components/common/CopyPageButton'
 import { SiteLink } from '@/components/common/SiteLink'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { SkillInstallBox } from '@/components/skills/SkillInstallBox'
 import { Icon } from '@/components/ui/icon'
 import { getArticleBySlug } from '@/lib/content-parser'
 import { renderMarkdown } from '@/lib/content-renderer/markdown'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, toAbsoluteUrl } from '@/lib/seo'
 import { getAllSkills, getSkillBySlug } from '@/lib/skills'
 import {
   createBreadcrumbJsonLd,
@@ -50,6 +50,18 @@ export default async function SkillDetailPage({ params }: Props) {
   if (!skill) notFound()
 
   const { node: renderedSkill } = await renderMarkdown(skill.body, skill.title)
+  const skillsManifestUrl = toAbsoluteUrl('/skills.md')
+  const agentPrompt = `阅读 ${skillsManifestUrl}，按说明帮我安装 ${skill.name} 这个 Skill。`
+  const cliCommands = [
+    {
+      label: '全局安装（推荐，写入用户级 skills 目录）',
+      command: skill.globalInstallCommand,
+    },
+    {
+      label: '项目级安装（仅当前仓库）',
+      command: skill.installCommand,
+    },
+  ]
 
   const relatedArticles = skill.relatedArticles
     .map((articleSlug) => getArticleBySlug(articleSlug))
@@ -116,11 +128,10 @@ export default async function SkillDetailPage({ params }: Props) {
             className="mt-5 sm:absolute sm:right-0 sm:top-20 sm:mt-0"
           />
 
-          <div className="mt-7 space-y-3">
-            <CopyCommand command={skill.installCommand} label="项目级安装" />
-            <CopyCommand
-              command={skill.globalInstallCommand}
-              label="全局安装（写入 ~/.agents/skills/）"
+          <div className="mt-7 rounded-lg bg-card p-4 sm:p-5">
+            <SkillInstallBox
+              agentPrompt={agentPrompt}
+              cliCommands={cliCommands}
             />
           </div>
 

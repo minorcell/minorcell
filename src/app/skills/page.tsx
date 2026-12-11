@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import { CopyCommand } from '@/components/common/CopyCommand'
 import { SectionHero } from '@/components/common/SectionHero'
 import { SiteLink } from '@/components/common/SiteLink'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { SkillInstallBox } from '@/components/skills/SkillInstallBox'
 import { Icon } from '@/components/ui/icon'
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, toAbsoluteUrl } from '@/lib/seo'
 import { getAllSkills, skillsCollectionMeta } from '@/lib/skills'
 import {
   createBreadcrumbJsonLd,
@@ -32,6 +32,18 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function SkillsPage() {
   const skills = getAllSkills()
+  const skillsManifestUrl = toAbsoluteUrl('/skills.md')
+  const agentPrompt = `阅读 ${skillsManifestUrl}，按说明帮我安装所需的 Skill。`
+  const cliCommands = [
+    {
+      label: '全局安装全部（推荐）',
+      command: `${skillsCollectionMeta.installAllCommand} --global`,
+    },
+    {
+      label: '项目级安装全部',
+      command: skillsCollectionMeta.installAllCommand,
+    },
+  ]
 
   const breadcrumbJsonLd = createBreadcrumbJsonLd([
     { name: '首页', path: '/' },
@@ -59,12 +71,12 @@ export default function SkillsPage() {
       />
 
       <section
-        aria-label="安装命令"
+        aria-label="安装方式"
         className="mt-10 rounded-lg bg-card p-5 sm:p-6"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="type-headline m-0">一键安装全部 Skills</h2>
+            <h2 className="type-headline m-0">安装 Skills</h2>
             <p className="type-meta mb-0 mt-1 text-muted-foreground">
               源仓库维护在{' '}
               <a
@@ -75,8 +87,7 @@ export default function SkillsPage() {
               >
                 github.com/{skillsCollectionMeta.repo}
               </a>
-              ，每个 Skill 均支持单独安装并附带纯 <code>.md</code>{' '}
-              机器可读端点。
+              ，可直接发给 Agent 自动安装，或通过 CLI 手动安装。
             </p>
           </div>
           <a
@@ -90,9 +101,10 @@ export default function SkillsPage() {
           </a>
         </div>
 
-        <CopyCommand
-          command={skillsCollectionMeta.installAllCommand}
-          className="mt-4"
+        <SkillInstallBox
+          agentPrompt={agentPrompt}
+          cliCommands={cliCommands}
+          className="mt-5"
         />
       </section>
 

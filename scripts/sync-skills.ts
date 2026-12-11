@@ -2,13 +2,80 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
-import matter from 'gray-matter'
 
 const root = process.cwd()
 const outputPath = path.join(root, 'content', 'skills', 'synced.json')
 const repoOwner = 'minorcell'
 const repoName = 'skills'
 const repoBranch = 'main'
+
+function unquoteYamlScalar(value: string): string {
+  const trimmed = value.trim()
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    const inner = trimmed.slice(1, -1)
+    if (trimmed.startsWith('"')) {
+      return inner
+        .replace(/\\n/g, '\n')
+        .replace(/\\"/g, '"')
+        .replace(/\\\\/g, '\\')
+    }
+    return inner.replace(/''/g, "'")
+  }
+  return trimmed
+}
+
+function parseFrontmatter(raw: string): {
+  data: Record<string, string>
+  content: string
+} {
+  const normalized = raw.replace(/\r\n/g, '\n')
+  if (!normalized.startsWith('---\n')) {
+    return { data: {}, content: normalized }
+  }
+
+  const endIndex = normalized.indexOf('\n---\n', 4)
+  if (endIndex === -1) {
+    return { data: {}, content: normalized }
+  }
+
+  const header = normalized.slice(4, endIndex)
+  const content = normalized.slice(endIndex + 5)
+  const data: Record<string, string> = {}
+  const lines = header.split('\n')
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i]
+    const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/)
+    if (!match) continue
+
+    const [, key, rest] = match
+    const trimmedRest = rest.trim()
+    if (
+      trimmedRest === '|' ||
+      trimmedRest === '>' ||
+      trimmedRest === '|-' ||
+      trimmedRest === '>-'
+    ) {
+      const folded = trimmedRest.startsWith('>')
+      const blockLines: string[] = []
+      while (
+        i + 1 < lines.length &&
+        (/^\s+/.test(lines[i + 1]) || lines[i + 1] === '')
+      ) {
+        i += 1
+        blockLines.push(lines[i].replace(/^\s+/, ''))
+      }
+      data[key] = (folded ? blockLines.join(' ') : blockLines.join('\n')).trim()
+    } else {
+      data[key] = unquoteYamlScalar(trimmedRest)
+    }
+  }
+
+  return { data, content }
+}
 
 export interface SyncedSkill {
   slug: string
@@ -62,7 +129,7 @@ function syncFromLocal(skillsDir: string): SyncedSkill[] {
     if (!fs.existsSync(skillMdPath)) continue
 
     const raw = fs.readFileSync(skillMdPath, 'utf8')
-    const { data, content } = matter(raw)
+    const { data, content } = parseFrontmatter(raw)
     const files = listRelativeFiles(skillDir)
 
     skills.push({
@@ -103,43 +170,58 @@ async function fetchJson<T>(url: string, token?: string): Promise<T> {
 
 async function syncFromGitHub(): Promise<SyncedSkill[]> {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN
-  const dirs = await fetchJson<Array<{ name: string; type: string }>>(
-    `https://api.github.com/repos/${repoOwner}/${repoName}/contents/skills?ref=${repoBranch}`,
+  const treeResponse = await fetchJson<{
+    tree: Array<{ path: string; type: string }>
+  }>(
+    `https://api.github.com/repos/${repoOwner}/${repoName}/git/trees/${repoBranch}?recursive=1`,
     token,
   )
 
-  const skillDirs = dirs
-    .filter((item) => item.type === 'dir' && !item.name.startsWith('.'))
-    .sort((a, b) => a.name.localeCompare(b.name))
+  const filesBySkill = new Map<string, string[]>()
+  for (const item of treeResponse.tree ?? []) {
+    if (item.type !== 'blob') continue
+    if (!item.path.startsWith('skills/')) continue
+    const rel = item.path.slice('skills/'.length)
+    const slashIndex = rel.indexOf('/')
+    if (slashIndex === -1) continue
+    const slug = rel.slice(0, slashIndex)
+    const fileRel = rel.slice(slashIndex + 1)
+    if (!slug || slug.startsWith('.') || fileRel.startsWith('.')) continue
+    const list = filesBySkill.get(slug) ?? []
+    list.push(fileRel)
+    filesBySkill.set(slug, list)
+  }
+
+  const slugs = Array.from(filesBySkill.keys()).sort((a, b) =>
+    a.localeCompare(b),
+  )
 
   const skills: SyncedSkill[] = []
 
-  for (const dir of skillDirs) {
-    const treeItems = await fetchJson<Array<{ name: string; type: string }>>(
-      `https://api.github.com/repos/${repoOwner}/${repoName}/contents/skills/${dir.name}?ref=${repoBranch}`,
-      token,
-    )
-    const rawUrl = `https://raw.githubusercontent.com/${repoOwner}/${repoName}/${repoBranch}/skills/${dir.name}/SKILL.md`
+  for (const slug of slugs) {
+    const files = (filesBySkill.get(slug) ?? []).sort()
+    if (!files.includes('SKILL.md')) continue
+
+    const rawUrl = `https://raw.githubusercontent.com/${repoOwner}/${repoName}/${repoBranch}/skills/${slug}/SKILL.md`
     const res = await fetch(rawUrl, { signal: AbortSignal.timeout(30_000) })
     if (!res.ok) continue
 
     const raw = await res.text()
-    const { data, content } = matter(raw)
-    const topNames = treeItems.map((item) => item.name)
+    const { data, content } = parseFrontmatter(raw)
 
     skills.push({
-      slug: dir.name,
-      name: String(data.name ?? dir.name).trim(),
+      slug,
+      name: String(data.name ?? slug).trim(),
       description: String(data.description ?? '').trim(),
       license: String(data.license ?? 'MIT').trim(),
       repoUrl: `https://github.com/${repoOwner}/${repoName}`,
-      sourceUrl: `https://github.com/${repoOwner}/${repoName}/tree/${repoBranch}/skills/${dir.name}`,
-      installCommand: `npx skills add ${repoOwner}/${repoName} --skill ${dir.name}`,
-      globalInstallCommand: `npx skills add ${repoOwner}/${repoName} --skill ${dir.name} --global`,
-      hasScripts: topNames.includes('scripts'),
-      hasReferences: topNames.includes('references'),
-      hasTests: topNames.includes('tests'),
-      files: topNames.sort(),
+      sourceUrl: `https://github.com/${repoOwner}/${repoName}/tree/${repoBranch}/skills/${slug}`,
+      installCommand: `npx skills add ${repoOwner}/${repoName} --skill ${slug}`,
+      globalInstallCommand: `npx skills add ${repoOwner}/${repoName} --skill ${slug} --global`,
+      hasScripts: files.some((file) => file.startsWith('scripts/')),
+      hasReferences: files.some((file) => file.startsWith('references/')),
+      hasTests: files.some((file) => file.startsWith('tests/')),
+      files,
       body: content.trim(),
     })
   }
@@ -163,12 +245,38 @@ async function main() {
     throw new Error('No skills discovered during sync')
   }
 
-  const snapshot: SyncedSkillsSnapshot = {
+  const nextPayload = {
     repo: `${repoOwner}/${repoName}`,
     repoUrl: `https://github.com/${repoOwner}/${repoName}`,
     installAllCommand: `npx skills add ${repoOwner}/${repoName}`,
-    syncedAt: new Date().toISOString(),
     skills,
+  }
+
+  if (fs.existsSync(outputPath)) {
+    try {
+      const existing = JSON.parse(
+        fs.readFileSync(outputPath, 'utf8'),
+      ) as Partial<SyncedSkillsSnapshot>
+      const existingPayload = {
+        repo: existing.repo,
+        repoUrl: existing.repoUrl,
+        installAllCommand: existing.installAllCommand,
+        skills: existing.skills,
+      }
+      if (JSON.stringify(existingPayload) === JSON.stringify(nextPayload)) {
+        console.log(
+          `Skills snapshot up to date (${skills.length} skills, source: ${localDir ? `local (${localDir})` : 'GitHub'})`,
+        )
+        return
+      }
+    } catch {
+      // Overwrite invalid existing snapshot.
+    }
+  }
+
+  const snapshot: SyncedSkillsSnapshot = {
+    ...nextPayload,
+    syncedAt: new Date().toISOString(),
   }
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true })

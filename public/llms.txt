@@ -9,6 +9,7 @@
 - [全站完整 Markdown 汇总 (llms-full.txt)](https://minorcell.dev/llms-full.txt): 包含全部文章、教程、项目与 Skills 的完整正文
 - [开源项目索引](https://minorcell.dev/projects): minorcell 代表开源作品与工程上下文
 - [Agent Skills 合集](https://minorcell.dev/skills): 兼容 npx skills add minorcell/skills 的个人技能
+- [Agent Skills 安装指引 (skills.md)](https://minorcell.dev/skills.md): 供 AI Agent 读取并执行安装的 Skills 清单与步骤
 - [RSS Feed](https://minorcell.dev/feed.xml): 通过 RSS 订阅最新文章
 - [站点地图](https://minorcell.dev/sitemap.xml): 全部可索引页面
 
@@ -44,7 +45,8 @@
 
 ## Agent Skills
 
-安装全部 Skills：`npx skills add minorcell/skills`
+让 Agent 自动安装：发送 `阅读 https://minorcell.dev/skills.md，按说明帮我安装所需的 Skill。`
+手动 CLI 安装：`npx skills add minorcell/skills`
 
 - [github-daily-report (GitHub 组织日报整理)](https://minorcell.dev/skills/github-daily-report.md) ([网页版](https://minorcell.dev/skills/github-daily-report)): 基于本地已登录的 gh CLI 拉取指定时间窗口内的 GitHub 组织仓库活动，核实 PR/Issue 实时状态并生成适合直接发群的纯文本日报。 · 2026-12-09
 - [tencent-meeting-transcript (腾讯会议逐字稿导出)](https://minorcell.dev/skills/tencent-meeting-transcript.md) ([网页版](https://minorcell.dev/skills/tencent-meeting-transcript)): 从腾讯会议录制分享链接导出完整逐字稿，优先通过本地缓存 Cookie 直调转写 API 分页拉取并校验完整性，必要时回退浏览器会话。 · 2026-12-09
