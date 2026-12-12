@@ -37,13 +37,11 @@ mshare deploy ./dist --slug demo
 
 ![mshare 架构与工作流](https://raw.githubusercontent.com/minorcell/mshare/main/assets/banner.gif)
 
-这篇文章不打算照搬 README 逐条列功能，只聊做它时最关键的三个取舍——以及最后那个我觉得最省事的设计：**怎么让别人复制一句话，就把一个自部署开源项目跑起来。**
-
 ---
 
-## 一、把“受控”和“过期”做成默认项，而不是可选项
+## 一、默认受控，默认过期
 
-大多数静态托管出泄密事故，不是因为工具不支持鉴权，而是因为**默认状态是公开且永久有效的**。人赶进度的时候，永远会忘记加 `--private`，也永远会忘记一周后回来手动删掉。
+静态托管之所以容易出泄密事故，很大程度上因为**默认就是公开且永久有效的**。人赶进度的时候，永远会忘记加 `--private`，也永远会忘记一周后回来手动删掉。
 
 `mshare` 把默认行为彻底反过来：
 
@@ -74,7 +72,7 @@ mshare deploy ./dist --slug demo
 
 这些步骤本身并不难，全是确定性的终端操作——人手工敲容易抄错 ID 或随手填个弱口令，但**对现在的 Coding Agent 来说，这恰恰是最拿手的事**。
 
-所以我没有只写一份给人看的手动部署文档，而是把**从零自部署**和**日常受控发布**整合成了一份标准的 Agent Skill（[mshare](/skills/mshare)），统一放在我的技能引导入口 [`minorcell.dev/skills.md`](https://minorcell.dev/skills.md) 下。
+我把**从零自部署**和**日常受控发布**整合成了一份标准的 Agent Skill（[mshare](/skills/mshare)），统一放在我的技能引导入口 [`minorcell.dev/skills.md`](https://minorcell.dev/skills.md) 下。
 
 只要你本地登录过 `wrangler login`（且 Cloudflare 账号已开通 R2），直接把下面这句话复制给 **Claude Code、Cursor、Codex 或 Antigravity**：
 
