@@ -8,6 +8,7 @@ featured: true
 order: 3
 language: TypeScript
 repo: https://github.com/minorcell/mshare
+homepage: https://share.minorcell.dev/mshare/
 install: npm install -g @minorcell/mshare
 keywords:
   - mshare
