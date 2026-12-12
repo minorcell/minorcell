@@ -447,8 +447,29 @@
   padding-left: 1.4rem;
 }
 
+.article-markdown :where(ul) {
+  list-style-type: disc;
+}
+
+.article-markdown :where(ul ul) {
+  list-style-type: circle;
+}
+
+.article-markdown :where(ol) {
+  list-style-type: decimal;
+}
+
+.article-markdown :where(ul.contains-task-list) {
+  list-style-type: none;
+  padding-left: 0;
+}
+
 .article-markdown :where(li) {
   margin-bottom: 0.35rem;
+}
+
+.article-markdown :where(li)::marker {
+  color: var(--muted-foreground);
 }
 
 .article-markdown :where(li > p) {
