@@ -74,6 +74,7 @@ jobs:
           SITE_URL: https://minorcell.dev
         run: node scripts/submit-indexnow.ts
       - name: Notify Baidu
+        continue-on-error: true
         env:
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}
           GITHUB_SHA: ${{ github.sha }}

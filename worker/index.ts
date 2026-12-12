@@ -108,6 +108,15 @@ export default {
 
     const headers = new Headers(assetResponse.headers)
     appendVaryAccept(headers)
+    if (
+      assetResponse.status === 200 &&
+      (headers.get('Content-Type') ?? '').includes('text/html')
+    ) {
+      headers.set(
+        'Cache-Control',
+        'public, max-age=300, stale-while-revalidate=3600',
+      )
+    }
     if (url.pathname === '/' && !headers.has('Link')) {
       headers.set('Link', HOME_LINK_HEADER)
     }

@@ -4,6 +4,7 @@ import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { DocumentWheelScroll } from '@/components/layout/DocumentWheelScroll'
 import { ExternalLinkGuard } from '@/components/layout/ExternalLinkGuard'
+import { WebMcpTools } from '@/components/layout/WebMcpTools'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { siteContent } from '@/lib/site-content'
 import {
@@ -124,6 +125,7 @@ export default function RootLayout({
         </a>
         <DocumentWheelScroll />
         <ExternalLinkGuard />
+        <WebMcpTools />
         <div className="relative z-10 flex min-h-screen flex-col">
           <Navbar />
           <main id="main" tabIndex={-1} className="relative flex-1">
