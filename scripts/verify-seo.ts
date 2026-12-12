@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -63,12 +64,66 @@ if (fs.existsSync(robotsPath)) {
     'OAI-SearchBot',
     'PerplexityBot',
     'Claude-SearchBot',
+    'Content-Signal:',
     `Sitemap: ${siteUrl}/sitemap.xml`,
   ]) {
     assert(
       robots.includes(token),
       `robots.txt missing expected entry: ${token}`,
     )
+  }
+}
+
+// 2.5 .well-known/agent-skills/index.json must exist with valid schema & SHA-256 digests
+const skillsIndexPath = path.join(
+  outDir,
+  '.well-known',
+  'agent-skills',
+  'index.json',
+)
+assert(
+  fs.existsSync(skillsIndexPath),
+  'Missing Agent Skills discovery index: out/.well-known/agent-skills/index.json',
+)
+if (fs.existsSync(skillsIndexPath)) {
+  const indexData = JSON.parse(fs.readFileSync(skillsIndexPath, 'utf8')) as {
+    $schema?: string
+    skills?: Array<{
+      name: string
+      type: string
+      url: string
+      digest: string
+    }>
+  }
+  assert(
+    indexData.$schema ===
+      'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+    'Invalid $schema in .well-known/agent-skills/index.json',
+  )
+  assert(
+    Array.isArray(indexData.skills) && indexData.skills.length > 0,
+    '.well-known/agent-skills/index.json contains 0 skills',
+  )
+  for (const skill of indexData.skills ?? []) {
+    const skillPath = path.join(
+      outDir,
+      '.well-known',
+      'agent-skills',
+      skill.name,
+      'SKILL.md',
+    )
+    assert(
+      fs.existsSync(skillPath),
+      `Missing skill file referenced by index.json: out/.well-known/agent-skills/${skill.name}/SKILL.md`,
+    )
+    if (fs.existsSync(skillPath)) {
+      const content = fs.readFileSync(skillPath, 'utf8')
+      const expectedDigest = `sha256:${crypto.createHash('sha256').update(content, 'utf8').digest('hex')}`
+      assert(
+        skill.digest === expectedDigest,
+        `Digest mismatch for skill ${skill.name}: got ${skill.digest}, expected ${expectedDigest}`,
+      )
+    }
   }
 }
 

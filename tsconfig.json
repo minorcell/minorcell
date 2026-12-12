@@ -31,5 +31,9 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "content/tutorials/**/steps", "content/tutorials/**/project"]
+  "exclude": [
+    "node_modules",
+    "content/tutorials/**/steps",
+    "content/tutorials/**/project"
+  ]
 }

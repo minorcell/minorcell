@@ -6,16 +6,7 @@ updated: 2026-12-08
 description: '分享我当前在 macOS 上用得最顺手的一套终端配置清单与复刻教程：Rex 原生终端、原生 Zsh、Starship 官方 Nerd Font 预设与 Fira Code Nerd Font Mono。'
 tags: [终端配置, 开发工具, macOS, Starship, Zsh]
 keywords:
-  [
-    Rex终端,
-    Starship,
-    Nerd Font,
-    Fira Code,
-    Zsh,
-    macOS终端,
-    开发效率,
-    终端美化,
-  ]
+  [Rex终端, Starship, Nerd Font, Fira Code, Zsh, macOS终端, 开发效率, 终端美化]
 order: 72
 ---
 

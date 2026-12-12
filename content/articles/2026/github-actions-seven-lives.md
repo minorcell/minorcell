@@ -5,7 +5,24 @@ date: 2026-08-17
 updated: 2026-08-17
 description: '多数人只拿 GitHub Actions 跑测试，但它本质是一台带权限、可定时的远程主机。盘点开源项目把它玩出的七种活法：签到与贪吃蛇、发布多米诺、issue 治理、AI 维护者、监控台与活数据，直到用机器人管理机器人。'
 tags: [GitHub Action, CI/CD, 开源协作, 自动化]
-keywords: [GitHub Action, GitHub Actions, workflow, CI, CD, 自动化, issue 自动化, 定时任务, AI agent, robobun, codex, upptime, 贪吃蛇, Dependabot, zizmor]
+keywords:
+  [
+    GitHub Action,
+    GitHub Actions,
+    workflow,
+    CI,
+    CD,
+    自动化,
+    issue 自动化,
+    定时任务,
+    AI agent,
+    robobun,
+    codex,
+    upptime,
+    贪吃蛇,
+    Dependabot,
+    zizmor,
+  ]
 order: 65
 ---
 
@@ -48,7 +65,7 @@ jobs:
 ```yaml
 on:
   schedule:
-    - cron: '0 1 * * *'   # 每天凌晨 1 点（UTC），GitHub 免费帮你跑
+    - cron: '0 1 * * *' # 每天凌晨 1 点（UTC），GitHub 免费帮你跑
 ```
 
 （示意代码，以官方文档为准。）
@@ -73,7 +90,7 @@ on:
 
 ```yaml
 permissions:
-  id-token: write   # 用 GitHub 与 npm 之间的联邦身份，换掉 token
+  id-token: write # 用 GitHub 与 npm 之间的联邦身份，换掉 token
 steps:
   - run: npm publish --provenance
 ```

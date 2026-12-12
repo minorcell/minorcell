@@ -1,9 +1,9 @@
 ---
 type: article
-title: "谁在为 AI 开车：Agent 浏览器生态调研（2026）"
+title: '谁在为 AI 开车：Agent 浏览器生态调研（2026）'
 date: 2026-08-14
 updated: 2026-08-14
-description: "调研 2025-2026 年 Agent 专用浏览器生态：Chrome DevTools MCP 与 Playwright MCP 的定位差异、DOM 与视觉两条技术路线、Kitesurf 与 Lightpanda 等轻量浏览器，以及 CDP 到 WebMCP 的协议演进。"
+description: '调研 2025-2026 年 Agent 专用浏览器生态：Chrome DevTools MCP 与 Playwright MCP 的定位差异、DOM 与视觉两条技术路线、Kitesurf 与 Lightpanda 等轻量浏览器，以及 CDP 到 WebMCP 的协议演进。'
 tags: [Agent 浏览器, MCP, CDP, 调研报告, 浏览器自动化]
 keywords:
   [

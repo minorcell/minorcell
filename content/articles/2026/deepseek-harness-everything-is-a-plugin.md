@@ -5,7 +5,17 @@ date: 2026-08-13
 updated: 2026-08-13
 description: '从 “Everything is a Plugin” 出发，速览 DeepSeek Harness 的插件化架构：Cordis 的服务、依赖注入、事件分发与可逆副作用，并亲手写一个企业微信通知插件，感受这套架构的扩展体验。'
 tags: [DeepSeek, Harness, Cordis, 插件架构, Agent]
-keywords: [DeepSeek Harness, 一切皆插件, Cordis, 插件架构, Agent Harness, DeepSeek V4 Pro, 企业微信机器人, Webhook]
+keywords:
+  [
+    DeepSeek Harness,
+    一切皆插件,
+    Cordis,
+    插件架构,
+    Agent Harness,
+    DeepSeek V4 Pro,
+    企业微信机器人,
+    Webhook,
+  ]
 order: 60
 ---
 
@@ -52,12 +62,12 @@ VS Code 的内核是写死的编辑器；Harness 没有内核。它底层基于�
 
 **3. 事件是类型化的，而且能“插手”。**Cordis 的事件有四种分发模式：
 
-| 模式 | 是否等待 | 分发顺序 | 能否返回结果 |
-|---|---|---|---|
-| `emit` | 否 | 注册顺序 | 否 |
-| `waterfall` | 否 | 注册顺序 | 是 |
-| `parallel` | 是 | 并行 | 否 |
-| `serial` | 是 | 注册顺序 | 是 |
+| 模式        | 是否等待 | 分发顺序 | 能否返回结果 |
+| ----------- | -------- | -------- | ------------ |
+| `emit`      | 否       | 注册顺序 | 否           |
+| `waterfall` | 否       | 注册顺序 | 是           |
+| `parallel`  | 是       | 并行     | 否           |
+| `serial`    | 是       | 注册顺序 | 是           |
 
 重点是 `waterfall`：监听器收到的参数里带一个 `next()`，把它交给下游处理，下游的返回值还会回到你手里——所以监听器可以**修改、包装、甚至短路**（不调 `next` 直接返回，后面的人就收不到了）。这和 VS Code 那种纯广播的事件（`onDidXxx`）完全不同：广播只能听，waterfall 能改。
 
@@ -69,7 +79,7 @@ VS Code 的内核是写死的编辑器；Harness 没有内核。它底层基于�
 import type { Context } from '@deepseek-ai/cordis'
 
 export const name = 'date-context'
-export const inject = []   // 不依赖任何服务
+export const inject = [] // 不依赖任何服务
 
 export function apply(ctx: Context) {
   ctx.effect(() => {
@@ -117,7 +127,9 @@ export const inject = ['llm']
 export function apply(ctx, llm) {
   ctx.effect(() => {
     return ctx.on('task/complete', async (result) => {
-      const summary = await llm.chat(`用一句话总结这个任务结果：${result.output}`)
+      const summary = await llm.chat(
+        `用一句话总结这个任务结果：${result.output}`,
+      )
       const res = await fetch(process.env.WECOM_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

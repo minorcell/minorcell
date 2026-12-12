@@ -22,6 +22,7 @@ order: 74
 ![新域名上线 12 小时扫描链路与 Cloudflare Free 边缘防御示意图](https://assets.minorcell.dev/new-domain-12h-scanner-defense-cover.webp)
 
 > **TL;DR / 速查**：新域名上线几小时内被全网扫描，是因为公信 CA 签发 SSL 证书时会实时广播到公开的 **Certificate Transparency（CT）日志**。用 **Cloudflare Free 免费套餐**即可零成本拦截 99% 扫描噪音：
+>
 > 1. **敏感路径 WAF 规则（Block 403）**：拦截 `/.env`、`/.git`、`/.vscode`、`/wp-*`、`/actuator/`、`.php`、`.sql`、`.bak` 等探测（用 `lower()` + `contains` / `ends_with`，避开 `/.well-known/`）。
 > 2. **图床 / R2 静态资源兜底**：叠加扩展名白名单（仅放行 `.webp/.png/.jpg/.svg/.woff2` 等）+ Rate Limiting（单 IP 10 秒 120 次上限），避免 404 穿透回源。
 > 3. **对齐安全基线**：旧重定向域名同样开启 `Always Use HTTPS` 并将最低 TLS 升级到 `1.2`。
@@ -50,12 +51,12 @@ order: 74
 
 因为 `minorcell.top` 的 DNS 全是 `192.0.2.1` 占位地址，靠 Cloudflare Dynamic Redirect 在边缘直接做 301 跳转，所以这 857 次请求**全部返回 `301`，没有一次触达任何后端**。拆开来看，主要是四拨人：
 
-| 来源类型 | 代表 IP / User-Agent | 请求数 | 探测目标与特征 |
-| :--- | :--- | :--- | :--- |
-| 荷兰批量扫描集群 | `93.123.109.53`（伪装 `Chrome/124.0`） | 315（占 37%） | 早 7:00（UTC 23:00）集中猛扫 `spider.minorcell.top`，爆破 `/.env.preview`、`/.github/workflows/deploy.yml`、`/deploy.sh`、`/config/credentials.yml.enc`、`/.pypirc` |
-| LeakIX 漏洞测绘 | 德国 `207.154.212.47`、新加坡 `128.199.182.152` / `.55`（`l9scan`） | 92 | 扫描 `minorcell.top`（甚至带上 `:8443` 端口），探测 `/.vscode/sftp.json`、`/.env`、`/.git/config`、`/actuator/env`、`/trace.axd`、`/info.php`、`/v2/_catalog` |
-| 其他资产测绘爬虫 | `DomainAuthorityEngine/1.0`、`RecordedFuture`、`Go-http-client/2.0`、`Stellaris/1.0` | ~80+ | 常规端口（`:443`）与互联网资产指纹收集 |
-| 正常搜索与 AI 爬虫 | `Googlebot`、`Bingbot`、`ClaudeBot` 等 | 其余 | 正常抓取 `/robots.txt`、`/feed.xml`、`/sitemap.xml` 及旧文章链接 |
+| 来源类型           | 代表 IP / User-Agent                                                                 | 请求数        | 探测目标与特征                                                                                                                                                      |
+| :----------------- | :----------------------------------------------------------------------------------- | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 荷兰批量扫描集群   | `93.123.109.53`（伪装 `Chrome/124.0`）                                               | 315（占 37%） | 早 7:00（UTC 23:00）集中猛扫 `spider.minorcell.top`，爆破 `/.env.preview`、`/.github/workflows/deploy.yml`、`/deploy.sh`、`/config/credentials.yml.enc`、`/.pypirc` |
+| LeakIX 漏洞测绘    | 德国 `207.154.212.47`、新加坡 `128.199.182.152` / `.55`（`l9scan`）                  | 92            | 扫描 `minorcell.top`（甚至带上 `:8443` 端口），探测 `/.vscode/sftp.json`、`/.env`、`/.git/config`、`/actuator/env`、`/trace.axd`、`/info.php`、`/v2/_catalog`       |
+| 其他资产测绘爬虫   | `DomainAuthorityEngine/1.0`、`RecordedFuture`、`Go-http-client/2.0`、`Stellaris/1.0` | ~80+          | 常规端口（`:443`）与互联网资产指纹收集                                                                                                                              |
+| 正常搜索与 AI 爬虫 | `Googlebot`、`Bingbot`、`ClaudeBot` 等                                               | 其余          | 正常抓取 `/robots.txt`、`/feed.xml`、`/sitemap.xml` 及旧文章链接                                                                                                    |
 
 ### 2. 顺藤摸瓜：`minorcell.dev` 正在挨同一批网段的打
 

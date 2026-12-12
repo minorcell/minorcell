@@ -63,45 +63,44 @@ AI 的直觉是“安全第一”，因此会习惯性地编写大量虽然符�
 ```typescript
 // formatUserId.ts
 interface UserInfo {
-  id?: string | number;
-  prefix?: string;
+  id?: string | number
+  prefix?: string
 }
 
 export function formatUserId(user: UserInfo | null | undefined): string {
   // 防御性判断 1: 输入为空
   if (!user) {
-    return 'GUEST_000';
+    return 'GUEST_000'
   }
 
   // 防御性判断 2: id 不存在或为空
   if (user.id === null || user.id === undefined || user.id === '') {
-    return 'UNKNOWN_000';
+    return 'UNKNOWN_000'
   }
 
   // 防御性判断 3: 处理 number 类型的 id
-  let finalId: string;
+  let finalId: string
   if (typeof user.id === 'number') {
-    finalId = user.id.toFixed(0); // 确保没有小数
+    finalId = user.id.toFixed(0) // 确保没有小数
   } else {
     // 防御性判断 4: 兜底 string 类型
-    finalId = String(user.id);
+    finalId = String(user.id)
   }
 
   // 处理前缀逻辑
-  const prefix = user.prefix ? user.prefix.trim() : 'USER';
-  return `${prefix}_${finalId}`;
+  const prefix = user.prefix ? user.prefix.trim() : 'USER'
+  return `${prefix}_${finalId}`
 }
-
 ```
 
 为了让这段代码达到 **100% Branch Coverage**，AI（或人类）必须编写 6~7 个测试用例来覆盖：
 
-* Input 为 null
-* Input 为 {}
-* id 为 ''
-* id 为 number
-* id 为 string
-* prefix 存在、为空、全空格。
+- Input 为 null
+- Input 为 {}
+- id 为 ''
+- id 为 number
+- id 为 string
+- prefix 存在、为空、全空格。
 
 #### 100% 覆盖率倒逼下，AI 生成的“精简版”代码：
 
@@ -111,20 +110,19 @@ export function formatUserId(user: UserInfo | null | undefined): string {
 // formatUserId.ts (精简版)
 interface UserInfo {
   // 合理的上游类型约束，避免下游做各种空判断
-  id: string | number;
-  prefix?: string;
+  id: string | number
+  prefix?: string
 }
 
 export function formatUserId(user: UserInfo): string {
   // 利用 Nullish Coalescing and Optional Chaining 简化分支
-  const prefix = user.prefix?.trim() || 'USER';
-  
+  const prefix = user.prefix?.trim() || 'USER'
+
   // 利用 String 构造函数简化类型转换判断
-  const finalId = String(user.id);
+  const finalId = String(user.id)
 
-  return `${prefix}_${finalId}`;
+  return `${prefix}_${finalId}`
 }
-
 ```
 
 为了满足 100% 覆盖率的要求，AI 在自我纠偏的过程中，被迫学会了**写出精简、直接、无冗余防御的代码**。这种“倒逼”机制，让生成的代码质量得到了肉眼可见的优雅提升。
@@ -149,6 +147,6 @@ export function formatUserId(user: UserInfo): string {
 
 如果你也在让 AI 承接大面积的代码交付，不妨试试给它装上 100% 测试覆盖率的“评估函数”，看看它能带给你怎样的惊喜。
 
-* 项目源码参考：
-* [Spider - 3D Web 浏览器渲染](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fminorcell%2Fspider)
-* [Open Anywhere - 黑客松作品](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fopen-anywhere%2Fopen-anywhere)
+- 项目源码参考：
+- [Spider - 3D Web 浏览器渲染](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fminorcell%2Fspider)
+- [Open Anywhere - 黑客松作品](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fopen-anywhere%2Fopen-anywhere)

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
@@ -19,6 +20,7 @@ const generatedArticlesDir = path.join(publicDir, 'articles')
 const generatedTutorialsDir = path.join(publicDir, 'tutorials')
 const generatedProjectsDir = path.join(publicDir, 'projects')
 const generatedSkillsDir = path.join(publicDir, 'skills')
+const wellKnownSkillsDir = path.join(publicDir, '.well-known', 'agent-skills')
 
 function walkMarkdownFiles(dir: string): string[] {
   if (!fs.existsSync(dir)) return []
@@ -575,6 +577,51 @@ const llmsFullContent = [
   ...allItems.map((item) => formatMarkdownDocument(item)),
 ].join('\n\n---\n\n')
 
+function writeWellKnownAgentSkills(skillItems: typeof skills) {
+  fs.rmSync(wellKnownSkillsDir, { recursive: true, force: true })
+  fs.mkdirSync(wellKnownSkillsDir, { recursive: true })
+
+  const indexSkills = skillItems.map((skill) => {
+    const skillDir = path.join(wellKnownSkillsDir, skill.slug)
+    fs.mkdirSync(skillDir, { recursive: true })
+
+    const safeDesc = JSON.stringify(oneLine(skill.description, 320))
+    const skillMdContent = [
+      '---',
+      `name: ${skill.slug}`,
+      `description: ${safeDesc}`,
+      'license: MIT',
+      '---',
+      '',
+      skill.body.trim(),
+      '',
+    ].join('\n')
+
+    const skillMdPath = path.join(skillDir, 'SKILL.md')
+    fs.writeFileSync(skillMdPath, skillMdContent, 'utf8')
+
+    const digest = `sha256:${crypto.createHash('sha256').update(skillMdContent, 'utf8').digest('hex')}`
+    return {
+      name: skill.slug,
+      type: 'skill-md',
+      description: oneLine(skill.description, 320),
+      url: `${siteUrl}/.well-known/agent-skills/${skill.slug}/SKILL.md`,
+      digest,
+    }
+  })
+
+  const indexPayload = {
+    $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+    skills: indexSkills,
+  }
+
+  fs.writeFileSync(
+    path.join(wellKnownSkillsDir, 'index.json'),
+    `${JSON.stringify(indexPayload, null, 2)}\n`,
+    'utf8',
+  )
+}
+
 fs.mkdirSync(publicDir, { recursive: true })
 fs.writeFileSync(llmsOutputPath, llmsLines.join('\n'))
 fs.writeFileSync(llmsFullOutputPath, llmsFullContent)
@@ -585,7 +632,8 @@ if (skillsManifest) {
   )
 }
 writeMarkdownMirrors(allItems)
+writeWellKnownAgentSkills(skills)
 
 console.log(
-  `Built llms artifacts: ${projects.length} projects, ${skills.length} skills, ${articles.length} articles, ${tutorials.length} tutorials -> public/llms.txt, public/llms-full.txt, public/skills.md, and ${allItems.length} .md endpoints`,
+  `Built llms artifacts: ${projects.length} projects, ${skills.length} skills, ${articles.length} articles, ${tutorials.length} tutorials -> public/llms.txt, public/llms-full.txt, public/skills.md, .well-known/agent-skills/index.json, and ${allItems.length} .md endpoints`,
 )

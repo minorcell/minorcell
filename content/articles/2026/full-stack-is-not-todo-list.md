@@ -1,9 +1,9 @@
 ---
 type: article
-title: "从 TodoList 到 Microsoft To Do：全栈工程师到底要管什么？"
+title: '从 TodoList 到 Microsoft To Do：全栈工程师到底要管什么？'
 date: 2026-07-26
 updated: 2026-07-26
-description: "会写前端页面、后端接口，再接一张数据库表，只能说明你做过一次全栈实践。本文以 TodoList 和 Microsoft To Do 为例，看看一个真正上线的产品还要处理哪些问题。"
+description: '会写前端页面、后端接口，再接一张数据库表，只能说明你做过一次全栈实践。本文以 TodoList 和 Microsoft To Do 为例，看看一个真正上线的产品还要处理哪些问题。'
 keywords: [全栈工程师, Microsoft To Do, TodoList, 云同步, 系统设计, 软件工程]
 order: 59
 ---

@@ -1,17 +1,27 @@
 {
   "name": "minorcell-blog",
+  "main": "./worker/index.ts",
   "compatibility_date": "2026-04-01",
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/",
+      "/skills",
+      "/articles/*",
+      "/projects/*",
+      "/tutorials/*",
+      "/skills/*",
+    ],
   },
   "routes": [
     {
       "pattern": "minorcell.dev",
-      "custom_domain": true
-    }
-  ]
+      "custom_domain": true,
+    },
+  ],
 }

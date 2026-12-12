@@ -1,9 +1,9 @@
 ---
 type: article
-title: "程序员即将隐退，建造者持续闪耀"
+title: '程序员即将隐退，建造者持续闪耀'
 date: 2026-09-23
 updated: 2026-09-23
-description: "AI 正在接管写代码这一环，却没有接管产品取舍、架构判断和交付责任。本文聊聊程序员如何从 coding 迁移到建造软件，以及 AI 时代真正稀缺的品味、判断与责任。"
+description: 'AI 正在接管写代码这一环，却没有接管产品取舍、架构判断和交付责任。本文聊聊程序员如何从 coding 迁移到建造软件，以及 AI 时代真正稀缺的品味、判断与责任。'
 tags: [AI 编程, 软件工程, AI Agent, 职业发展]
 keywords: [程序员, 建造者, AI Coding, 软件工程, AI Agent, 技术债]
 order: 67

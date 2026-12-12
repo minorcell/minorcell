@@ -13,7 +13,9 @@ const tracer = {
   apply(ctx: Context) {
     ctx.on('agent/step', (step) => {
       if (step.type === 'tool') {
-        console.log(`  [tool] ${step.tool}(${JSON.stringify(step.args)}) => ${step.result}`)
+        console.log(
+          `  [tool] ${step.tool}(${JSON.stringify(step.args)}) => ${step.result}`,
+        )
       }
     })
   },

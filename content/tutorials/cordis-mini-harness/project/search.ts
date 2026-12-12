@@ -3,10 +3,25 @@ import { join, extname } from 'node:path'
 import type { Context } from 'cordis'
 
 const TEXT_EXT = new Set([
-  '.ts', '.tsx', '.js', '.mjs', '.cjs', '.json', '.md', '.txt', '.yml', '.yaml', '.html', '.css',
+  '.ts',
+  '.tsx',
+  '.js',
+  '.mjs',
+  '.cjs',
+  '.json',
+  '.md',
+  '.txt',
+  '.yml',
+  '.yaml',
+  '.html',
+  '.css',
 ])
 
-async function searchFiles(dir: string, keyword: string, depth = 3): Promise<string[]> {
+async function searchFiles(
+  dir: string,
+  keyword: string,
+  depth = 3,
+): Promise<string[]> {
   if (depth < 0) return []
   const results: string[] = []
   const entries = await readdir(dir, { withFileTypes: true })
@@ -29,7 +44,8 @@ export const inject = ['tools']
 export function apply(ctx: Context) {
   ctx.tools.register({
     name: 'file_search',
-    description: '在目录下搜索包含关键词的文本文件（跳过 node_modules 和隐藏目录）',
+    description:
+      '在目录下搜索包含关键词的文本文件（跳过 node_modules 和隐藏目录）',
     parameters: {
       type: 'object',
       properties: {

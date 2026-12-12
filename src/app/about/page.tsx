@@ -9,10 +9,7 @@ import {
   createBreadcrumbJsonLd,
   createProfilePageJsonLd,
 } from '@/lib/structured-data'
-import {
-  GITHUB_SNAPSHOT_URL,
-  parseGitHubSnapshot,
-} from '@/lib/github-profile'
+import { GITHUB_SNAPSHOT_URL, parseGitHubSnapshot } from '@/lib/github-profile'
 import type { GitHubSnapshot } from '@/lib/github-profile'
 import { AboutIdentity } from './identity'
 import GitHubProfile from './github-profile'

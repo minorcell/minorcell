@@ -12,7 +12,12 @@ declare module 'cordis' {
 }
 
 export type AgentStep =
-  | { type: 'tool'; tool: string; args: Record<string, unknown>; result: string }
+  | {
+      type: 'tool'
+      tool: string
+      args: Record<string, unknown>
+      result: string
+    }
   | { type: 'answer'; answer: string }
 
 const BASE_PROMPT = '你是一个可以调用工具的 agent。'
@@ -32,7 +37,11 @@ export class AgentService extends Service {
   }
 
   async buildPrompt(): Promise<string> {
-    return this.ctx.waterfall('prompt/build', BASE_PROMPT, async () => BASE_PROMPT)
+    return this.ctx.waterfall(
+      'prompt/build',
+      BASE_PROMPT,
+      async () => BASE_PROMPT,
+    )
   }
 
   async run(prompt: string, maxTurns = 5): Promise<string> {

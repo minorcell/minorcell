@@ -43,7 +43,7 @@ description: >
     1. `python3 news-shot.py URL out.png --probe`——探测正文容器候选（标准选择器 + 大文本块 + 标题位置），输出坐标供确定裁剪参数；
     2. `python3 news-shot.py URL out.png --clip x,y,w,h`——按正文区域裁剪截图，**去掉导航、广告、推荐位**；
     3. `python3 news-shot.py URL out.png`——整页视口截图。
-    截图后自动检查非白像素比例（>3% 为有内容，防全黑/全白）。默认 `--wait 6`，页面加载慢可加大；`domcontentloaded` + 固定等待（不用 networkidle，持续请求的页面会卡住它）。
+       截图后自动检查非白像素比例（>3% 为有内容，防全黑/全白）。默认 `--wait 6`，页面加载慢可加大；`domcontentloaded` + 固定等待（不用 networkidle，持续请求的页面会卡住它）。
 - **不用 Mermaid**：图表一律手绘 SVG（Mermaid 默认样式与站点不搭）。**SVG 只是设计源文件，文章里引用的是渲染后的 PNG**——把 SVG 原文粘到掘金等平台时矢量文字会因字体缺失渲染错乱，栅格化后任何平台一致。
   - SVG 设计规范：
     - 站点配色：亮色 底 `#f5f5f7` / 字 `#1d1d1f` / 次要字 `#6e6e73` / 盒底 `#e9e9ed` / 描边 `#a8a8b0` / 绿 `#3f6f24` / 绿底 `#e9f1e5` / 深绿字 `#31571d`。

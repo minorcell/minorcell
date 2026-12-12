@@ -5,7 +5,8 @@ description: '从博客配图的演变说起：手画、AI 生图、再到 AI �
 date: 2026-08-14
 updated: 2026-08-15
 tags: [SVG, AI, 图像生成, 博客, 效率]
-keywords: [SVG, 矢量图, AI 生图, 博客配图, 图像生成, Nano Banana, 文生图, GIF, 算法动图]
+keywords:
+  [SVG, 矢量图, AI 生图, 博客配图, 图像生成, Nano Banana, 文生图, GIF, 算法动图]
 order: 62
 ---
 

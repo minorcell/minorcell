@@ -53,6 +53,7 @@ feed.xml
 /public/tutorials/
 /public/projects/
 /public/skills/
+/public/.well-known/
 
 # local exports
 /temp
