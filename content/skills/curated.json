@@ -67,12 +67,9 @@
   },
   "mshare": {
     "title": "mshare 自部署与受控分享",
-    "summary": "开源网关 minorcell/mshare 的一体化技能：既支持引导 Agent 从零自部署到你自己的 Cloudflare 账号（Workers + R2 + KV）并完成 CLI 验收，也支持日常受控发布、续期、轮换口令与下线。",
+    "summary": "开源网关 minorcell/mshare 的一体化技能，覆盖 Cloudflare 从零自部署与日常受控发布、续期、轮换口令及下线。",
     "category": "效率工具",
-    "requirements": [
-      "Cloudflare 账号（自部署需开通 R2 与 Wrangler CLI）",
-      "Node.js 20+ / @minorcell/mshare CLI"
-    ],
+    "requirements": ["Cloudflare", "Node.js 20+"],
     "examples": [
       "使用 mshare，帮我把 minorcell/mshare 自部署到我的 Cloudflare 账号，绑定域名 share.example.com 并完成本地 CLI 验收。",
       "使用 mshare，把当前目录下的架构分析报告 report.html 发布出去，slug 叫 arch-review，7 天后自动过期。"

@@ -116,12 +116,19 @@ export default function SkillsPage() {
               className="flex h-full flex-col justify-between rounded-lg bg-card px-6 py-6 hover:bg-surface-hover sm:px-7 sm:py-7"
             >
               <div>
-                <div className="type-caption flex flex-wrap items-center gap-x-2.5 gap-y-1 text-muted-foreground">
-                  <span className="font-medium text-link-accent">
+                <div className="type-caption flex min-w-0 items-center gap-2.5 text-muted-foreground">
+                  <span className="shrink-0 font-medium text-link-accent">
                     {skill.category}
                   </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{skill.requirements.join(' / ')}</span>
+                  <span className="shrink-0" aria-hidden="true">
+                    ·
+                  </span>
+                  <span
+                    className="min-w-0 truncate"
+                    title={skill.requirements.join(' / ')}
+                  >
+                    {skill.requirements.join(' / ')}
+                  </span>
                 </div>
 
                 <h2 className="type-card-title m-0 mt-3">{skill.title}</h2>
@@ -129,7 +136,7 @@ export default function SkillsPage() {
                   {skill.name}
                 </p>
 
-                <p className="type-meta mb-0 mt-3 line-clamp-3 text-muted-foreground">
+                <p className="type-meta mb-0 mt-3 line-clamp-2 text-muted-foreground">
                   {skill.summary}
                 </p>
               </div>

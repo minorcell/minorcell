@@ -50,7 +50,7 @@
 手动 CLI 安装：`npx skills add minorcell/skills`
 
 - [github-daily-report (GitHub 组织日报整理)](https://minorcell.dev/skills/github-daily-report.md) ([网页版](https://minorcell.dev/skills/github-daily-report)): 基于本地已登录的 gh CLI 拉取指定时间窗口内的 GitHub 组织仓库活动，核实 PR/Issue 实时状态并生成适合直接发群的纯文本日报。 · 2026-12-12
-- [mshare (mshare 自部署与受控分享)](https://minorcell.dev/skills/mshare.md) ([网页版](https://minorcell.dev/skills/mshare)): 开源网关 minorcell/mshare 的一体化技能：既支持引导 Agent 从零自部署到你自己的 Cloudflare 账号（Workers + R2 + KV）并完成 CLI 验收，也支持日常受控发布、续期、轮换口令与下线。 · 2026-12-12
+- [mshare (mshare 自部署与受控分享)](https://minorcell.dev/skills/mshare.md) ([网页版](https://minorcell.dev/skills/mshare)): 开源网关 minorcell/mshare 的一体化技能，覆盖 Cloudflare 从零自部署与日常受控发布、续期、轮换口令及下线。 · 2026-12-12
 - [tencent-meeting-transcript (腾讯会议逐字稿导出)](https://minorcell.dev/skills/tencent-meeting-transcript.md) ([网页版](https://minorcell.dev/skills/tencent-meeting-transcript)): 从腾讯会议录制分享链接导出完整逐字稿，优先通过本地缓存 Cookie 直调转写 API 分页拉取并校验完整性，必要时回退浏览器会话。 · 2026-12-12
 - [writing-product-design (产品设计文档与 PRD)](https://minorcell.dev/skills/writing-product-design.md) ([网页版](https://minorcell.dev/skills/writing-product-design)): 围绕业务概念、用户路径、状态变化、数据归属、权限与异常恢复，起草或评审可执行、可验收的产品设计文档与功能规格。 · 2026-12-12
 - [writing-proposals (技术提案与 RFC 写作)](https://minorcell.dev/skills/writing-proposals.md) ([网页版](https://minorcell.dev/skills/writing-proposals)): 以真实用户场景为依据，起草、改写与评审技术提案、RFC、API/协议设计及实施计划，并规范 GitHub Issue 元信息与 PR 追踪。 · 2026-12-12
