@@ -1,7 +1,7 @@
 {
   "name": "minorcell-blog",
   "main": "./worker/index.ts",
-  "compatibility_date": "2026-12-13",
+  "compatibility_date": "2026-12-12",
   "workers_dev": false,
   "preview_urls": false,
   "observability": {
