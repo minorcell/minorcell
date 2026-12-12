@@ -1,7 +1,7 @@
 ---
 title: mshare
 tagline: 自部署的 Cloudflare 受控静态分享网关
-description: 基于 Cloudflare Workers + R2 + KV 的自部署受控静态分享网关（非 SaaS）。将任意单文件 HTML、SPA 或前端静态产物一键发布到自己的域名下，默认口令保护、7 天自动过期、全子资源拦截与 100% 测试覆盖，并配套 AI Agent 一键自部署 Skill。
+description: 开源、可自部署的受控静态分享网关，基于 Cloudflare Workers + R2 + KV 完整运行在你自己的账号中。将任意单文件 HTML、SPA 或前端静态产物一键发布到自己的域名下，默认口令保护、7 天自动过期、全子资源拦截与 100% 测试覆盖，并配套 AI Agent 一键自部署 Skill。
 category: agent
 status: active
 featured: true
@@ -29,7 +29,7 @@ updated: 2026-12-12
 
 但现有的分享方式总有一段空白：直接发 `.html` 或压缩包在聊天软件里预览受限；丢到 GitHub Pages 或 Vercel 需要为每个临时页面单独建项目，还容易默认公网裸奔、忘记清理；交给第三方 SaaS 又不想把内部资料放在别人服务器上。
 
-`mshare` 的定位很清晰：**不做 SaaS，而是做一套完全运行在你自己 Cloudflare 账号里的通用私有静态分享网关**。无论内容来自前端构建、文档工具还是 AI 生成，所有分享都共用同一个 Worker，按路径 `https://<your-domain>/<slug>/` 分发，默认强制口令保护和 7 天自动过期。
+`mshare` 是一个开源、可自部署的通用私有静态分享网关，完整运行在你自己的 Cloudflare 账号中。无论内容来自前端构建、文档工具还是 AI 生成，所有分享都共用同一个 Worker，按路径 `https://<your-domain>/<slug>/` 分发，默认强制口令保护和 7 天自动过期。
 
 ## 核心工程取舍
 
