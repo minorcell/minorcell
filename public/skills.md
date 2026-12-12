@@ -11,6 +11,9 @@
 - `github-daily-report`（GitHub 组织日报整理）：基于本地已登录的 gh CLI 拉取指定时间窗口内的 GitHub 组织仓库活动，核实 PR/Issue 实时状态并生成适合直接发群的纯文本日报。
   - 依赖：GitHub CLI (gh)
   - 规范正文：https://minorcell.dev/skills/github-daily-report.md
+- `mshare`（mshare 自部署与受控分享）：开源网关 minorcell/mshare 的一体化技能：既支持引导 Agent 从零自部署到你自己的 Cloudflare 账号（Workers + R2 + KV）并完成 CLI 验收，也支持日常受控发布、续期、轮换口令与下线。
+  - 依赖：Cloudflare 账号（自部署需开通 R2 与 Wrangler CLI） / Node.js 20+ / @minorcell/mshare CLI
+  - 规范正文：https://minorcell.dev/skills/mshare.md
 - `tencent-meeting-transcript`（腾讯会议逐字稿导出）：从腾讯会议录制分享链接导出完整逐字稿，优先通过本地缓存 Cookie 直调转写 API 分页拉取并校验完整性，必要时回退浏览器会话。
   - 依赖：Python 3.9+（仅标准库）
   - 规范正文：https://minorcell.dev/skills/tencent-meeting-transcript.md
@@ -62,6 +65,7 @@ npx skills add minorcell/skills --list
 ## 典型调用示例
 
 - `github-daily-report`：使用 github-daily-report，汇总今天我在 GitHub 组织仓库的 PR 和 Issue 进展并生成日报。
+- `mshare`：使用 mshare，帮我把 minorcell/mshare 自部署到我的 Cloudflare 账号，绑定域名 share.example.com 并完成本地 CLI 验收。
 - `tencent-meeting-transcript`：使用 tencent-meeting-transcript，导出这个腾讯会议录制分享链接的完整逐字稿。
 - `writing-product-design`：使用 writing-product-design，根据这段需求背景起草一份产品设计文档，明确核心状态流转。
 - `writing-proposals`：使用 writing-proposals，把以下 API 改造想法整理成一份可评审的技术提案。

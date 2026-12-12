@@ -64,5 +64,28 @@
       "Agent Skill"
     ],
     "relatedArticles": ["2026/github-actions-from-ci-to-collaboration"]
+  },
+  "mshare": {
+    "title": "mshare 自部署与受控分享",
+    "summary": "开源网关 minorcell/mshare 的一体化技能：既支持引导 Agent 从零自部署到你自己的 Cloudflare 账号（Workers + R2 + KV）并完成 CLI 验收，也支持日常受控发布、续期、轮换口令与下线。",
+    "category": "效率工具",
+    "requirements": [
+      "Cloudflare 账号（自部署需开通 R2 与 Wrangler CLI）",
+      "Node.js 20+ / @minorcell/mshare CLI"
+    ],
+    "examples": [
+      "使用 mshare，帮我把 minorcell/mshare 自部署到我的 Cloudflare 账号，绑定域名 share.example.com 并完成本地 CLI 验收。",
+      "使用 mshare，把当前目录下的架构分析报告 report.html 发布出去，slug 叫 arch-review，7 天后自动过期。"
+    ],
+    "keywords": [
+      "mshare",
+      "自部署",
+      "静态托管",
+      "Cloudflare Workers",
+      "R2",
+      "受控分享",
+      "Agent Skill"
+    ],
+    "relatedArticles": ["2026/mshare-self-hosted-static-gateway-with-ai-deploy"]
   }
 }
