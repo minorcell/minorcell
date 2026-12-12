@@ -1,9 +1,9 @@
 ---
 type: article
-title: '别再把临时 HTML 和前端 Demo 裸奔在公网了：我用 Cloudflare 搭了个“阅后即焚”私有分享网关'
+title: '用 Cloudflare 搭个“阅后即焚”私有分享网关'
 date: 2026-12-12
 updated: 2026-12-12
-description: '临时分享前端预览、交互原型或单文件 HTML 时，发文件打不开、丢公开托管怕忘了删还被收录。我开源了基于 Cloudflare Workers + R2 + KV 的自部署私有分享网关 mshare：默认口令保护、7 天自动过期、全子资源拦截，并支持复制一句话让 AI 帮你 3 分钟部署。'
+description: '基于 Cloudflare Workers + R2 + KV 的自部署私有静态分享网关：默认口令保护、7 天自动过期、全子资源拦截，支持让 AI 一句话完成部署。'
 tags: [Cloudflare, Workers, 开源项目, 自部署, AI Agent, Agent Skills]
 keywords:
   [
