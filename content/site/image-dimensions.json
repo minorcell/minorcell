@@ -503,6 +503,18 @@
     "width": 1672,
     "height": 941
   },
+  "https://assets.minorcell.dev/value-first-four-steps-loop.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "https://assets.minorcell.dev/value-first-growth-cover.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "https://assets.minorcell.dev/value-first-opensource-vs-fde.webp": {
+    "width": 1344,
+    "height": 756
+  },
   "https://assets.minorcell.dev/vscode-architecture-timeline-cover.webp": {
     "width": 1536,
     "height": 1024
@@ -598,5 +610,9 @@
   "https://assets.minorcell.dev/zero-cost-blog-vitepress-home.webp": {
     "width": 2940,
     "height": 1846
+  },
+  "https://raw.githubusercontent.com/minorcell/mshare/main/assets/banner.gif": {
+    "width": 1120,
+    "height": 350
   }
 }
