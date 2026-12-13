@@ -14,6 +14,11 @@ const profileLinks = [
     icon: 'terminal-box-line',
   },
   {
+    href: siteContent.contact.reddit,
+    label: 'Reddit',
+    icon: 'reddit-line',
+  },
+  {
     href: siteContent.contact.bilibili,
     label: '哔哩哔哩',
     icon: 'bilibili-line',

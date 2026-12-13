@@ -49,6 +49,17 @@ export function Footer() {
               Dev.to
             </a>
           ) : null}
+          {siteContent.contact.reddit ? (
+            <a
+              href={siteContent.contact.reddit}
+              target="_blank"
+              rel="me noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 hover:text-foreground"
+            >
+              <Icon name="reddit-line" className="h-3.5 w-3.5" />
+              Reddit
+            </a>
+          ) : null}
           {siteContent.contact.bilibili ? (
             <a
               href={siteContent.contact.bilibili}

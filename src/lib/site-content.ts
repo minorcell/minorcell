@@ -22,6 +22,7 @@ export interface SiteContent {
   contact: {
     github?: string
     devto?: string
+    reddit?: string
     email?: string
     bilibili?: string
     juejin?: string
