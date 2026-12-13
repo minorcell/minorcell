@@ -210,11 +210,15 @@
     cursor: pointer;
   }
 
-  /* Site-wide accessible focus ring (keyboard users) */
+  /* Site-wide accessible focus ring (keyboard users only, subtle) */
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 3px;
+    outline: 1.5px solid color-mix(in oklab, var(--ring) 55%, transparent);
+    outline-offset: 2px;
     border-radius: 6px;
+  }
+
+  :where(input, textarea, select):focus-visible {
+    outline: none;
   }
 
   /* Inline prose anchors — hairline underline at rest so they don't read as

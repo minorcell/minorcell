@@ -349,7 +349,7 @@ export function PagefindSearch({
         )}
       </div>
 
-      <div className="mx-4 my-4 flex items-center gap-3 rounded-lg bg-muted px-4 sm:mx-5">
+      <div className="mx-4 my-4 flex items-center gap-3 rounded-lg bg-muted px-4 transition-colors focus-within:bg-surface-hover sm:mx-5">
         <Icon
           name="search-line"
           className="h-4 w-4 shrink-0 text-muted-foreground"
@@ -367,7 +367,7 @@ export function PagefindSearch({
               setResultCount(0)
             }
           }}
-          className="type-body h-12 w-full bg-transparent pr-8 text-foreground placeholder:text-muted-foreground"
+          className="type-body h-12 w-full bg-transparent pr-8 text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:outline-none"
           placeholder="搜索文章和教程，可输入标题或关键词"
           aria-label="全站搜索"
           autoComplete="off"
