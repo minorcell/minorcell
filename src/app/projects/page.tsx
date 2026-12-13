@@ -92,7 +92,7 @@ export default function ProjectsPage() {
                 <li key={project.slug}>
                   <SiteLink
                     href={`/projects/${project.slug}`}
-                    className="flex h-full flex-col justify-between rounded-lg bg-card px-6 py-6 hover:bg-surface-hover sm:px-7 sm:py-7"
+                    className="group surface-card flex h-full flex-col justify-between rounded-lg px-6 py-6 sm:px-7 sm:py-7"
                   >
                     <div>
                       <div className="type-caption flex flex-wrap items-center gap-x-2.5 gap-y-1 text-muted-foreground">
@@ -128,7 +128,10 @@ export default function ProjectsPage() {
 
                     <div className="type-caption mt-5 inline-flex items-center gap-1 font-medium text-link-accent">
                       <span>查看项目上下文</span>
-                      <Icon name="arrow-right-line" className="h-3.5 w-3.5" />
+                      <Icon
+                        name="arrow-right-line"
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      />
                     </div>
                   </SiteLink>
                 </li>
@@ -138,7 +141,7 @@ export default function ProjectsPage() {
         ))}
       </div>
 
-      <section className="mt-16 rounded-lg bg-card px-6 py-6 sm:px-8 sm:py-7">
+      <section className="surface-panel mt-16 rounded-lg px-6 py-6 sm:px-8 sm:py-7">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h2 className="type-headline m-0">也在找面向 Agent 的 Skills？</h2>

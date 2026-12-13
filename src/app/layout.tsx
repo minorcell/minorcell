@@ -88,7 +88,8 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var useDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+                  var saved = window.localStorage.getItem('minorcell-theme')
+                  var useDark = saved === 'dark' ? true : saved === 'light' ? false : window.matchMedia('(prefers-color-scheme: dark)').matches
                   document.documentElement.classList.toggle('dark', useDark)
                   document.documentElement.style.colorScheme = useDark ? 'dark' : 'light'
                 } catch {}

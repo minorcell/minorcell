@@ -130,7 +130,7 @@ export async function ArticleView({
                   <li key={item.slug}>
                     <SiteLink
                       href={getContentHref(item)}
-                      className="-mx-3 flex flex-col gap-1 rounded-lg px-3 py-3 hover:bg-surface-hover"
+                      className="surface-row -mx-3 flex flex-col gap-1 rounded-lg px-3 py-3"
                     >
                       <span className="type-headline text-foreground">
                         {item.metadata.title}

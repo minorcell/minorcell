@@ -28,6 +28,7 @@ export function Navbar() {
   const pathname = usePathname()
   const [searchOpen, setSearchOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isDark, setIsDark] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -50,11 +51,25 @@ export function Navbar() {
 
   useEffect(() => {
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-    const applySystemTheme = () => {
-      document.documentElement.classList.toggle('dark', systemTheme.matches)
-      document.documentElement.style.colorScheme = systemTheme.matches
-        ? 'dark'
-        : 'light'
+    const applyTheme = (dark: boolean) => {
+      document.documentElement.classList.toggle('dark', dark)
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+      setIsDark(dark)
+    }
+    const syncTheme = () => {
+      let saved: string | null = null
+      try {
+        saved = window.localStorage.getItem('minorcell-theme')
+      } catch {
+        // Ignore storage restrictions
+      }
+      if (saved === 'dark') {
+        applyTheme(true)
+      } else if (saved === 'light') {
+        applyTheme(false)
+      } else {
+        applyTheme(systemTheme.matches)
+      }
     }
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -76,24 +91,39 @@ export function Navbar() {
       }
     }
 
-    applySystemTheme()
-    systemTheme.addEventListener('change', applySystemTheme)
+    syncTheme()
+    systemTheme.addEventListener('change', syncTheme)
     window.addEventListener('keydown', onKeyDown)
     return () => {
-      systemTheme.removeEventListener('change', applySystemTheme)
+      systemTheme.removeEventListener('change', syncTheme)
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [])
 
+  const toggleTheme = () => {
+    const nextDark = !isDark
+    document.documentElement.classList.toggle('dark', nextDark)
+    document.documentElement.style.colorScheme = nextDark ? 'dark' : 'light'
+    setIsDark(nextDark)
+    try {
+      window.localStorage.setItem(
+        'minorcell-theme',
+        nextDark ? 'dark' : 'light',
+      )
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+
   const isActive = (href: string) => pathname.startsWith(href)
 
   return (
-    <header className="navbar sticky top-0 z-nav bg-background/85 backdrop-blur-xl">
+    <header className="navbar sticky top-0 z-nav border-b border-border/70 bg-background/82 backdrop-blur-xl">
       <div className="navbar-inner mx-auto flex w-full max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10">
         <a
           href="/"
           aria-label={siteContent.name}
-          className="navbar-brand inline-flex min-h-11 items-center rounded-md font-semibold text-foreground hover:text-link-accent"
+          className="navbar-brand inline-flex min-h-11 items-center rounded-md font-semibold text-foreground transition-colors hover:text-link-accent"
         >
           天天学习，好好向上。
         </a>
@@ -120,11 +150,24 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted active:text-foreground"
+            className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:bg-muted active:text-foreground"
             aria-label="搜索"
             title="搜索（⌘K）"
           >
             <Icon name="search-line" className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:bg-muted active:text-foreground"
+            aria-label={isDark ? '切换到亮色模式' : '切换到暗色模式'}
+            title={isDark ? '切换到亮色模式' : '切换到暗色模式'}
+          >
+            <Icon
+              name={isDark ? 'sun-line' : 'moon-line'}
+              className="h-4 w-4"
+            />
           </button>
         </nav>
 
@@ -154,7 +197,7 @@ export function Navbar() {
                   onClick={() => setMenuOpen(false)}
                   className={`type-meta flex min-h-11 w-full items-center rounded-sm px-3 py-3 hover:bg-muted ${
                     isActive(item.href)
-                      ? 'bg-accent font-medium text-accent-foreground'
+                      ? 'bg-accent text-accent-foreground'
                       : 'text-foreground'
                   }`}
                 >
@@ -178,6 +221,22 @@ export function Navbar() {
                 <kbd className="type-caption ml-auto font-mono text-muted-foreground">
                   ⌘K
                 </kbd>
+              </button>
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  toggleTheme()
+                  setMenuOpen(false)
+                }}
+                className="type-meta flex min-h-11 w-full items-center gap-2 rounded-sm px-3 py-3 text-left text-foreground hover:bg-muted"
+              >
+                <Icon
+                  name={isDark ? 'sun-line' : 'moon-line'}
+                  className="h-4 w-4"
+                />
+                <span>{isDark ? '亮色模式' : '暗色模式'}</span>
               </button>
 
               {/* feed.xml is a static public file, not a Next.js page */}

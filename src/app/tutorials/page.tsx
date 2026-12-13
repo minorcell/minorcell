@@ -61,7 +61,7 @@ export default function TutorialsPage() {
               <div className="h-full">
                 <SiteLink
                   href={`/tutorials/${tutorial.slug}`}
-                  className="block h-full rounded-lg bg-card px-6 py-7 hover:bg-surface-hover sm:px-7 sm:py-8"
+                  className="surface-card block h-full rounded-lg px-6 py-7 sm:px-7 sm:py-8"
                 >
                   <span className="type-caption font-medium text-link-accent">
                     专题

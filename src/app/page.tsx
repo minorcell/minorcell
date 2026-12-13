@@ -65,10 +65,10 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto w-full max-w-[1280px] px-5 pb-20 sm:px-8 sm:pb-28 lg:px-10">
-      <header className="grid min-h-[440px] items-center gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_520px] lg:gap-10 lg:py-20">
-        <div className="flex flex-col justify-center">
+      <header className="py-12 sm:py-16 lg:py-20">
+        <div className="flex max-w-[760px] flex-col justify-center">
           <h1 className="type-display m-0 text-foreground">minorcell</h1>
-          <p className="type-intro mb-0 mt-7 max-w-[42ch] text-muted-foreground">
+          <p className="type-intro mb-0 mt-6 max-w-[44ch] text-muted-foreground">
             <span aria-hidden="true">👋</span>
             ，我是
             <span> </span>
@@ -94,10 +94,13 @@ export default function HomePage() {
           </h2>
           <SiteLink
             href="/articles"
-            className="type-meta inline-flex min-h-11 items-center gap-1.5 font-medium text-link-accent"
+            className="group type-meta inline-flex min-h-11 items-center gap-1.5 font-medium text-link-accent"
           >
             全部文章
-            <Icon name="arrow-right-line" className="h-4 w-4" />
+            <Icon
+              name="arrow-right-line"
+              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+            />
           </SiteLink>
         </div>
 
@@ -105,7 +108,7 @@ export default function HomePage() {
           <div>
             <SiteLink
               href={getContentHref(featuredPost)}
-              className="relative isolate block overflow-hidden rounded-lg bg-card p-6 hover:bg-surface-hover sm:p-9"
+              className="surface-card relative isolate block overflow-hidden rounded-lg p-6 sm:p-9"
             >
               {featuredPost.metadata.image ? (
                 <div
@@ -163,7 +166,7 @@ export default function HomePage() {
                 <div className="h-full">
                   <SiteLink
                     href={getContentHref(post)}
-                    className="block h-full rounded-lg px-5 py-5 hover:bg-surface-hover sm:px-6 sm:py-6"
+                    className="surface-row block h-full rounded-lg px-5 py-5 sm:px-6 sm:py-6"
                   >
                     <div className="type-caption text-muted-foreground">
                       {post.metadata.date
@@ -194,10 +197,13 @@ export default function HomePage() {
             </h2>
             <SiteLink
               href="/projects"
-              className="type-meta inline-flex min-h-11 items-center gap-1.5 font-medium text-link-accent"
+              className="group type-meta inline-flex min-h-11 items-center gap-1.5 font-medium text-link-accent"
             >
               全部项目
-              <Icon name="arrow-right-line" className="h-4 w-4" />
+              <Icon
+                name="arrow-right-line"
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+              />
             </SiteLink>
           </div>
 
@@ -206,7 +212,7 @@ export default function HomePage() {
               <li key={project.slug}>
                 <SiteLink
                   href={`/projects/${project.slug}`}
-                  className="block h-full rounded-lg bg-card px-5 py-5 hover:bg-surface-hover sm:px-6 sm:py-6"
+                  className="surface-card block h-full rounded-lg px-5 py-5 sm:px-6 sm:py-6"
                 >
                   <div className="type-caption flex items-center gap-2 text-muted-foreground">
                     <span className="font-medium text-link-accent">
@@ -240,10 +246,13 @@ export default function HomePage() {
             </h2>
             <SiteLink
               href="/skills"
-              className="type-meta inline-flex min-h-11 items-center gap-1.5 font-medium text-link-accent"
+              className="group type-meta inline-flex min-h-11 items-center gap-1.5 font-medium text-link-accent"
             >
               全部 Skills
-              <Icon name="arrow-right-line" className="h-4 w-4" />
+              <Icon
+                name="arrow-right-line"
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+              />
             </SiteLink>
           </div>
 
@@ -252,7 +261,7 @@ export default function HomePage() {
               <li key={skill.slug}>
                 <SiteLink
                   href={`/skills/${skill.slug}`}
-                  className="block h-full rounded-lg bg-card px-5 py-5 hover:bg-surface-hover sm:px-6 sm:py-6"
+                  className="surface-card block h-full rounded-lg px-5 py-5 sm:px-6 sm:py-6"
                 >
                   <div className="type-caption flex items-center gap-2 text-muted-foreground">
                     <span className="font-medium text-link-accent">
@@ -280,7 +289,7 @@ export default function HomePage() {
           <div key={section.path} className="h-full">
             <SiteLink
               href={section.path}
-              className="block h-full rounded-lg bg-card px-5 py-5 hover:bg-surface-hover"
+              className="surface-card block h-full rounded-lg px-5 py-5"
             >
               <h2 className="type-headline m-0">{section.label}</h2>
               <p className="type-meta mb-0 mt-2 line-clamp-2 text-muted-foreground">

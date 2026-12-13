@@ -72,7 +72,7 @@ export default function SkillsPage() {
 
       <section
         aria-label="安装方式"
-        className="mt-10 rounded-lg bg-card p-5 sm:p-6"
+        className="surface-panel mt-10 rounded-lg p-5 sm:p-6"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
@@ -113,7 +113,7 @@ export default function SkillsPage() {
           <li key={skill.slug}>
             <SiteLink
               href={`/skills/${skill.slug}`}
-              className="flex h-full flex-col justify-between rounded-lg bg-card px-6 py-6 hover:bg-surface-hover sm:px-7 sm:py-7"
+              className="group surface-card flex h-full flex-col justify-between rounded-lg px-6 py-6 sm:px-7 sm:py-7"
             >
               <div>
                 <div className="type-caption flex min-w-0 items-center gap-2.5 text-muted-foreground">
@@ -147,7 +147,10 @@ export default function SkillsPage() {
                 </code>
                 <span className="type-caption inline-flex shrink-0 items-center gap-1 font-medium text-link-accent">
                   <span>详情</span>
-                  <Icon name="arrow-right-line" className="h-3.5 w-3.5" />
+                  <Icon
+                    name="arrow-right-line"
+                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                  />
                 </span>
               </div>
             </SiteLink>

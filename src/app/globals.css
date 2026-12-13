@@ -3,23 +3,23 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @source "../../node_modules/streamdown/dist/*.js";
 
-/* Light mode (default) */
+/* Light mode (default) — Precision Engineering + Logo-derived Bronze/Sand palette */
 :root {
   color-scheme: light;
-  --background: #f5f5f7;
-  --foreground: #1d1d1f;
-  --muted: #e9e9ed;
-  /* #636368 on --muted (#e9e9ed) is 4.93:1. Do not lighten past #68686d. */
-  --muted-foreground: #636368;
-  --border: rgb(60 60 67 / 14%);
+  --background: #f9f9fa;
+  --foreground: #12151a;
+  --muted: #eef0f3;
+  /* #5c6068 on --muted (#eef0f3) is 5.53:1. Do not lighten past #666a72. */
+  --muted-foreground: #5c6068;
+  --border: rgb(18 21 26 / 10%);
   --card: #ffffff;
-  --card-foreground: #1d1d1f;
-  --primary: #3f6f24;
+  --card-foreground: #12151a;
+  --primary: #9a5b25;
   --primary-foreground: #ffffff;
-  --accent: #e9f1e5;
-  --accent-foreground: #31571d;
-  --ring: #4b7d2e;
-  --radius: 0.5rem;
+  --accent: #f6ede4;
+  --accent-foreground: #7c471b;
+  --ring: #9a5b25;
+  --radius: 0.625rem;
 
   --font-sans:
     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro SC',
@@ -63,52 +63,61 @@
   --type-code-leading: 1.3125rem;
 
   --popover: #ffffff;
-  --popover-foreground: #1d1d1f;
-  --secondary: #e9e9ed;
-  --secondary-foreground: #3a3a3c;
+  --popover-foreground: #12151a;
+  --secondary: #eef0f3;
+  --secondary-foreground: #2e333b;
   --destructive: oklch(0.577 0.245 27.325);
-  --input: rgb(60 60 67 / 18%);
-  --code-surface: #20241f;
-  --code-surface-foreground: #f5f5f7;
-  --floating-action-bg: #3f6f24;
+  --input: rgb(18 21 26 / 14%);
+  --code-surface: #14181e;
+  --code-surface-foreground: #f2f4f7;
+  --floating-action-bg: #9a5b25;
   --floating-action-fg: #ffffff;
-  --floating-action-hover-bg: #31571d;
+  --floating-action-hover-bg: #7c471b;
   --floating-action-hover-fg: #ffffff;
-  --link-accent: #3f6f24;
-  --surface-hover: #ececef;
-  --shadow-overlay: 0 18px 60px rgb(0 0 0 / 16%);
+  --link-accent: #9a5b25;
+  --surface-hover: #f2f3f5;
+  --card-border: rgb(18 21 26 / 9%);
+  --card-border-hover: rgb(154 91 37 / 36%);
+  --card-shadow: 0 1px 2px rgb(18 21 26 / 3%);
+  --card-shadow-hover: 0 6px 20px rgb(18 21 26 / 6%);
+  --shadow-overlay: 0 18px 60px rgb(18 21 26 / 16%);
 }
 
-/* Dark mode */
+/* Dark mode — Deep Steel Charcoal (#182028) + Warm Sand Gold (#e8c8a8) from logo */
 .dark {
   color-scheme: dark;
-  --background: #1c1c1e;
-  --foreground: #f5f5f7;
-  --muted: #2c2c2e;
-  --muted-foreground: #aeaeb2;
-  --border: rgb(84 84 88 / 65%);
-  --card: #2c2c2e;
-  --card-foreground: #f5f5f7;
-  --primary: #9bc77f;
-  --primary-foreground: #17210f;
-  --accent: #2f3d29;
-  --accent-foreground: #c7e4b5;
-  --ring: #9bc77f;
-  --popover: #2c2c2e;
-  --popover-foreground: #f5f5f7;
-  --secondary: #3a3a3c;
-  --secondary-foreground: #f5f5f7;
+  --background: #0f1216;
+  --foreground: #f2f4f7;
+  --muted: #1b2028;
+  --muted-foreground: #98a0ac;
+  --border: rgb(255 255 255 / 10%);
+  --card: #161a20;
+  --card-foreground: #f2f4f7;
+  --primary: #e4b98d;
+  --primary-foreground: #16110b;
+  --accent: #29221a;
+  --accent-foreground: #efd0ae;
+  --ring: #e4b98d;
+  --popover: #161a20;
+  --popover-foreground: #f2f4f7;
+  --secondary: #222730;
+  --secondary-foreground: #f2f4f7;
   --destructive: oklch(0.704 0.191 22.216);
-  --input: rgb(255 255 255 / 18%);
-  --code-surface: #161916;
-  --code-surface-foreground: #f5f5f7;
-  --floating-action-bg: #9bc77f;
-  --floating-action-fg: #17210f;
-  --floating-action-hover-bg: #b1d798;
-  --floating-action-hover-fg: #17210f;
-  --link-accent: #9bc77f;
-  --surface-hover: #323234;
-  --shadow-overlay: 0 18px 60px rgb(0 0 0 / 45%);
+  --input: rgb(255 255 255 / 16%);
+  --code-surface: #0b0e12;
+  --code-surface-foreground: #f2f4f7;
+  --floating-action-bg: #e4b98d;
+  --floating-action-fg: #16110b;
+  --floating-action-hover-bg: #efd0ae;
+  --floating-action-hover-fg: #16110b;
+  --link-accent: #e4b98d;
+  --surface-hover: #1b2028;
+  --card-border: rgb(255 255 255 / 9%);
+  --card-border-hover: rgb(228 185 141 / 38%);
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+  --card-shadow-hover:
+    inset 0 1px 0 rgb(255 255 255 / 6%), 0 8px 24px rgb(0 0 0 / 38%);
+  --shadow-overlay: 0 18px 60px rgb(0 0 0 / 50%);
 }
 
 @theme inline {
@@ -158,7 +167,6 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overscroll-behavior: none;
   }
 
   body {
@@ -167,7 +175,6 @@
     font-size: var(--type-body-size);
     line-height: var(--type-body-leading);
     text-wrap: pretty;
-    overscroll-behavior: none;
   }
 
   h1,
@@ -255,6 +262,11 @@
 .type-caption {
   font-size: var(--type-caption-size);
   line-height: var(--type-caption-leading);
+  font-variant-numeric: tabular-nums;
+}
+
+time {
+  font-variant-numeric: tabular-nums;
 }
 
 .type-meta {
@@ -297,36 +309,42 @@
   font-size: var(--type-card-title-size);
   font-weight: 600;
   line-height: var(--type-card-title-leading);
+  letter-spacing: -0.015em;
 }
 
 .type-section-title {
   font-size: var(--type-section-title-size);
   font-weight: 600;
   line-height: var(--type-section-title-leading);
+  letter-spacing: -0.015em;
 }
 
 .type-feature-title {
   font-size: var(--type-feature-title-size);
   font-weight: 600;
   line-height: var(--type-feature-title-leading);
+  letter-spacing: -0.025em;
 }
 
 .type-page-title {
   font-size: var(--type-page-title-size);
   font-weight: 600;
   line-height: var(--type-page-title-leading);
+  letter-spacing: -0.025em;
 }
 
 .type-display {
   font-size: var(--type-display-size);
   font-weight: 700;
   line-height: var(--type-display-leading);
+  letter-spacing: -0.03em;
 }
 
 .type-article-title {
   font-size: var(--type-article-title-size);
   font-weight: 600;
   line-height: var(--type-article-title-leading);
+  letter-spacing: -0.025em;
 }
 
 .type-article-deck {
@@ -372,7 +390,12 @@
   align-items: center;
   min-height: 2.5rem;
   border-radius: 6px;
+  border: 1px solid transparent;
   padding: 0.4rem 0.75rem;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
 }
 
 .nav-link:hover {
@@ -386,8 +409,54 @@
 
 .nav-link[data-active] {
   background: var(--card);
+  border-color: var(--card-border);
   color: var(--foreground);
-  font-weight: 600;
+}
+
+/* Precision engineering card & row surfaces */
+.surface-card {
+  background-color: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.surface-card:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.dark .surface-card:hover {
+  background-color: var(--surface-hover);
+}
+
+.surface-panel {
+  background-color: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.surface-row {
+  border: 1px solid transparent;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.surface-row:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--card-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card,
+  .surface-row,
+  .nav-link {
+    transition: none;
+  }
 }
 
 .article-markdown {
@@ -482,21 +551,26 @@
 
 .article-markdown :where(blockquote) {
   margin: 1.75rem 0;
-  padding: 1rem 1.25rem;
+  padding: 0.95rem 1.25rem;
   border: 0;
-  border-radius: var(--radius);
-  background: var(--muted);
-  font-style: italic;
-  color: var(--foreground);
+  border-left: 2px solid var(--primary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: color-mix(in oklab, var(--muted) 70%, transparent);
+  font-style: normal;
+  color: color-mix(in oklab, var(--foreground) 88%, var(--muted-foreground));
 }
 
 .article-markdown :where(blockquote p) {
   margin-bottom: 0.5rem;
 }
 
+.article-markdown :where(blockquote p:last-child) {
+  margin-bottom: 0;
+}
+
 .article-markdown :where(pre) {
   margin: 1.5rem 0;
-  border: 0;
+  border: 1px solid var(--card-border);
   border-radius: var(--radius);
   padding: 1rem 1.125rem;
   background: var(--code-surface);
@@ -525,7 +599,7 @@
 }
 
 .article-markdown :where([data-streamdown='code-block']) {
-  border: 0;
+  border: 1px solid var(--card-border);
   border-radius: var(--radius);
   background: var(--code-surface);
   color: var(--code-surface-foreground);
@@ -570,8 +644,8 @@
 
 .article-markdown :where(code:not(pre code)) {
   background: var(--muted);
-  border: 0;
-  border-radius: 4px;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
   padding: 0.05rem 0.34rem;
   font-size: 0.9em;
   font-variant-ligatures: none;
