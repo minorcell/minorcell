@@ -25,6 +25,7 @@
 - 掘金：https://juejin.cn/user/2280829967146779
 - 相关主页：https://github.com/minorcell/skills
 - 相关主页：https://dev.to/minorcell
+- 相关主页：https://www.reddit.com/user/Curious-Surround7512/
 - 相关主页：https://marketplace.visualstudio.com/items?itemName=minorcell.minorcell-theme
 - 相关主页：https://memo.minorcell.dev
 - 相关主页：https://spider.minorcell.dev
@@ -39,7 +40,7 @@
 - [mini-claude-code — 从零手写一个最小可用的终端 Coding Agent](https://minorcell.dev/projects/mini-claude-code.md) ([网页版](https://minorcell.dev/projects/mini-claude-code)): 从 40 行 ReAct 循环起步，逐步拆解工具调用、上下文压缩、权限边界与子代理协作，帮助理解现代 Coding Agent 的底层机制。 · 2026-03-02
 - [minorcell-theme-vscode — 跟随系统明暗切换的极简 VS Code 主题](https://minorcell.dev/projects/minorcell-theme-vscode.md) ([网页版](https://minorcell.dev/projects/minorcell-theme-vscode)): 已发布至 Visual Studio Marketplace 的极简可定制 VS Code 配色主题，自动跟随操作系统浅色与深色外观切换。 · 2026-01-10
 - [moss — 常驻 macOS 灵动岛区域的原生 AI 助手](https://minorcell.dev/projects/moss.md) ([网页版](https://minorcell.dev/projects/moss)): 使用 Swift 开发的 macOS 原生应用，常驻顶部刘海/灵动岛位置，提供低打扰、即唤即用的桌面级 AI 能力。 · 2026-11-15
-- [mshare — 自部署的 Cloudflare 受控静态分享网关](https://minorcell.dev/projects/mshare.md) ([网页版](https://minorcell.dev/projects/mshare)): 开源、可自部署的受控静态分享网关，基于 Cloudflare Workers + R2 + KV 完整运行在你自己的账号中。将任意单文件 HTML、SPA 或前端静态产物一键发布到自己的域名下，默认口令保护、7 天自动过期、全子资源拦截与 100% 测试覆盖，并配套 AI Agent 一键自部署 Skill。 · 2026-12-11
+- [mshare — 快捷、安全地分享你的 HTML 报告、原型与前端预览](https://minorcell.dev/projects/mshare.md) ([网页版](https://minorcell.dev/projects/mshare)): 开源、零服务器成本的私有 HTML 分享工具，完整运行在你自己的 Cloudflare 免费账号中（Workers + R2 + KV）。把本地 HTML、交互原型或前端预览变成带密码、默认 7 天自动过期、禁止收录的私有链接，支持独立管理域隔离、按需公开收录与 AI 3 分钟自部署。 · 2026-12-11
 - [perfedge — 面向 Web 性能优化的学习与体验式开源知识库](https://minorcell.dev/projects/perfedge.md) ([网页版](https://minorcell.dev/projects/perfedge)): 结合真实可感知的交互示例与指标拆解，帮助前端开发者系统理解加载性能、渲染链路与 Core Web Vitals 优化方法。 · 2025-09-01
 - [slate — 给旧电视的干净桌面：时间、壁纸与一行应用](https://minorcell.dev/projects/slate.md) ([网页版](https://minorcell.dev/projects/slate)): 用 Kotlin 编写的轻量级 Android TV 桌面启动器。没有广告、没有会员推荐流、没有冗余入口，打开电视就能用。 · 2026-11-01
 - [spider — 住在蛛岛上的 3D 蜘蛛宠物，用自然语言与它互动](https://minorcell.dev/projects/spider.md) ([网页版](https://minorcell.dev/projects/spider)): 基于 Web 3D 渲染与自然语言交互的实验性电子宠物，在浏览器里构建一座可对话、可反馈动作的 3D 蛛岛。 · 2026-10-15
@@ -49,15 +50,16 @@
 让 Agent 自动安装：发送 `阅读 https://minorcell.dev/skills.md，按说明帮我安装所需的 Skill。`
 手动 CLI 安装：`npx skills add minorcell/skills`
 
-- [github-daily-report (GitHub 组织日报整理)](https://minorcell.dev/skills/github-daily-report.md) ([网页版](https://minorcell.dev/skills/github-daily-report)): 基于本地已登录的 gh CLI 拉取指定时间窗口内的 GitHub 组织仓库活动，核实 PR/Issue 实时状态并生成适合直接发群的纯文本日报。 · 2026-12-12
-- [mshare (mshare 自部署与受控分享)](https://minorcell.dev/skills/mshare.md) ([网页版](https://minorcell.dev/skills/mshare)): 开源网关 minorcell/mshare 的一体化技能，覆盖 Cloudflare 从零自部署与日常受控发布、续期、轮换口令及下线。 · 2026-12-12
-- [tencent-meeting-transcript (腾讯会议逐字稿导出)](https://minorcell.dev/skills/tencent-meeting-transcript.md) ([网页版](https://minorcell.dev/skills/tencent-meeting-transcript)): 从腾讯会议录制分享链接导出完整逐字稿，优先通过本地缓存 Cookie 直调转写 API 分页拉取并校验完整性，必要时回退浏览器会话。 · 2026-12-12
-- [writing-product-design (产品设计文档与 PRD)](https://minorcell.dev/skills/writing-product-design.md) ([网页版](https://minorcell.dev/skills/writing-product-design)): 围绕业务概念、用户路径、状态变化、数据归属、权限与异常恢复，起草或评审可执行、可验收的产品设计文档与功能规格。 · 2026-12-12
-- [writing-proposals (技术提案与 RFC 写作)](https://minorcell.dev/skills/writing-proposals.md) ([网页版](https://minorcell.dev/skills/writing-proposals)): 以真实用户场景为依据，起草、改写与评审技术提案、RFC、API/协议设计及实施计划，并规范 GitHub Issue 元信息与 PR 追踪。 · 2026-12-12
+- [github-daily-report (GitHub 组织日报整理)](https://minorcell.dev/skills/github-daily-report.md) ([网页版](https://minorcell.dev/skills/github-daily-report)): 基于本地已登录的 gh CLI 拉取指定时间窗口内的 GitHub 组织仓库活动，核实 PR/Issue 实时状态并生成适合直接发群的纯文本日报。 · 2026-12-13
+- [mshare (mshare 自部署与受控分享)](https://minorcell.dev/skills/mshare.md) ([网页版](https://minorcell.dev/skills/mshare)): 开源网关 minorcell/mshare 的一体化技能，覆盖 Cloudflare 从零自部署与日常受控发布、续期、轮换口令及下线。 · 2026-12-13
+- [tencent-meeting-transcript (腾讯会议逐字稿导出)](https://minorcell.dev/skills/tencent-meeting-transcript.md) ([网页版](https://minorcell.dev/skills/tencent-meeting-transcript)): 从腾讯会议录制分享链接导出完整逐字稿，优先通过本地缓存 Cookie 直调转写 API 分页拉取并校验完整性，必要时回退浏览器会话。 · 2026-12-13
+- [writing-product-design (产品设计文档与 PRD)](https://minorcell.dev/skills/writing-product-design.md) ([网页版](https://minorcell.dev/skills/writing-product-design)): 围绕业务概念、用户路径、状态变化、数据归属、权限与异常恢复，起草或评审可执行、可验收的产品设计文档与功能规格。 · 2026-12-13
+- [writing-proposals (技术提案与 RFC 写作)](https://minorcell.dev/skills/writing-proposals.md) ([网页版](https://minorcell.dev/skills/writing-proposals)): 以真实用户场景为依据，起草、改写与评审技术提案、RFC、API/协议设计及实施计划，并规范 GitHub Issue 元信息与 PR 追踪。 · 2026-12-13
 
 ## 文章
 
-- [用 Cloudflare 搭个“阅后即焚”私有分享网关](https://minorcell.dev/articles/2026/mshare-self-hosted-static-gateway-with-ai-deploy.md) ([网页版](https://minorcell.dev/articles/2026/mshare-self-hosted-static-gateway-with-ai-deploy)): 基于 Cloudflare Workers + R2 + KV 的自部署私有静态分享网关：默认口令保护、7 天自动过期、全子资源拦截，支持让 AI 一句话完成部署。 · 2026-12-12
+- [当推销彻底失灵：我从一次开源协作和 FDE 实践里看到的增长逻辑](https://minorcell.dev/articles/2026/value-first-growth-open-source-and-fde.md) ([网页版](https://minorcell.dev/articles/2026/value-first-growth-open-source-and-fde)): 一次让我心甘情愿点开的私信转化，叠加最近参与 FDE（前置部署工程师）实践的体感，拆解技术类产品为什么越来越依赖“价值先行式增长”，以及它怎么落地、边界在哪。 · 2026-12-13
+- [用 AI 做的 HTML 报告和原型，怎么安全地发给别人看？](https://minorcell.dev/articles/2026/mshare-self-hosted-static-gateway-with-ai-deploy.md) ([网页版](https://minorcell.dev/articles/2026/mshare-self-hosted-static-gateway-with-ai-deploy)): 发微信打不开、丢公网不放心、买权限工具太重——我开源了 mshare，把本地 HTML 报告、交互原型和前端预览变成带密码、默认 7 天自动过期的私有链接，完整跑在自己的 Cloudflare 免费账号里。 · 2026-12-12
 - [配好 metadata 和 robots.txt 就够了吗？一个工程师对 SEO 与 GEO 的重新认识](https://minorcell.dev/articles/2026/beyond-metadata-and-robots-seo-geo-mental-model.md) ([网页版](https://minorcell.dev/articles/2026/beyond-metadata-and-robots-seo-geo-mental-model)): 从纯产品研发切入官网、文档站与个人博客的 SEO/GEO 治理后，重新拆解一个常见误区：为什么配齐 metadata、robots.txt 和 sitemap 远远不够？系统梳理渲染可见性、URL 卫生、实体中枢、机器可读端点与架构克制五个核心判断。 · 2026-12-09
 - [个人技术博客的 SEO、GEO 与 Cloudflare 迁移实践](https://minorcell.dev/articles/2026/blog-seo-geo-cloudflare-migration-retrospective.md) ([网页版](https://minorcell.dev/articles/2026/blog-seo-geo-cloudflare-migration-retrospective)): 总结一次个人博客从 SEO / GEO 治理到全栈 Cloudflare 迁移的可复用做法：规范链接与参数污染防护、面向 AI 检索的 Markdown 端点、域名无损 301 交接，以及 Cloudflare R2 图床的防刷、WebP 压缩与语义化命名。 · 2026-12-09
 - [新域名上线 12 小时，为什么就被全网扫描器盯上了？](https://minorcell.dev/articles/2026/new-domain-12h-scanner-defense.md) ([网页版](https://minorcell.dev/articles/2026/new-domain-12h-scanner-defense)): 个人博客刚迁入 Cloudflare 并上线新域名 12 小时，后台就涌进大量海外扫描请求。基于真实 GraphQL 观测数据，拆解 Certificate Transparency 证书日志如何引来扫描器、它们都在探测什么，以及如何用 Cloudflare Free 零成本完成边缘防御。 · 2026-12-09
