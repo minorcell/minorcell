@@ -118,7 +118,7 @@ export function Navbar() {
   const isActive = (href: string) => pathname.startsWith(href)
 
   return (
-    <header className="navbar sticky top-0 z-nav border-b border-border/70 bg-background/82 backdrop-blur-xl">
+    <header className="navbar sticky top-0 z-nav bg-background/82 backdrop-blur-xl">
       <div className="navbar-inner mx-auto flex w-full max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10">
         <a
           href="/"

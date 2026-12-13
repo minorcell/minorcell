@@ -3,13 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @source "../../node_modules/streamdown/dist/*.js";
 
-/* Light mode (default) — Precision Engineering + Logo-derived Bronze/Sand palette */
+/* Light mode (default) — Borderless tonal elevation + Logo-derived Bronze/Sand palette */
 :root {
   color-scheme: light;
-  --background: #f9f9fa;
+  --background: #f4f5f7;
   --foreground: #12151a;
-  --muted: #eef0f3;
-  /* #5c6068 on --muted (#eef0f3) is 5.53:1. Do not lighten past #666a72. */
+  --muted: #e9ecf0;
+  /* #5c6068 on --muted (#e9ecf0) is 5.32:1. Do not lighten past #666a72. */
   --muted-foreground: #5c6068;
   --border: rgb(18 21 26 / 10%);
   --card: #ffffff;
@@ -64,7 +64,7 @@
 
   --popover: #ffffff;
   --popover-foreground: #12151a;
-  --secondary: #eef0f3;
+  --secondary: #e9ecf0;
   --secondary-foreground: #2e333b;
   --destructive: oklch(0.577 0.245 27.325);
   --input: rgb(18 21 26 / 14%);
@@ -75,11 +75,7 @@
   --floating-action-hover-bg: #7c471b;
   --floating-action-hover-fg: #ffffff;
   --link-accent: #9a5b25;
-  --surface-hover: #f2f3f5;
-  --card-border: rgb(18 21 26 / 9%);
-  --card-border-hover: rgb(154 91 37 / 36%);
-  --card-shadow: 0 1px 2px rgb(18 21 26 / 3%);
-  --card-shadow-hover: 0 6px 20px rgb(18 21 26 / 6%);
+  --surface-hover: #eceef2;
   --shadow-overlay: 0 18px 60px rgb(18 21 26 / 16%);
 }
 
@@ -91,14 +87,14 @@
   --muted: #1b2028;
   --muted-foreground: #98a0ac;
   --border: rgb(255 255 255 / 10%);
-  --card: #161a20;
+  --card: #171b22;
   --card-foreground: #f2f4f7;
   --primary: #e4b98d;
   --primary-foreground: #16110b;
   --accent: #29221a;
   --accent-foreground: #efd0ae;
   --ring: #e4b98d;
-  --popover: #161a20;
+  --popover: #171b22;
   --popover-foreground: #f2f4f7;
   --secondary: #222730;
   --secondary-foreground: #f2f4f7;
@@ -111,12 +107,7 @@
   --floating-action-hover-bg: #efd0ae;
   --floating-action-hover-fg: #16110b;
   --link-accent: #e4b98d;
-  --surface-hover: #1b2028;
-  --card-border: rgb(255 255 255 / 9%);
-  --card-border-hover: rgb(228 185 141 / 38%);
-  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
-  --card-shadow-hover:
-    inset 0 1px 0 rgb(255 255 255 / 6%), 0 8px 24px rgb(0 0 0 / 38%);
+  --surface-hover: #1e232c;
   --shadow-overlay: 0 18px 60px rgb(0 0 0 / 50%);
 }
 
@@ -390,12 +381,10 @@ time {
   align-items: center;
   min-height: 2.5rem;
   border-radius: 6px;
-  border: 1px solid transparent;
   padding: 0.4rem 0.75rem;
   transition:
     background-color 150ms ease,
-    color 150ms ease,
-    border-color 150ms ease;
+    color 150ms ease;
 }
 
 .nav-link:hover {
@@ -409,46 +398,29 @@ time {
 
 .nav-link[data-active] {
   background: var(--card);
-  border-color: var(--card-border);
   color: var(--foreground);
 }
 
-/* Precision engineering card & row surfaces */
+/* Borderless tonal card & row surfaces */
 .surface-card {
   background-color: var(--card);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow);
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    box-shadow 180ms ease;
+  transition: background-color 150ms ease;
 }
 
 .surface-card:hover {
-  border-color: var(--card-border-hover);
-  box-shadow: var(--card-shadow-hover);
-}
-
-.dark .surface-card:hover {
   background-color: var(--surface-hover);
 }
 
 .surface-panel {
   background-color: var(--card);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow);
 }
 
 .surface-row {
-  border: 1px solid transparent;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
+  transition: background-color 150ms ease;
 }
 
 .surface-row:hover {
   background-color: var(--surface-hover);
-  border-color: var(--card-border);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -570,7 +542,7 @@ time {
 
 .article-markdown :where(pre) {
   margin: 1.5rem 0;
-  border: 1px solid var(--card-border);
+  border: 0;
   border-radius: var(--radius);
   padding: 1rem 1.125rem;
   background: var(--code-surface);
@@ -599,7 +571,7 @@ time {
 }
 
 .article-markdown :where([data-streamdown='code-block']) {
-  border: 1px solid var(--card-border);
+  border: 0;
   border-radius: var(--radius);
   background: var(--code-surface);
   color: var(--code-surface-foreground);
@@ -644,7 +616,7 @@ time {
 
 .article-markdown :where(code:not(pre code)) {
   background: var(--muted);
-  border: 1px solid var(--card-border);
+  border: 0;
   border-radius: 5px;
   padding: 0.05rem 0.34rem;
   font-size: 0.9em;
