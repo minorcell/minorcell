@@ -398,7 +398,7 @@ function buildSkillsManifest(ctx: SkillsManifestContext): string {
     '## 给 Agent 的安装步骤',
     '',
     '1. **确认要安装的 Skill 与安装范围**：',
-    '   - 如果用户已点名某个 Skill（如 `writing-product-design`），仅安装该 Skill；若未指定，询问用户要安装全部还是挑选其中一个。',
+    '   - 如果用户已点名某个 Skill（如 `writing-proposals`），仅安装该 Skill；若未指定，询问用户要安装全部还是挑选其中一个。',
     '   - 默认推荐**全局安装**（`-g`，写入用户级 skills 目录，所有项目生效）；若用户明确只要项目级安装，去掉 `-g`。',
     '2. **优先使用 `npx skills add` 安装**（追加 `-y` 避免非交互式终端卡在交互提示）：',
     '',

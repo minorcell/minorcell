@@ -1,30 +1,23 @@
 {
   "writing-proposals": {
-    "title": "技术提案与 RFC 写作",
-    "summary": "以真实用户场景为依据，起草、改写与评审技术提案、RFC、API/协议设计及实施计划，并规范 GitHub Issue 元信息与 PR 追踪。",
+    "title": "提案写作与设计评审",
+    "summary": "起草、拆解、改写与评审产品设计（PRD / 交互流程）、单模块功能与接口提案（RFC / API / CLI / 协议）及跨模块架构方案，并规范 GitHub Issue 元信息与 PR 追踪。",
     "category": "工程协作",
     "requirements": ["无额外依赖"],
     "examples": [
-      "使用 writing-proposals，把以下 API 改造想法整理成一份可评审的技术提案。",
-      "使用 writing-proposals，评审这份 RFC 的边界和减法空间，并补全 GitHub Issue 标签与字段。"
+      "使用 writing-proposals，把这段涉及多个模块的需求拆解为跨模块总体方案与独立的单模块子提案。",
+      "使用 writing-proposals，评审这份 PRD / RFC 的模块边界、状态建模与异常恢复，并补全 GitHub Issue 标签与字段。"
     ],
-    "keywords": ["技术提案", "RFC", "架构设计", "GitHub Issue", "Agent Skill"],
+    "keywords": [
+      "提案写作",
+      "PRD",
+      "RFC",
+      "架构设计",
+      "GitHub Issue",
+      "Agent Skill"
+    ],
     "relatedArticles": [
       "2026/harness-engineering-agent-engineering-explained",
-      "2026/from-coder-to-builder"
-    ]
-  },
-  "writing-product-design": {
-    "title": "产品设计文档与 PRD",
-    "summary": "围绕业务概念、用户路径、状态变化、数据归属、权限与异常恢复，起草或评审可执行、可验收的产品设计文档与功能规格。",
-    "category": "产品设计",
-    "requirements": ["无额外依赖"],
-    "examples": [
-      "使用 writing-product-design，根据这段需求背景起草一份产品设计文档，明确核心状态流转。",
-      "使用 writing-product-design，评审这份 PRD 的权限边界、异常恢复与验收条件。"
-    ],
-    "keywords": ["PRD", "产品设计", "功能规格", "需求评审", "Agent Skill"],
-    "relatedArticles": [
       "2026/full-stack-is-not-todo-list",
       "2026/from-coder-to-builder"
     ]

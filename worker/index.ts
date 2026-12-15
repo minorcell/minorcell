@@ -67,9 +67,30 @@ function appendVaryAccept(headers: Headers): void {
   }
 }
 
+const LEGACY_REDIRECTS: Record<string, string> = {
+  '/skills/writing-product-design': '/skills/writing-proposals',
+  '/skills/writing-product-design.md': '/skills/writing-proposals.md',
+  '/.well-known/agent-skills/writing-product-design':
+    '/.well-known/agent-skills/writing-proposals/SKILL.md',
+  '/.well-known/agent-skills/writing-product-design/SKILL.md':
+    '/.well-known/agent-skills/writing-proposals/SKILL.md',
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
+    const normalizedPath =
+      url.pathname.length > 1 && url.pathname.endsWith('/')
+        ? url.pathname.slice(0, -1)
+        : url.pathname
+    const redirectTarget = LEGACY_REDIRECTS[normalizedPath]
+    if (redirectTarget) {
+      return Response.redirect(
+        `${url.origin}${redirectTarget}${url.search}`,
+        301,
+      )
+    }
+
     const isReadMethod = request.method === 'GET' || request.method === 'HEAD'
     const markdownAssetPath = isReadMethod
       ? resolveMarkdownAssetPath(url.pathname)

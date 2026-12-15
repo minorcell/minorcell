@@ -22,6 +22,8 @@
       "/projects/*",
       "/tutorials/*",
       "/skills/*",
+      "/.well-known/agent-skills/writing-product-design",
+      "/.well-known/agent-skills/writing-product-design/*",
     ],
   },
   "routes": [

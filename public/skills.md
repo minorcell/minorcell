@@ -17,17 +17,14 @@
 - `tencent-meeting-transcript`（腾讯会议逐字稿导出）：从腾讯会议录制分享链接导出完整逐字稿，优先通过本地缓存 Cookie 直调转写 API 分页拉取并校验完整性，必要时回退浏览器会话。
   - 依赖：Python 3.9+（仅标准库）
   - 规范正文：https://minorcell.dev/skills/tencent-meeting-transcript.md
-- `writing-product-design`（产品设计文档与 PRD）：围绕业务概念、用户路径、状态变化、数据归属、权限与异常恢复，起草或评审可执行、可验收的产品设计文档与功能规格。
-  - 依赖：无额外依赖
-  - 规范正文：https://minorcell.dev/skills/writing-product-design.md
-- `writing-proposals`（技术提案与 RFC 写作）：以真实用户场景为依据，起草、改写与评审技术提案、RFC、API/协议设计及实施计划，并规范 GitHub Issue 元信息与 PR 追踪。
+- `writing-proposals`（提案写作与设计评审）：起草、拆解、改写与评审产品设计（PRD / 交互流程）、单模块功能与接口提案（RFC / API / CLI / 协议）及跨模块架构方案，并规范 GitHub Issue 元信息与 PR 追踪。
   - 依赖：无额外依赖
   - 规范正文：https://minorcell.dev/skills/writing-proposals.md
 
 ## 给 Agent 的安装步骤
 
 1. **确认要安装的 Skill 与安装范围**：
-   - 如果用户已点名某个 Skill（如 `writing-product-design`），仅安装该 Skill；若未指定，询问用户要安装全部还是挑选其中一个。
+   - 如果用户已点名某个 Skill（如 `writing-proposals`），仅安装该 Skill；若未指定，询问用户要安装全部还是挑选其中一个。
    - 默认推荐**全局安装**（`-g`，写入用户级 skills 目录，所有项目生效）；若用户明确只要项目级安装，去掉 `-g`。
 2. **优先使用 `npx skills add` 安装**（追加 `-y` 避免非交互式终端卡在交互提示）：
 
@@ -67,5 +64,4 @@ npx skills add minorcell/skills --list
 - `github-daily-report`：使用 github-daily-report，汇总今天我在 GitHub 组织仓库的 PR 和 Issue 进展并生成日报。
 - `mshare`：使用 mshare，帮我把 minorcell/mshare 自部署到我的 Cloudflare 账号，绑定域名 share.example.com 并完成本地 CLI 验收。
 - `tencent-meeting-transcript`：使用 tencent-meeting-transcript，导出这个腾讯会议录制分享链接的完整逐字稿。
-- `writing-product-design`：使用 writing-product-design，根据这段需求背景起草一份产品设计文档，明确核心状态流转。
-- `writing-proposals`：使用 writing-proposals，把以下 API 改造想法整理成一份可评审的技术提案。
+- `writing-proposals`：使用 writing-proposals，把这段涉及多个模块的需求拆解为跨模块总体方案与独立的单模块子提案。

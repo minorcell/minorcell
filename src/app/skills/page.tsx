@@ -12,7 +12,7 @@ import {
 } from '@/lib/structured-data'
 
 const skillsDescription =
-  'minorcell 开源的 AI Coding Agent Skills 合集，兼容 Vercel Agent Skills（npx skills）规范，涵盖技术提案写作、产品设计 PRD、腾讯会议逐字稿导出与 GitHub 组织日报。'
+  'minorcell 开源的 AI Coding Agent Skills 合集，兼容 Vercel Agent Skills（npx skills）规范，涵盖产品与技术提案评审、自托管受控分享网关 mshare、腾讯会议逐字稿导出与 GitHub 组织日报。'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Agent Skills 合集',
@@ -24,7 +24,7 @@ export const metadata: Metadata = buildPageMetadata({
     'Claude Code Skills',
     'Cursor Skills',
     'writing-proposals',
-    'writing-product-design',
+    'mshare',
     'tencent-meeting-transcript',
     'github-daily-report',
   ],
