@@ -8,7 +8,7 @@ featured: false
 order: 5
 language: Rust
 repo: https://github.com/minorcell/aquaregia
-homepage: https://aquaregia.minorcell.dev/
+homepage: https://minorcell.github.io/aquaregia/
 keywords:
   - Rust
   - LLM Agent
@@ -25,4 +25,4 @@ updated: 2026-12-08
 
 在 TypeScript 和 Go 里写完多轮 Agent 之后，我很好奇如果把 Agent 的核心原语（模型适配器、工具 Schema、流式事件、循环状态机）放进 Rust 的类型系统里，边界会变成什么样。
 
-`aquaregia` 是这次探索的产物：保持核心抽象足够薄，不绑定特定业务框架，重点验证强类型约束在工具调用与错误处理上的收益和代价。项目目前已归档，文档站仍保留在 `aquaregia.minorcell.dev`。
+`aquaregia` 是这次探索的产物：保持核心抽象足够薄，不绑定特定业务框架，重点验证强类型约束在工具调用与错误处理上的收益和代价。项目目前已归档，文档站仍保留在 `minorcell.github.io/aquaregia`。
