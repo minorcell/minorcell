@@ -20,6 +20,32 @@ const assert = (condition: boolean, message: string) => {
   if (!condition) errors.push(message)
 }
 
+function hasUnresolvedRelativeSkillLink(markdown: string): boolean {
+  const lines = markdown.split('\n')
+  let activeFence: string | null = null
+  for (const line of lines) {
+    const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/)
+    if (fenceMatch) {
+      const marker = fenceMatch[1]
+      if (!activeFence) {
+        activeFence = marker
+      } else if (
+        marker[0] === activeFence[0] &&
+        marker.length >= activeFence.length
+      ) {
+        activeFence = null
+      }
+      continue
+    }
+    if (activeFence) continue
+    const stripped = line.replace(/`+[^`]*?`+/g, '')
+    if (/\]\((?:\.\/)*(?:references|scripts)\//.test(stripped)) {
+      return true
+    }
+  }
+  return false
+}
+
 assert(fs.existsSync(outDir), 'Build output directory `out/` does not exist')
 
 // 1. Required SEO & GEO root artifacts
@@ -123,6 +149,10 @@ if (fs.existsSync(skillsIndexPath)) {
         skill.digest === expectedDigest,
         `Digest mismatch for skill ${skill.name}: got ${skill.digest}, expected ${expectedDigest}`,
       )
+      assert(
+        !hasUnresolvedRelativeSkillLink(content),
+        `Unresolved relative link in out/.well-known/agent-skills/${skill.name}/SKILL.md`,
+      )
     }
   }
 }
@@ -182,6 +212,20 @@ if (fs.existsSync(sitemapPath)) {
           html.includes(`type="text/markdown" href="${siteUrl}${pathname}.md"`),
           `Missing <link rel="alternate" type="text/markdown"> in out/${htmlRel}`,
         )
+        if (pathname.startsWith('/skills/')) {
+          assert(
+            !/href="(?:\.\/)?(?:references|scripts)\//.test(html),
+            `Unresolved relative skill link in out/${htmlRel}`,
+          )
+          const mdPath = path.join(outDir, mdRel)
+          if (fs.existsSync(mdPath)) {
+            const mdContent = fs.readFileSync(mdPath, 'utf8')
+            assert(
+              !hasUnresolvedRelativeSkillLink(mdContent),
+              `Unresolved relative skill link in out/${mdRel}`,
+            )
+          }
+        }
       }
     }
   }

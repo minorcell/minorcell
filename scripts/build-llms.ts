@@ -4,6 +4,7 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
+import { resolveSkillRelativeLinks } from '../src/lib/skill-links.ts'
 
 const root = process.cwd()
 const articlesDir = path.join(root, 'content', 'articles')
@@ -330,6 +331,14 @@ function readSkills(target: LlmsItem[]): SkillsManifestContext | null {
       `- License: ${skill.license ?? 'MIT'}`,
     ]
 
+    const sourceUrl = String(skill.sourceUrl ?? '').trim()
+    const files = toStringArray(skill.files)
+    const resolvedBody = resolveSkillRelativeLinks(
+      String(skill.body ?? '').trim(),
+      sourceUrl,
+      files,
+    )
+
     target.push({
       kind: 'skill',
       slug,
@@ -341,7 +350,7 @@ function readSkills(target: LlmsItem[]): SkillsManifestContext | null {
       updated: parseDate(synced.syncedAt),
       keywords: toStringArray(extra.keywords ?? ['Agent Skill', skill.name]),
       extraMeta,
-      body: String(skill.body ?? '').trim(),
+      body: resolvedBody,
     })
 
     entries.push({

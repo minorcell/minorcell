@@ -1,5 +1,6 @@
 import syncedSnapshot from '../../content/skills/synced.json'
 import curatedMap from '../../content/skills/curated.json'
+import { resolveSkillRelativeLinks } from './skill-links'
 
 interface SyncedSkillRecord {
   slug: string
@@ -64,6 +65,7 @@ export function getAllSkills(): SkillItem[] {
     const extra = curated[skill.slug] ?? {}
     return {
       ...skill,
+      body: resolveSkillRelativeLinks(skill.body, skill.sourceUrl, skill.files),
       title: extra.title ?? skill.name,
       summary: extra.summary ?? skill.description,
       category: extra.category ?? 'Agent Skill',
