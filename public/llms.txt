@@ -27,9 +27,9 @@
 - 相关主页：https://dev.to/minorcell
 - 相关主页：https://www.reddit.com/user/Curious-Surround7512/
 - 相关主页：https://marketplace.visualstudio.com/items?itemName=minorcell.minorcell-theme
-- 相关主页：https://memo.minorcell.dev
+- 相关主页：https://minorcell.github.io/memo-code
 - 相关主页：https://spider.minorcell.dev
-- 相关主页：https://aquaregia.minorcell.dev
+- 相关主页：https://minorcell.github.io/aquaregia
 
 ## 开源项目
 

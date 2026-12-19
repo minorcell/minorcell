@@ -8,7 +8,7 @@ featured: true
 order: 2
 language: TypeScript
 repo: https://github.com/minorcell/memo-code
-homepage: https://memo.minorcell.dev/
+homepage: https://minorcell.github.io/memo-code/
 keywords:
   - Memo Code
   - Coding Agent
