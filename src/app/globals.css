@@ -150,9 +150,10 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   html {
@@ -210,14 +211,9 @@
     cursor: pointer;
   }
 
-  /* Site-wide accessible focus ring (keyboard users only, subtle) */
+  /* Disable focus outline rings across interactive elements */
+  :focus,
   :focus-visible {
-    outline: 1.5px solid color-mix(in oklab, var(--ring) 55%, transparent);
-    outline-offset: 2px;
-    border-radius: 6px;
-  }
-
-  :where(input, textarea, select):focus-visible {
     outline: none;
   }
 
@@ -611,11 +607,6 @@ time {
     var(--floating-action-hover-bg) 70%,
     var(--floating-action-fg)
   );
-}
-
-.floating-action-button:focus-visible {
-  outline: 2px solid var(--floating-action-bg);
-  outline-offset: 3px;
 }
 
 .article-markdown :where(code:not(pre code)) {

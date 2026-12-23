@@ -72,7 +72,7 @@ export function ContentImage(props: ContentImageProps) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={alt ? `放大查看：${alt}` : '放大查看图片'}
-        className="block w-full cursor-zoom-in rounded-lg border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="block w-full cursor-zoom-in rounded-lg border-0 bg-transparent p-0 text-left"
       >
         {image}
       </button>
@@ -89,7 +89,7 @@ export function ContentImage(props: ContentImageProps) {
               type="button"
               onClick={closeDialog}
               aria-label="关闭图片预览"
-              className="fixed top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-lg leading-none text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="fixed top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-lg leading-none text-white backdrop-blur-sm transition-colors hover:bg-black/75"
             >
               ×
             </button>
